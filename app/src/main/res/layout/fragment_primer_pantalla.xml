@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo_decorativo_completo"
+    tools:context=".fragmentos.general.PrimerPantalla">
+
+    <ImageView
+        android:id="@+id/logo_view"
+        android:layout_width="231dp"
+        android:layout_height="234dp"
+        android:src="@drawable/img"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.219" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_registro"
+        android:layout_width="280dp"
+        android:layout_height="70dp"
+        android:backgroundTint="#201C4E"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:text="Crea una cuenta de\nUsuario Común"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        android:textAlignment="center"
+        android:stateListAnimator="@animator/button_press_animator"
+        app:cornerRadius="32dp"
+        app:rippleColor="@color/terciario"
+        app:strokeColor="#3B3293"
+        app:strokeWidth="2dp"
+        app:layout_constraintTop_toBottomOf="@id/logo_view"
+        app:layout_constraintBottom_toTopOf="@+id/btn_inicio_sesion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintVertical_bias="0.65" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_inicio_sesion"
+        android:layout_width="280dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#201C4E"
+        android:layout_marginBottom="100dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:stateListAnimator="@animator/button_press_animator"
+        android:text="Iniciar Sesion"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:cornerRadius="32dp"
+        app:layout_constraintBottom_toTopOf="@+id/txt_footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_registro"
+        app:rippleColor="@color/terciario"
+        app:strokeColor="#3B3293"
+        app:strokeWidth="2dp" />
+
+    <TextView
+        android:id="@+id/txt_footer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="serif"
+        android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+        android:textColor="#88FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="normal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/txt_correo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="20sp"
+        android:text="¡INGRESA A NUESTRA APP!"
+        android:textColor="@color/blanco"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/logo_view"
+        app:layout_constraintHorizontal_bias="0.49"
+        app:layout_constraintStart_toStartOf="@+id/logo_view"
+        app:layout_constraintTop_toBottomOf="@+id/logo_view" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
