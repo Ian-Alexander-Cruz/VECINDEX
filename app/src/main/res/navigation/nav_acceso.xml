@@ -14,7 +14,8 @@
             app:enterAnim="@anim/deslizar_derecha_entrada"
             app:exitAnim="@anim/deslizar_izquierda_salida"
             app:popEnterAnim="@anim/deslizar_izquierda_entrada"
-            app:popExitAnim="@anim/deslizar_derecha_salida"/>
+            app:popExitAnim="@anim/deslizar_derecha_salida"
+            app:popUpToInclusive="true"/>
     </fragment>
 
 
