@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Fondo del mapa con pliegues -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#03DAC5"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M3,6L9,3L15,6L21,3V18L15,21L9,18L3,21V6Z" />
+
+    <!-- Líneas internas de plegado -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#03DAC5"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,3V18M15,6V21" />
+
+    <!-- Marcador / Pin de ubicación central -->
+    <path
+        android:fillColor="#03DAC5"
+        android:pathData="M12,8C10.9,8 10,8.9 10,10C10,11.5 12,14 12,14C12,14 14,11.5 14,10C14,8.9 13.1,8 12,8Z" />
+</vector>
