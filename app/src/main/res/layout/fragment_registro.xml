@@ -30,7 +30,7 @@
         android:textColor="@color/blanco"
         android:textStyle="bold"
         android:textSize="20sp"
-        android:text="Registrate como: "/>
+        android:text="Registrate como Habitante"/>
 
 
 
@@ -48,16 +48,16 @@
 
 
         <TextView
-            android:id="@+id/lbl_nombre_usuario"
+            android:id="@+id/txt_err_nombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="El nombre es muy corto"
+            android:text="Usa solo letras y espacios (máx. 30)"
             android:textColor="@color/rosa"
             android:textSize="14sp"
             android:visibility="invisible"/>
 
         <EditText
-            android:id="@+id/et_nombre_usuario"
+            android:id="@+id/et_nombre"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
@@ -71,7 +71,7 @@
             android:textSize="14sp" />
 
         <TextView
-            android:id="@+id/lbl_email"
+            android:id="@+id/txt_err_correo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -81,7 +81,7 @@
             android:visibility="invisible"/>
 
         <EditText
-            android:id="@+id/et_email"
+            android:id="@+id/et_correo"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
@@ -95,7 +95,7 @@
             android:textSize="14sp" />
 
         <TextView
-            android:id="@+id/lbl_contraseña"
+            android:id="@+id/txt_err_contra"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
@@ -105,7 +105,7 @@
             android:visibility="invisible" />
 
         <EditText
-            android:id="@+id/et_contraseña"
+            android:id="@+id/et_contra"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@drawable/circulo"
@@ -118,7 +118,7 @@
             android:textSize="14sp" />
 
         <TextView
-            android:id="@+id/lbl_repetir_contraseña"
+            android:id="@+id/txt_err_contra_r"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -128,7 +128,7 @@
             android:visibility="invisible"/>
 
         <EditText
-            android:id="@+id/et_repetir_contraseña"
+            android:id="@+id/et_contra_r"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
