@@ -31,7 +31,6 @@ public class Carga extends Fragment {
             progreso = Math.min(100, progreso + 5 + random.nextInt(15));
             barra.setProgress(progreso);
             texto.setText("Cargando datos... " + progreso + "%");
-
             if (progreso < 100) {
                 handler.postDelayed(this, 150 + random.nextInt(250));
             } else {
@@ -51,12 +50,19 @@ public class Carga extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         barra = view.findViewById(R.id.progressBar);
         texto = view.findViewById(R.id.loadingText);
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
         handler.post(paso);
     }
 
     @Override
-    public void onDestroyView() {
-        super.onDestroyView();
+    public void onPause() {
+        super.onPause();
         handler.removeCallbacksAndMessages(null);
     }
+
 }
