@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_habitante_nc"
+    app:startDestination="@id/inicioHabNC">
+
+    <fragment
+        android:id="@+id/inicioHabNC"
+        android:name="com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC"
+        android:label="fragment_inicio_hab_n_c"
+        tools:layout="@layout/fragment_inicio_hab_n_c" >
+        <action
+            android:id="@+id/action_inicioHabNC_to_ayuda"
+            app:destination="@id/ayuda" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ayuda"
+        android:name="com.ialexanderc.vecindex.fragmentos.general.Ayuda"
+        android:label="fragment_ayuda"
+        tools:layout="@layout/fragment_ayuda" >
+        <action
+            android:id="@+id/action_ayuda_to_inicioHabNC"
+            app:destination="@id/inicioHabNC" />
+    </fragment>
+</navigation>
