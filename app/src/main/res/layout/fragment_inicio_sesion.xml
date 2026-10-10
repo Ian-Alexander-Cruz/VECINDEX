@@ -28,19 +28,20 @@
         android:layout_marginStart="36dp"
         android:layout_marginEnd="36dp"
         android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@+id/btn_inicio_sesion"
+        app:layout_constraintBottom_toTopOf="@+id/btn_iniciar_sesion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/logo_view">
 
 
         <TextView
-            android:id="@+id/lbl_email"
+            android:id="@+id/txt_err_correo_is"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Email"
-            android:textColor="@android:color/white"
-            android:textSize="14sp" />
+            android:text="Ingresa un correo valido"
+            android:textColor="@color/rosa"
+            android:textSize="14sp"
+            android:visibility="invisible"/>
 
         <EditText
             android:id="@+id/et_email"
@@ -58,13 +59,14 @@
             />
 
         <TextView
-            android:id="@+id/lbl_contraseña"
+            android:id="@+id/txt_err_contra_is"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Contraseña"
             android:textColor="@android:color/white"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:visibility="invisible"/>
 
         <EditText
             android:id="@+id/et_contraseña"
@@ -84,7 +86,7 @@
 
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_inicio_sesion"
+        android:id="@+id/btn_iniciar_sesion"
         android:layout_width="280dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="28dp"
