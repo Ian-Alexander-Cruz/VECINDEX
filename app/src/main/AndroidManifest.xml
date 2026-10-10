@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VECINDEX">
         <activity
-            android:name=".activities.Habitante"
+            android:name=".activities.HabitanteActivity"
             android:exported="false" />
         <activity
             android:name=".activities.Acceso"

@@ -2,19 +2,17 @@ package com.ialexanderc.vecindex.fragmentos.general;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.ialexanderc.vecindex.activities.Habitante;
+import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
@@ -38,22 +36,22 @@ public class Registro extends Fragment {
         EditText etContra = view.findViewById(R.id.et_contra);
         MaterialButton btnRegistro = view.findViewById(R.id.btn_registro);
 
-        formulario = new Formulario(btnRegistro, Color.parseColor("#201C4E"))
-                .agregar(view.findViewById(R.id.et_nombre), view.findViewById(R.id.txt_err_nombre),
-                        s -> s.trim().matches(REGEX_NOMBRE))
-                .agregar(view.findViewById(R.id.et_correo), view.findViewById(R.id.txt_err_correo),
-                        s -> s.trim().matches(REGEX_EMAIL))
-                .agregar(view.findViewById(R.id.et_contra), view.findViewById(R.id.txt_err_contra),
-                        s -> s.matches(REGEX_CONTRA))
-                .agregar(view.findViewById(R.id.et_contra_r), view.findViewById(R.id.txt_err_contra_r),
-                        s -> s.equals(etContra.getText().toString()));
+//        formulario = new Formulario(btnRegistro, Color.parseColor("#201C4E"))
+//                .agregar(view.findViewById(R.id.et_nombre), view.findViewById(R.id.txt_err_nombre),
+//                        s -> s.trim().matches(REGEX_NOMBRE))
+//                .agregar(view.findViewById(R.id.et_correo), view.findViewById(R.id.txt_err_correo),
+//                        s -> s.trim().matches(REGEX_EMAIL))
+//                .agregar(view.findViewById(R.id.et_contra), view.findViewById(R.id.txt_err_contra),
+//                        s -> s.matches(REGEX_CONTRA))
+//                .agregar(view.findViewById(R.id.et_contra_r), view.findViewById(R.id.txt_err_contra_r),
+//                        s -> s.equals(etContra.getText().toString()));
 
         btnRegistro.setOnClickListener(v -> {
-            if (!formulario.validar()){
-                Toast.makeText(requireContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            irA(requireActivity(), Habitante.class);
+//            if (!formulario.validar()){
+//                Toast.makeText(requireContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
+//                return;
+//            }
+            irA(requireActivity(), HabitanteActivity.class);
         });
     }
 
