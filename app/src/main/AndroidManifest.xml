@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VECINDEX">
         <activity
+            android:name=".activities.Habitante"
+            android:exported="false" />
+        <activity
             android:name=".activities.Acceso"
             android:exported="true">
             <intent-filter>

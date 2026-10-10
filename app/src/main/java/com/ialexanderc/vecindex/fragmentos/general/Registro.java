@@ -1,5 +1,7 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.ialexanderc.vecindex.activities.Habitante;
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
@@ -50,8 +53,14 @@ public class Registro extends Fragment {
                 Toast.makeText(requireContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
                 return;
             }
-            //intent para el siguiente Activity
+            irA(requireActivity(), Habitante.class);
         });
+    }
+
+    public static void irA(Activity origen, Class<?> destino) {
+        origen.startActivity(new Intent(origen, destino));
+        origen.overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
+        origen.finish();
     }
 
     @Override
