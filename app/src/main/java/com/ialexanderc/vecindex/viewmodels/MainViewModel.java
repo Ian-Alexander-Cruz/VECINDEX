@@ -1,4 +1,4 @@
-package com.ialexanderc.vecindex;
+package com.ialexanderc.vecindex.viewmodels;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

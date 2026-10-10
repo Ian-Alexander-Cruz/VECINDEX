@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@drawable/bg_dialog_unirse"
+    android:padding="24dp"
+    tools:context=".fragmentos.habitante.Unirse">
+
+    <TextView
+        android:id="@+id/tv_titulo_unirse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Unirse a una comunidad"
+        android:textColor="@color/blanco"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_unirse_codigo"
+        style="@style/Widget.MaterialComponents.Button.Icon"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/azul"
+        android:text="Unirse a comunidad con código"
+        android:textAllCaps="false"
+        android:textColor="@color/blanco"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_codigo"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconTint="@color/terciario"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_titulo_unirse"
+        app:strokeColor="@color/terciario"
+        app:strokeWidth="1dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_buscar_comunidad"
+        style="@style/Widget.MaterialComponents.Button.Icon"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/azul"
+        android:text="Buscar comunidad"
+        android:textAllCaps="false"
+        android:textColor="@color/blanco"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/ic_buscar"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconTint="@color/terciario"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_unirse_codigo"
+        app:strokeColor="@color/terciario"
+        app:strokeWidth="1dp" />
+
+    <TextView
+        android:id="@+id/btn_cerrar_dialog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:padding="8dp"
+        android:text="Cerrar"
+        android:textColor="@color/terciario"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_buscar_comunidad" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

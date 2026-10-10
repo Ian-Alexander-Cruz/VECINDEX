@@ -29,12 +29,8 @@ public class Cabecera extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         view.findViewById(R.id.btn_menu_lateral).setOnClickListener(v -> {
-            if (getParentFragment() != null && getParentFragment().getView() != null) {
-                DrawerLayout drawer = getParentFragment().getView().findViewById(R.id.drawer);
-                if (drawer != null) {
-                    drawer.openDrawer(GravityCompat.START);
-                }
-            }
+            DrawerLayout drawer = requireActivity().findViewById(R.id.drawer);
+            if (drawer != null) drawer.openDrawer(GravityCompat.START);
         });
     }
 }
