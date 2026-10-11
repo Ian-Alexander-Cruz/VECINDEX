@@ -124,6 +124,7 @@
             android:background="@drawable/bg_boton_enviar"
             android:contentDescription="Enviar"
             android:src="@drawable/outline_send_24"
-            app:tint="@color/principal" />
+            app:tint="@color/principal"
+            android:stateListAnimator="@animator/button_press_animator"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

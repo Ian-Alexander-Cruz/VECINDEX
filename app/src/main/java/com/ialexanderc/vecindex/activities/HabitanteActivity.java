@@ -16,6 +16,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.ialexanderc.vecindex.fragmentos.general.ChatPrincipal;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
+import com.ialexanderc.vecindex.fragmentos.general.Mapa;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
@@ -64,7 +65,8 @@ public class HabitanteActivity extends AppCompatActivity {
                         con
                                 ? Arrays.asList(
                                 InicioHab::new,
-                                ChatPrincipal::new
+                                ChatPrincipal::new,
+                                Mapa::new
                         )
                                 : Arrays.asList(
                                 InicioHabNC::new,

@@ -1,0 +1,21 @@
+{
+  "version": 8,
+  "sources": {
+    "base": {
+      "type": "raster",
+      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "maxzoom": 19,
+      "attribution": "© OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    { "id": "fondo", "type": "background", "paint": { "background-color": "#2B286D" } },
+    {
+      "id": "base",
+      "type": "raster",
+      "source": "base",
+      "paint": { "raster-saturation": -0.2, "raster-brightness-max": 0.9 }
+    }
+  ]
+}
