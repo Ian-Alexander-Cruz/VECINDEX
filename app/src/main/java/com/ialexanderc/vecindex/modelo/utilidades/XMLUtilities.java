@@ -16,33 +16,6 @@ import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 
 public class XMLUtilities {
-
-    public static void agregarFragmentAlContenedor(Fragment fragment, LinearLayout linearLayoutContenedor, FragmentManager fragmentManager) {
-        if (linearLayoutContenedor == null || fragmentManager == null || fragment == null) return;
-
-        Context context = linearLayoutContenedor.getContext();
-        if (context == null) return;
-
-        LinearLayout contenedorHijo = new LinearLayout(context);
-        contenedorHijo.setId(View.generateViewId());
-
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        contenedorHijo.setLayoutParams(layoutParams);
-
-        linearLayoutContenedor.addView(contenedorHijo);
-
-        fragmentManager.beginTransaction()
-                .add(contenedorHijo.getId(), fragment)
-                .commit();
-    }
-
-    public static void limpiarContenedor(LinearLayout linearLayoutContenedor) {
-        linearLayoutContenedor.removeAllViews();
-    }
-
     public static void irA(FragmentManager fragmentManager, Fragment destino) {
         fragmentManager.beginTransaction()
                 .setCustomAnimations(
