@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:context=".fragmentos.habitante.CrearPeticionPregunta">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_dialog_unirse"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/txt_titulo_dialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Crear petición"
+            android:textColor="@color/blanco"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_pregunta_mapa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:text="¿Cómo deseas crear la petición?"
+            android:textColor="@color/blanco"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_peticion_con_mapa"
+            style="@style/Widget.MaterialComponents.Button.Icon"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/azul"
+            android:text="Con mapa"
+            android:textAllCaps="false"
+            android:textColor="@color/blanco"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_mapa"
+            app:iconGravity="textStart"
+            app:iconPadding="12dp"
+            app:iconTint="@color/terciario"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_pregunta_mapa"
+            app:strokeColor="@color/terciario"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_peticion_sin_mapa"
+            style="@style/Widget.MaterialComponents.Button.Icon"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/azul"
+            android:text="Sin mapa"
+            android:textAllCaps="false"
+            android:textColor="@color/blanco"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_no_mapa"
+            app:iconGravity="textStart"
+            app:iconPadding="12dp"
+            app:iconTint="@color/terciario"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_peticion_con_mapa"
+            app:strokeColor="@color/terciario"
+            app:strokeWidth="1dp" />
+
+        <TextView
+            android:id="@+id/btn_cerrar_dialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:text="Cerrar"
+            android:textColor="@color/terciario"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_peticion_sin_mapa" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

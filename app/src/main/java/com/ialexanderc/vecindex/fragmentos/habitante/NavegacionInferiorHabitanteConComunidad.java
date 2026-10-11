@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -43,6 +44,13 @@ public class NavegacionInferiorHabitanteConComunidad extends Fragment {
 
         vm.getPagina().observe(getViewLifecycleOwner(), p -> {
             for (int i = 0; i < items.length; i++) items[i].setSelected(i == p);
+        });
+
+        LinearLayout crear = view.findViewById(R.id.nav_crear_peticion);
+
+        crear.setOnClickListener(v ->{
+            CrearPeticionPregunta cpp = new CrearPeticionPregunta();
+            cpp.show(getParentFragmentManager(), "CrearPeticionPregunta");
         });
     }
 }

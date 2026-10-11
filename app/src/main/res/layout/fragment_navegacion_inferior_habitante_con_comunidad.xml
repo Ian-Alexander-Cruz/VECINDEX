@@ -54,8 +54,8 @@
         android:orientation="vertical"
         android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/nav_agregar"
-        app:layout_constraintStart_toEndOf="@+id/nav_home"
+        app:layout_constraintEnd_toStartOf="@id/nav_crear_peticion"
+        app:layout_constraintStart_toEndOf="@id/nav_home"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -73,7 +73,7 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/nav_agregar"
+        android:id="@+id/nav_crear_peticion"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="-20dp"
@@ -127,8 +127,8 @@
         android:orientation="vertical"
         android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/nav_account"
-        app:layout_constraintStart_toEndOf="@+id/nav_agregar"
+        app:layout_constraintEnd_toStartOf="@id/nav_account"
+        app:layout_constraintStart_toEndOf="@id/nav_crear_peticion"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
