@@ -1,6 +1,5 @@
 package com.ialexanderc.vecindex.fragmentos.habitante;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -33,7 +32,7 @@ public class NavegacionInferiorHabitanteConComunidad extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
 
-        int[] ids = {R.id.nav_home, R.id.nav_chat, R.id.nav_map, R.id.nav_account};
+        int[] ids = {R.id.nav_home, R.id.nav_chat, R.id.nav_map, R.id.nav_evento};
         View[] items = new View[ids.length];
         for (int i = 0; i < ids.length; i++) {
             int posicion = i;

@@ -11,16 +11,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.activities.HabitanteActivity;
+import com.ialexanderc.vecindex.activities.RepresentanteActivity;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
+import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link Unirse#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class Unirse extends DialogFragment {
 
     @Override
@@ -45,17 +44,27 @@ public class Unirse extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+
         view.findViewById(R.id.btn_cerrar_dialog).setOnClickListener(v -> dismiss());
 
         view.findViewById(R.id.btn_unirse_codigo).setOnClickListener(v -> {
-            vm.setConComunidad(true);
+            if (requireActivity() instanceof RepresentanteActivity) {
+                RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
+                vm.setConComunidad(true);
+            } else if (requireActivity() instanceof HabitanteActivity) {
+                HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+                vm.setConComunidad(true);
+            }
             dismiss();
         });
 
         view.findViewById(R.id.btn_buscar_comunidad).setOnClickListener(v -> {
-
+            if (requireActivity() instanceof RepresentanteActivity) {
+                RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
+            } else if (requireActivity() instanceof HabitanteActivity) {
+                HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+            }
+            dismiss();
         });
-
     }
 }

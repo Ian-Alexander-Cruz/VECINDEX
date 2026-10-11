@@ -17,6 +17,7 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
+import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
@@ -72,7 +73,7 @@ public class RepresentanteActivity extends AppCompatActivity {
                 pager.setCurrentItem(0, false);
 
                 Class<? extends Fragment> claseBarra = con
-                        ? NavegacionInferioRepresentanteSinComunidad.class
+                        ? NavegacionInferiorRepresentanteConComunidades.class
                         : NavegacionInferioRepresentanteSinComunidad.class;
 
                 Fragment actual = getSupportFragmentManager()

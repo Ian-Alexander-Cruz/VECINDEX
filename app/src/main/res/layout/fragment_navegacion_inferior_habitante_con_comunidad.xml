@@ -127,7 +127,7 @@
         android:orientation="vertical"
         android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/nav_account"
+        app:layout_constraintEnd_toStartOf="@id/nav_evento"
         app:layout_constraintStart_toEndOf="@id/nav_crear_peticion"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -146,7 +146,7 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/nav_account"
+        android:id="@+id/nav_evento"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="2dp"
