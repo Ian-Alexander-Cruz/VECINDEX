@@ -2,6 +2,6 @@
 <androidx.fragment.app.FragmentContainerView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/contenedor_chat"
-    android:name="com.ialexanderc.vecindex.fragmentos.general.Conversacion"
+    android:name="com.ialexanderc.vecindex.fragmentos.general.Chat"
     android:layout_width="match_parent"
     android:layout_height="match_parent" />

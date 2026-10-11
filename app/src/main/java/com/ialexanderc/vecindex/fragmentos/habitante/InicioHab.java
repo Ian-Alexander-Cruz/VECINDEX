@@ -38,8 +38,6 @@ public class InicioHab extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         //simulacion de datos solo para visualizar
-
-
         ((RecyclerView) view.findViewById(R.id.recycler)).setAdapter(new ItemsAdapter(Arrays.asList(
                 new Comunidad("Col. Los Pinos", "Vecinos organizados por una colonia más segura", "128 integrantes"),
                 new Publicacion("Corte de agua el sábado", "Habrá mantenimiento de 9:00 a 14:00 en toda la colonia.", "09 oct 2026"),
@@ -47,7 +45,6 @@ public class InicioHab extends Fragment {
                 new Peticion("Bache grande en Av. Reforma", "Bacheo", "En revisión", 14),
                 new Publicacion("Jornada de limpieza", "Este domingo en el parque. Lleven guantes.", "07 oct 2026"),
                 new Peticion("Falla en el alumbrado de la calle 3", "Alumbrado", "Pendiente", 9))));
-        android.util.Log.e("PRUEBA", "InicioHab se ha ejecutado");
 
     }
 }
