@@ -106,7 +106,8 @@ public class HabitanteActivity extends AppCompatActivity {
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) irAActivityIzquierda(this, Acceso.class, true);
-            else if (id == R.id.nav_configuracion) irAActivityDerecha(this, ConfiguracionActivity.class, false);
+            else if (id == R.id.nav_configuracion)
+                irAActivityDerecha(this, ConfiguracionActivity.class, false);
             return false;
         });
     }

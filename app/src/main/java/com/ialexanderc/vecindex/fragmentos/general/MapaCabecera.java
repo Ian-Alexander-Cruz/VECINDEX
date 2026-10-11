@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
-import com.ialexanderc.vecindex.viewmodels.MapaViewModel;
 
 public class MapaCabecera extends Fragment {
 
@@ -20,18 +19,5 @@ public class MapaCabecera extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        MapaViewModel vm = new ViewModelProvider(requireParentFragment()).get(MapaViewModel.class);
-        TextView conteo = view.findViewById(R.id.txt_map_conteo);
-
-        view.findViewById(R.id.btn_map_centrar).setOnClickListener(v -> vm.pedirCentrar());
-
-        vm.getPeticiones().observe(getViewLifecycleOwner(), lista -> {
-            int total = 0;
-            for (Peticion p : lista) if (p.tieneUbicacion()) total++;
-            conteo.setText(total + (total == 1 ? " petición" : " peticiones"));
-        });
-
-        vm.getCompatible().observe(getViewLifecycleOwner(), ok ->
-                view.setVisibility(ok ? View.VISIBLE : View.GONE));
     }
 }

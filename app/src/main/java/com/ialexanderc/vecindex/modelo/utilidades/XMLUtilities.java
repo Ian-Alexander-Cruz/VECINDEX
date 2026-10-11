@@ -55,20 +55,24 @@ public class XMLUtilities {
     }
 
 
-    public static void irAActivityDerecha(Activity origen, Class<?> destino, boolean finish) {
-        origen.startActivity(new Intent(origen, destino));
+    public static Intent irAActivityDerecha(Activity origen, Class<?> destino, boolean finish) {
+        Intent intent = new Intent(origen, destino);
+        origen.startActivity(intent);
         origen.overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
         if (finish){
             origen.finish();
         }
+        return intent;
     }
 
-    public static void irAActivityIzquierda(Activity origen, Class<?> destino, boolean finish) {
-        origen.startActivity(new Intent(origen, destino));
+    public static Intent irAActivityIzquierda(Activity origen, Class<?> destino, boolean finish) {
+        Intent intent = new Intent(origen, destino);
+        origen.startActivity(intent);
         origen.overridePendingTransition(R.anim.deslizar_izquierda_entrada, R.anim.deslizar_derecha_salida);
         if (finish){
             origen.finish();
         }
+        return intent;
     }
 
     public static void colorearBoton(MaterialButton boton, boolean valido, int colorBoton) {

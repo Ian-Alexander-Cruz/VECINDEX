@@ -28,4 +28,3 @@ public class Comunidad implements ItemLista {
         ((TextView) v.findViewById(R.id.txt_com_integrantes)).setText(integrantes);
     }
 }
-

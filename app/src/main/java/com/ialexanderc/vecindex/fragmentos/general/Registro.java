@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.fragmentos.general;
 
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,12 +19,6 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 
 public class Registro extends Fragment {
-    private static final String REGEX_NOMBRE = "^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]{1,30}$";
-    private static final String REGEX_EMAIL = "^[\\w.+-]{1,60}@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$";
-    private static final String REGEX_CONTRA = "^(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S{6,}$";
-    private Formulario formulario;
-
-
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -33,31 +28,10 @@ public class Registro extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        EditText etContra = view.findViewById(R.id.et_contra);
         MaterialButton btnRegistro = view.findViewById(R.id.btn_registro);
-
-//        formulario = new Formulario(btnRegistro, Color.parseColor("#201C4E"))
-//                .agregar(view.findViewById(R.id.et_nombre), view.findViewById(R.id.txt_err_nombre),
-//                        s -> s.trim().matches(REGEX_NOMBRE))
-//                .agregar(view.findViewById(R.id.et_correo), view.findViewById(R.id.txt_err_correo),
-//                        s -> s.trim().matches(REGEX_EMAIL))
-//                .agregar(view.findViewById(R.id.et_contra), view.findViewById(R.id.txt_err_contra),
-//                        s -> s.matches(REGEX_CONTRA))
-//                .agregar(view.findViewById(R.id.et_contra_r), view.findViewById(R.id.txt_err_contra_r),
-//                        s -> s.equals(etContra.getText().toString()));
-
         btnRegistro.setOnClickListener(v -> {
-//            if (!formulario.validar()){
-//                Toast.makeText(requireContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
-//                return;
-//            }
             irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
         });
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        formulario = null;
-    }
 }
