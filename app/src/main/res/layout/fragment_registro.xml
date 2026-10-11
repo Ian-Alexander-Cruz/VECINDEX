@@ -9,7 +9,7 @@
     tools:context=".fragmentos.general.Registro">
 
     <ImageView
-        android:id="@+id/logo_view"
+        android:id="@+id/img_logo_view"
         android:layout_width="231dp"
         android:layout_height="234dp"
         android:src="@drawable/img"
@@ -23,7 +23,7 @@
         android:id="@+id/txt_titulo_registro"
         android:layout_width="match_parent"
         android:layout_height="30dp"
-        app:layout_constraintTop_toBottomOf="@+id/logo_view"
+        app:layout_constraintTop_toBottomOf="@+id/img_logo_view"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:textAlignment="center"

@@ -48,8 +48,8 @@ public class Carga extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        barra = view.findViewById(R.id.progressBar);
-        texto = view.findViewById(R.id.loadingText);
+        barra = view.findViewById(R.id.pb_estado_carga);
+        texto = view.findViewById(R.id.txt_cargando_info);
 
     }
 

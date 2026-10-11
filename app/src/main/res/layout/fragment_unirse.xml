@@ -10,7 +10,7 @@
     tools:context=".fragmentos.habitante.Unirse">
 
     <TextView
-        android:id="@+id/tv_titulo_unirse"
+        android:id="@+id/txt_titulo_unirse"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Unirse a una comunidad"
@@ -38,7 +38,7 @@
         app:iconTint="@color/terciario"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_titulo_unirse"
+        app:layout_constraintTop_toBottomOf="@id/txt_titulo_unirse"
         app:strokeColor="@color/terciario"
         app:strokeWidth="1dp" />
 

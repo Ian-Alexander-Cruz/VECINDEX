@@ -59,7 +59,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="● Pendiente"
+                        android:text="Pendiente"
                         android:textColor="@color/rosa"
                         android:textSize="11sp" />
 
@@ -67,7 +67,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="● En revisión"
+                        android:text="En revisión"
                         android:textColor="#FFB300"
                         android:textSize="11sp" />
 
@@ -75,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="● Resuelta"
+                        android:text="Resuelta"
                         android:textColor="@color/terciario"
                         android:textSize="11sp" />
                 </LinearLayout>

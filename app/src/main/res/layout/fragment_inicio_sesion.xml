@@ -10,7 +10,7 @@
 
 
     <ImageView
-        android:id="@+id/logo_view"
+        android:id="@+id/img_logo_view"
         android:layout_width="231dp"
         android:layout_height="234dp"
         android:src="@drawable/img"
@@ -31,7 +31,7 @@
         app:layout_constraintBottom_toTopOf="@+id/btn_iniciar_sesion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logo_view">
+        app:layout_constraintTop_toBottomOf="@+id/img_logo_view">
 
 
         <TextView
