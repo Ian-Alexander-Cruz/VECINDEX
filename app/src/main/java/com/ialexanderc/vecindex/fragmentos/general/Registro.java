@@ -1,7 +1,7 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import android.app.Activity;
-import android.content.Intent;
+import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -51,14 +51,8 @@ public class Registro extends Fragment {
 //                Toast.makeText(requireContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
 //                return;
 //            }
-            irA(requireActivity(), HabitanteActivity.class);
+            irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
         });
-    }
-
-    public static void irA(Activity origen, Class<?> destino) {
-        origen.startActivity(new Intent(origen, destino));
-        origen.overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
-        origen.finish();
     }
 
     @Override

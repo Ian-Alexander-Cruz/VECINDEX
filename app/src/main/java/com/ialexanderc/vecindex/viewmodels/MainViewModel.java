@@ -4,8 +4,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.ialexanderc.vecindex.modelo.Habitante.Habitante;
-import com.ialexanderc.vecindex.modelo.Representante.Representante;
+import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.representante.Representante;
 
 public class MainViewModel extends ViewModel {
     private final MutableLiveData<Habitante> habitante = new MutableLiveData<>();

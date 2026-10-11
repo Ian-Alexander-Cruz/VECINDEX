@@ -1,8 +1,8 @@
-package com.ialexanderc.vecindex.modelo.Habitante;
+package com.ialexanderc.vecindex.modelo.habitante;
 
-import com.ialexanderc.vecindex.modelo.General.Comunidad;
-import com.ialexanderc.vecindex.modelo.General.Configuracion;
-import com.ialexanderc.vecindex.modelo.General.Usuario;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
+import com.ialexanderc.vecindex.modelo.general.Configuracion;
+import com.ialexanderc.vecindex.modelo.general.Usuario;
 
 import java.io.Serializable;
 

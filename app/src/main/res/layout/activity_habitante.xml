@@ -33,6 +33,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/navegacion_inferior"
             android:name="com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad"

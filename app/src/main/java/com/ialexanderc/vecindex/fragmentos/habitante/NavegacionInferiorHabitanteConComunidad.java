@@ -1,13 +1,18 @@
 package com.ialexanderc.vecindex.fragmentos.habitante;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 
 public class NavegacionInferiorHabitanteConComunidad extends Fragment {
@@ -16,8 +21,28 @@ public class NavegacionInferiorHabitanteConComunidad extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
+    @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_navegacion_inferior_habitante_con_comunidad, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+
+        int[] ids = {R.id.nav_home, R.id.nav_chat, R.id.nav_map, R.id.nav_account};
+        View[] items = new View[ids.length];
+        for (int i = 0; i < ids.length; i++) {
+            int posicion = i;
+            items[i] = view.findViewById(ids[i]);
+            items[i].setOnClickListener(v -> vm.setPagina(posicion));
+        }
+
+
+        vm.getPagina().observe(getViewLifecycleOwner(), p -> {
+            for (int i = 0; i < items.length; i++) items[i].setSelected(i == p);
+        });
     }
 }

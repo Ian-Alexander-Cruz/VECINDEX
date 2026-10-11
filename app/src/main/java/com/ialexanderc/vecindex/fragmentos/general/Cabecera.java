@@ -32,5 +32,6 @@ public class Cabecera extends Fragment {
             DrawerLayout drawer = requireActivity().findViewById(R.id.drawer);
             if (drawer != null) drawer.openDrawer(GravityCompat.START);
         });
+
     }
 }

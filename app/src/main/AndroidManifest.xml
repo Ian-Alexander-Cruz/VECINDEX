@@ -12,8 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VECINDEX">
         <activity
-            android:name=".activities.HabitanteActivity"
+            android:name=".activities.ConfiguracionActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.HabitanteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <activity
             android:name=".activities.Acceso"
             android:exported="true">

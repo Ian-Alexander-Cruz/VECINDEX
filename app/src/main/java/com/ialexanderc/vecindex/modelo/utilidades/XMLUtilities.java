@@ -1,6 +1,8 @@
 package com.ialexanderc.vecindex.modelo.utilidades;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,6 +52,23 @@ public class XMLUtilities {
                         R.anim.deslizar_derecha_salida)
                 .addToBackStack(null)
                 .commit();
+    }
+
+
+    public static void irAActivityDerecha(Activity origen, Class<?> destino, boolean finish) {
+        origen.startActivity(new Intent(origen, destino));
+        origen.overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
+        if (finish){
+            origen.finish();
+        }
+    }
+
+    public static void irAActivityIzquierda(Activity origen, Class<?> destino, boolean finish) {
+        origen.startActivity(new Intent(origen, destino));
+        origen.overridePendingTransition(R.anim.deslizar_izquierda_entrada, R.anim.deslizar_derecha_salida);
+        if (finish){
+            origen.finish();
+        }
     }
 
     public static void colorearBoton(MaterialButton boton, boolean valido, int colorBoton) {

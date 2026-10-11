@@ -1,4 +1,4 @@
-package com.ialexanderc.vecindex.modelo.General;
+package com.ialexanderc.vecindex.modelo.general;
 
 import java.io.Serializable;
 
