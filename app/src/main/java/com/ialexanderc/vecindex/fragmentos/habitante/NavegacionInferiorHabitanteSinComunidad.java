@@ -20,6 +20,7 @@ public class NavegacionInferiorHabitanteSinComunidad extends Fragment {
 
 
     public NavegacionInferiorHabitanteSinComunidad() {
+
     }
 
     @Nullable

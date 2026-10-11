@@ -55,7 +55,6 @@ public class HabitanteActivity extends AppCompatActivity {
                     .setReorderingAllowed(true)
                     .replace(R.id.navegacion_inferior, destino, null)
                     .commit();
-
         });
     }
 }
