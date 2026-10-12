@@ -7,7 +7,7 @@
     <!-- Fondo del mapa con pliegues -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="?colorTertiary"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
@@ -16,7 +16,7 @@
     <!-- Líneas internas de plegado -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="?colorTertiary"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
@@ -24,6 +24,6 @@
 
     <!-- Marcador / Pin de ubicación central -->
     <path
-        android:fillColor="#03DAC5"
+        android:fillColor="?colorTertiary"
         android:pathData="M12,8C10.9,8 10,8.9 10,10C10,11.5 12,14 12,14C12,14 14,11.5 14,10C14,8.9 13.1,8 12,8Z" />
 </vector>

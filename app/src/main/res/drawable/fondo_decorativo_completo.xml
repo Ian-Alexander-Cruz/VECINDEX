@@ -7,38 +7,38 @@
 
 
     <path
-        android:fillColor="#2F3062"
+        android:fillColor="?colorSecondary"
         android:pathData="M0,0 h360 v640 h-360 z" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="?colorTertiary"
         android:strokeWidth="1"
         android:pathData="M 0,0 m -225,0 a 225,225 0 1,0 450,0 a 225,225 0 1,0 -450,0" />
 
     <path
-        android:fillColor="#DA0372"
+        android:fillColor="?colorPrimaryVariant"
         android:pathData="M 0,0 m -70,0 a 70,70 0 1,0 140,0 a 70,70 0 1,0 -140,0" />
 
     <path
-        android:fillColor="#DA0372"
+        android:fillColor="?colorPrimaryVariant"
         android:pathData="M 360,0 m -70,0 a 70,70 0 1,0 140,0 a 70,70 0 1,0 -140,0" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="?colorTertiary"
         android:strokeWidth="1"
         android:pathData="M 360,448 m -190,0 a 190,190 0 1,0 380,0 a 190,190 0 1,0 -380,0" />
 
     <path
-        android:fillColor="#DA0372"
+        android:fillColor="?colorPrimaryVariant"
         android:pathData="M 360,448 m -70,0 a 70,70 0 1,0 140,0 a 70,70 0 1,0 -140,0" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="?colorTertiary"
         android:strokeWidth="1"
         android:pathData="M 0,640 m -210,0 a 210,210 0 1,0 420,0 a 210,210 0 1,0 -420,0" />
 
     <path
-        android:fillColor="#DA0372"
+        android:fillColor="?colorPrimaryVariant"
         android:pathData="M 0,640 m -70,0 a 70,70 0 1,0 140,0 a 70,70 0 1,0 -140,0" />
 
 </vector>
