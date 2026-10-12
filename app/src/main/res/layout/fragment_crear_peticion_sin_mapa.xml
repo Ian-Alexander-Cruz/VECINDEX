@@ -13,7 +13,6 @@
         android:background="@drawable/bg_dialog_unirse"
         android:padding="24dp">
 
-        <!-- Título -->
         <TextView
             android:id="@+id/txt_titulo_dialog"
             android:layout_width="wrap_content"
@@ -26,7 +25,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Tipo de problema -->
         <Spinner
             android:id="@+id/spinner_tipo_problema"
             android:layout_width="0dp"
@@ -38,7 +36,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog" />
 
-        <!-- Título de la petición -->
         <EditText
             android:id="@+id/et_titulo_peticion"
             android:layout_width="0dp"
@@ -54,7 +51,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/spinner_tipo_problema" />
-        <!-- Descripción detallada -->
+
         <EditText
             android:id="@+id/et_descripcion_peticion"
             android:layout_width="0dp"
@@ -72,7 +69,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_titulo_peticion" />
 
-        <!-- Dirección -->
         <EditText
             android:id="@+id/et_direccion_problema"
             android:layout_width="0dp"
@@ -89,7 +85,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_descripcion_peticion" />
 
-        <!-- Detalles para identificar el lugar -->
         <EditText
             android:id="@+id/et_detalles_ubicacion"
             android:layout_width="0dp"
@@ -107,7 +102,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_direccion_problema" />
 
-        <!-- Fotografías de evidencia -->
         <ImageView
             android:id="@+id/img_fotos_evidencia"
             android:layout_width="0dp"
@@ -121,27 +115,25 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_detalles_ubicacion" />
 
-        <!-- Texto fotografías -->
         <TextView
             android:id="@+id/txt_fotos_evidencia"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Adjuntar fotografías de la evidencia"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/img_fotos_evidencia" />
 
-        <!-- Enviar petición -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_enviar_peticion"
             style="@style/Widget.MaterialComponents.Button.Icon"
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/azul"
+            android:backgroundTint="?colorPrimary"
             android:text="Enviar petición"
             android:textAllCaps="false"
             android:textColor="@color/blanco"
@@ -149,14 +141,13 @@
             app:icon="@drawable/ic_agregar"
             app:iconGravity="textStart"
             app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
+            app:iconTint="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_fotos_evidencia"
-            app:strokeColor="@color/terciario"
+            app:strokeColor="?colorTertiary"
             app:strokeWidth="1dp" />
 
-        <!-- Cerrar -->
         <TextView
             android:id="@+id/btn_cerrar_dialog"
             android:layout_width="wrap_content"
@@ -166,7 +157,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:text="Cerrar"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"

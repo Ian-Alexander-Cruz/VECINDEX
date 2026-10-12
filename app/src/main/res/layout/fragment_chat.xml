@@ -9,7 +9,7 @@
         android:id="@+id/chat_header"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:background="@color/secundario"
+        android:background="?colorSecondary"
         android:paddingHorizontal="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +27,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:strokeColor="@color/terciario"
+            app:strokeColor="?colorTertiary"
             app:strokeWidth="1.5dp">
 
             <ImageView
@@ -59,7 +59,7 @@
                 android:id="@+id/txt_chat_estado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/terciario"
+                android:textColor="?colorTertiary"
                 android:textSize="12sp" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

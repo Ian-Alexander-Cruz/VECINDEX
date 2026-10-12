@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
+<!-- Comentado ya que no se puede mostrar sin back-->
 <!--    <org.maplibre.android.maps.MapView-->
 <!--        android:id="@+id/mapView"-->
 <!--        android:layout_width="match_parent"-->
@@ -16,7 +16,7 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:padding="32dp"
-        android:textColor="@color/terciario"
+        android:textColor="?colorTertiary"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -22,7 +22,7 @@
                 android:bottomRightRadius="28dp" />
             <stroke
                 android:width="1dp"
-                android:color="?colorSecondaryContainer" />
+                android:color="?colorTertiaryContainer" />
         </shape>
     </item>
 </layer-list>

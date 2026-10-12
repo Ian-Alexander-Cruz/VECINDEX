@@ -51,10 +51,10 @@
         android:layout_width="300dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="@color/principal"
+        android:background="?colorPrimary"
         app:headerLayout="@layout/fragment_nav_header_lateral"
         app:itemBackground="@drawable/nav_item_selector"
-        app:itemIconTint="@color/terciario"
+        app:itemIconTint="?colorTertiary"
         app:itemTextColor="@color/blanco"
         app:menu="@menu/menu_lateral_habitante" />
 

@@ -17,7 +17,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/terciario" />
+        app:tint="?colorTertiary" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -36,7 +36,7 @@
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/blanco"
             app:strokeWidth="1.5dp"
-            app:strokeColor="@color/terciario">
+            app:strokeColor="?colorTertiary">
 
             <ImageView
                 android:id="@+id/img_logo_cabecera"

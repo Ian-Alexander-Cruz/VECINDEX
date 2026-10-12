@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/principal"
+    android:background="?colorPrimary"
     android:orientation="vertical"
     android:padding="24dp">
 
@@ -15,7 +15,7 @@
         android:letterSpacing="0.1"
         android:paddingHorizontal="12dp"
         android:paddingVertical="4dp"
-        android:textColor="@color/terciario"
+        android:textColor="?colorTertiary"
         android:textSize="10sp"
         android:textStyle="bold" />
 
@@ -33,7 +33,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:textColor="@color/terciario"
+        android:textColor="?colorTertiary"
         android:textSize="14sp"
         android:textStyle="bold" />
 
@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:text="Ir al chat del evento"
-        android:textColor="@color/principal"
-        app:backgroundTint="@color/terciario"
+        android:textColor="?colorPrimary"
+        app:backgroundTint="?colorTertiary"
         app:cornerRadius="24dp" />
 </LinearLayout>

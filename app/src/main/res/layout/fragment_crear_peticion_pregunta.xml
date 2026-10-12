@@ -44,7 +44,7 @@
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/azul"
+            android:backgroundTint="?colorTertiaryContainer"
             android:text="Con mapa"
             android:textAllCaps="false"
             android:textColor="@color/blanco"
@@ -52,11 +52,11 @@
             app:icon="@drawable/ic_mapa"
             app:iconGravity="textStart"
             app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
+            app:iconTint="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_pregunta_mapa"
-            app:strokeColor="@color/terciario"
+            app:strokeColor="?colorTertiary"
             app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -65,7 +65,7 @@
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/azul"
+            android:backgroundTint="?colorTertiaryContainer"
             android:text="Sin mapa"
             android:textAllCaps="false"
             android:textColor="@color/blanco"
@@ -73,11 +73,11 @@
             app:icon="@drawable/ic_no_mapa"
             app:iconGravity="textStart"
             app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
+            app:iconTint="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_peticion_con_mapa"
-            app:strokeColor="@color/terciario"
+            app:strokeColor="?colorTertiary"
             app:strokeWidth="1dp" />
 
         <TextView
@@ -89,7 +89,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:text="Cerrar"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"

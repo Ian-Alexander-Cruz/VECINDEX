@@ -39,7 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Ingresa un correo valido"
-            android:textColor="@color/rosa"
+            android:textColor="?colorPrimaryVariant"
             android:textSize="14sp"
             android:visibility="invisible"/>
 
@@ -90,7 +90,7 @@
         android:layout_width="280dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="28dp"
-        android:backgroundTint="#201C4E"
+        android:backgroundTint="?colorPrimary"
         android:paddingTop="15dp"
         android:paddingBottom="15dp"
         android:text="Iniciar sesión"
@@ -98,14 +98,14 @@
         android:textColor="@android:color/white"
         android:textSize="16sp"
         app:cornerRadius="32dp"
-        app:strokeColor="#3B3293"
+        app:strokeColor="?colorPrimary"
         app:strokeWidth="2dp"
         app:layout_constraintBottom_toTopOf="@+id/txt_footer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/layout_inputs"
         android:stateListAnimator="@animator/button_press_animator"
-        app:rippleColor="@color/terciario"/>
+        app:rippleColor="?colorTertiary"/>
 
 
     <TextView
@@ -128,7 +128,7 @@
         android:layout_height="wrap_content"
         android:text="INGRESE EN CORREO &quot;HABITANTE&quot; PARA ENTRAR AL MENU DE HABITANTE O &quot;REPRESENTANTE&quot; PARA ENTRAR AL MENÚ DE REPRESENTANTE"
         android:textAlignment="center"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/blanco"
         app:layout_constraintBottom_toTopOf="@+id/layout_inputs"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

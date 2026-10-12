@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Menu principal"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="8sp" />
     </LinearLayout>
 
@@ -60,7 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Chat"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="8sp" />
     </LinearLayout>
 
@@ -82,7 +82,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="56dp"
             android:layout_height="56dp"
-            app:cardBackgroundColor="@color/terciario"
+            app:cardBackgroundColor="?colorTertiary"
             app:cardCornerRadius="28dp"
             app:cardElevation="8dp"
             app:strokeWidth="0dp">
@@ -92,7 +92,7 @@
                 android:layout_height="match_parent"
                 android:padding="12dp"
                 android:src="@drawable/baseline_backup_24"
-                app:tint="@color/principal" />
+                app:tint="?colorPrimary" />
         </com.google.android.material.card.MaterialCardView>
 
         <TextView
@@ -101,7 +101,7 @@
             android:layout_marginTop="4dp"
             android:text="Subir"
             android:textAlignment="center"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -130,7 +130,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Mapa"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="8sp" />
     </LinearLayout>
 
@@ -157,7 +157,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Eventos"
-            android:textColor="@color/terciario"
+            android:textColor="?colorTertiary"
             android:textSize="8sp" />
     </LinearLayout>
 
