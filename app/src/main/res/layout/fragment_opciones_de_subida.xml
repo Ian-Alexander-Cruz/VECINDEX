@@ -22,7 +22,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_unirse_codigo"
+        android:id="@+id/btn_evento"
         style="@style/Widget.MaterialComponents.Button.Icon"
         android:layout_width="0dp"
         android:layout_height="60dp"
@@ -43,7 +43,7 @@
         app:strokeWidth="1dp" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_buscar_comunidad"
+        android:id="@+id/btn_info"
         style="@style/Widget.MaterialComponents.Button.Icon"
         android:layout_width="0dp"
         android:layout_height="60dp"
@@ -59,7 +59,7 @@
         app:iconTint="@color/terciario"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_unirse_codigo"
+        app:layout_constraintTop_toBottomOf="@id/btn_evento"
         app:strokeColor="@color/terciario"
         app:strokeWidth="1dp" />
 
@@ -75,6 +75,6 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_buscar_comunidad" />
+        app:layout_constraintTop_toBottomOf="@id/btn_info" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

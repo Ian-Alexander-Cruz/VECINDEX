@@ -1,11 +1,5 @@
 package com.ialexanderc.vecindex.modelo.general;
 
-import android.view.View;
-import android.widget.TextView;
-
-import com.google.android.material.button.MaterialButton;
-import com.ialexanderc.vecindex.R;
-
 public class Peticion{
     private final String titulo, tipo, estatus;
     private final int apoyos;

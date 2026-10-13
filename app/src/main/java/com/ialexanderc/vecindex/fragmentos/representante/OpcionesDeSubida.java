@@ -40,7 +40,11 @@ public class OpcionesDeSubida extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Button boton = view.findViewById(R.id.btn_cerrar_dialog);
-
+        view.findViewById(R.id.btn_evento).setOnClickListener(v -> {
+            dismiss();
+            CrearEvento crearEvento = new CrearEvento();
+            crearEvento.show(getParentFragmentManager(), "CrearEvento");
+        });
         boton.setOnClickListener(v -> dismiss());
     }
 }

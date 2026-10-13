@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tipos_evento">
+        <item>Evento de caridad</item>
+        <item>Evento de la alcaldía</item>
+    </string-array>
+</resources>

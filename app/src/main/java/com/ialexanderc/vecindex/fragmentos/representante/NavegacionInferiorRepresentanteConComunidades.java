@@ -12,7 +12,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.fragmentos.habitante.CrearPeticionPregunta;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 

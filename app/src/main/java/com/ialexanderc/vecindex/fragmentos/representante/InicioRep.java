@@ -1,4 +1,4 @@
-package com.ialexanderc.vecindex.modelo.representante;
+package com.ialexanderc.vecindex.fragmentos.representante;
 
 import android.os.Bundle;
 import android.view.View;

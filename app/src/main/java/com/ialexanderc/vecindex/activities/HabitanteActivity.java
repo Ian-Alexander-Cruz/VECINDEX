@@ -13,9 +13,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.navigation.NavigationView;
-import com.ialexanderc.vecindex.fragmentos.general.ChatPrincipal;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
+import com.ialexanderc.vecindex.fragmentos.general.ChatPrincipal;
 import com.ialexanderc.vecindex.fragmentos.general.Eventos;
 import com.ialexanderc.vecindex.fragmentos.general.Mapa;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
