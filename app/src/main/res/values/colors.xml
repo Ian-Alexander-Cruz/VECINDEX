@@ -1,21 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- MODO DÍA -->
-    <color name="principal_light">#37A2F8</color>
-    <color name="secundario_light">#8BD7F4</color>
-    <color name="terciario_light">#0039BF</color>
-    <color name="rosa_light">#E91E83</color>
-    <color name="azul_light">#B8BCEB</color>
 
     <!-- NEUTROS -->
     <color name="blanco">#FFFFFF</color>
     <color name="negro">#000000</color>
 
-    <!-- MODO OSCURO -->
-    <color name="principal">#2F3062</color>
-    <color name="secundario">#2B286D</color>
-    <color name="terciario">#03DAC5</color>
-    <color name="rosa">#DA0372</color>
-    <color name="azul">#212352</color>
+    <!-- MODO DÍA -->
+    <color name="principal">#37A2F8</color>
+    <color name="secundario">#8BD7F4</color>
+    <color name="terciario">#0039BF</color>
+    <color name="rosa">#E91E83</color>
+    <color name="azul">#B8BCEB</color>
 
 </resources>
