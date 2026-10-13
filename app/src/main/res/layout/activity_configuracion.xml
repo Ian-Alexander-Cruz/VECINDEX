@@ -53,7 +53,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginTop="12dp"
-        android:background="@color/terciario"
         app:layout_constraintTop_toBottomOf="@id/txt_descripcion_tema"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
