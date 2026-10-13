@@ -63,7 +63,7 @@
         app:strokeColor="@color/terciario"
         app:strokeWidth="1dp" />
 
-    <TextView
+    <Button
         android:id="@+id/btn_cerrar_dialog"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -73,8 +73,6 @@
         android:textColor="@color/terciario"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:clickable="true"
-        android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_buscar_comunidad" />
