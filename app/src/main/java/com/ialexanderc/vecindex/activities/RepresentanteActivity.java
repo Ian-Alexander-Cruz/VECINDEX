@@ -14,10 +14,14 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.navigation.NavigationView;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.fragmentos.general.Chat;
+import com.ialexanderc.vecindex.fragmentos.general.Eventos;
+import com.ialexanderc.vecindex.fragmentos.general.Mapa;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
+import com.ialexanderc.vecindex.modelo.representante.InicioRep;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
@@ -62,10 +66,15 @@ public class RepresentanteActivity extends AppCompatActivity {
                         this,
                         con
                                 ? Arrays.asList(
+                                        InicioRep::new,
+                                        Chat::new,
+                                        Mapa::new,
+                                        Eventos::new
+
                         )
                                 : Arrays.asList(
-                                InicioRepNC::new,
-                                Ayuda::new
+                                        InicioRepNC::new,
+                                        Ayuda::new
                         )
                 ));
 

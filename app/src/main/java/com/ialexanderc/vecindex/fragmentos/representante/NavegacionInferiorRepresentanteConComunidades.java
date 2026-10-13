@@ -45,8 +45,8 @@ public class NavegacionInferiorRepresentanteConComunidades extends Fragment {
         LinearLayout crear = view.findViewById(R.id.nav_agregar);
 
         crear.setOnClickListener(v ->{
-            CrearPeticionPregunta cpp = new CrearPeticionPregunta();
-            cpp.show(getParentFragmentManager(), "CrearPeticionPregunta");
+            OpcionesDeSubida ods = new OpcionesDeSubida();
+            ods.show(getParentFragmentManager(), "OpcionesDeSubida");
         });
     }
 }

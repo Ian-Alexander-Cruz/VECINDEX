@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,68 +7,73 @@
     android:padding="20dp"
     tools:context=".fragmentos.general.Ayuda">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Necesitas ayuda?"
-        android:textColor="?colorTertiary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Necesitas ayuda?"
+            android:textColor="?colorTertiary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Aquí encontrarás información para utilizar la aplicación."
-        android:textColor="?colorTertiary"
-        android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Aquí encontrarás información para utilizar la aplicación."
+            android:textColor="?colorTertiary"
+            android:textSize="16sp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Cómo crear una comunidad?"
-        android:textColor="?colorTertiary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Cómo crear una comunidad?"
+            android:textColor="?colorTertiary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Los representantes crearan una comunidad con el botón inferior que dice crear comunidad, luego ingresarán los datos que se solicitan para poder finalizar el proceso de creación. Posteriormente, podrán aceptar o rechazar las solicitudes para poder entrar a la comunidad."
-        android:textColor="?colorTertiary"
-        android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Los representantes crearan una comunidad con el botón inferior que dice crear comunidad, luego ingresarán los datos que se solicitan para poder finalizar el proceso de creación. Posteriormente, podrán aceptar o rechazar las solicitudes para poder entrar a la comunidad."
+            android:textColor="?colorTertiary"
+            android:textSize="16sp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Cómo unirse a una comunidad?"
-        android:textColor="?colorTertiary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Cómo unirse a una comunidad?"
+            android:textColor="?colorTertiary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Los habitantes podrán entrar a una comunidad con el botón inferior que dice unirse, luego buscarán la comunidad a la que se quieran ingresar o en su defecto ingresarán el código para ingresar a la comunidad."
-        android:textColor="?colorTertiary"
-        android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Los habitantes podrán entrar a una comunidad con el botón inferior que dice unirse, luego buscarán la comunidad a la que se quieran ingresar o en su defecto ingresarán el código para ingresar a la comunidad."
+            android:textColor="?colorTertiary"
+            android:textSize="16sp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Qué son las peticiones?"
-        android:textColor="?colorTertiary"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Qué son las peticiones?"
+            android:textColor="?colorTertiary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Las peticiones son información que le dan al representante sobre los problemas de infraestrucutra para poder destinar el presupuesto a esos problemas."
-        android:textColor="?colorTertiary"
-        android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Las peticiones son información que le dan al representante sobre los problemas de infraestrucutra para poder destinar el presupuesto a esos problemas."
+            android:textColor="?colorTertiary"
+            android:textSize="16sp" />
+    </LinearLayout>
 
-</LinearLayout>
+</ScrollView>
