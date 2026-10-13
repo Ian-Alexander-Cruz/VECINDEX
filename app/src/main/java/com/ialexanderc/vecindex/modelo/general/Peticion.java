@@ -5,9 +5,8 @@ import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.modelo.utilidades.ItemLista;
 
-public class Peticion implements ItemLista {
+public class Peticion{
     private final String titulo, tipo, estatus;
     private final int apoyos;
     private final double latitud, longitud;
@@ -33,14 +32,4 @@ public class Peticion implements ItemLista {
     public double getLongitud() { return longitud; }
     public boolean tieneUbicacion() { return !Double.isNaN(latitud) && !Double.isNaN(longitud); }
 
-    @Override
-    public int layout() { return R.layout.item_peticion; }
-
-    @Override
-    public void enlazar(View v) {
-        ((TextView) v.findViewById(R.id.txt_pet_titulo)).setText(titulo);
-        ((TextView) v.findViewById(R.id.txt_pet_tipo)).setText(tipo);
-        ((TextView) v.findViewById(R.id.txt_pet_estatus)).setText(estatus);
-        ((MaterialButton) v.findViewById(R.id.btn_apoyar)).setText("Apoyar · " + apoyos);
-    }
 }

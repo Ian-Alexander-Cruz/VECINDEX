@@ -8,17 +8,10 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.modelo.utilidades.ItemLista;
-import com.ialexanderc.vecindex.modelo.utilidades.ItemsAdapter;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class InicioHab extends Fragment {
     private HabitanteViewModel vm;
