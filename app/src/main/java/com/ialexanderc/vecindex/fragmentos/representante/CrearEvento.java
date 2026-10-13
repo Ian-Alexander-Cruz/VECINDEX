@@ -26,5 +26,8 @@ public class CrearEvento extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        view.findViewById(R.id.btn_cerrar_dialog).setOnClickListener(v -> {
+            dismiss();
+        });
     }
 }
