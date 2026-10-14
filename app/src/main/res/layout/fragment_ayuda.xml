@@ -14,39 +14,42 @@
         android:orientation="vertical">
 
         <TextView
+            style="@style/Texto.Titulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="¿Necesitas ayuda?"
-            android:textColor="@color/blanco"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textSize="28sp" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
             android:paddingTop="10dp"
-            android:text="VECINDEX conecta a los habitantes de una unidad habitacional con su representante. Desde aquí pueden reportar problemas de infraestructura, apoyar las peticiones de sus vecinos, votar en encuestas, enterarse de los eventos y platicar en el chat de la comunidad."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="VECINDEX conecta a los habitantes de una unidad habitacional con su representante. Desde aquí pueden reportar problemas de infraestructura, apoyar las peticiones de sus vecinos, votar en encuestas, enterarse de los eventos y platicar en el chat de la comunidad." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Crear tu cuenta"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Crear tu cuenta" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Al registrarte se te pedirá tu nombre, tu correo y una contraseña. Si algún campo no cumple las reglas se marca en rojo y no podrás avanzar hasta corregirlo.\n\n• Nombre: máximo 30 caracteres.\n• Correo: máximo 60 caracteres antes del @, sin espacios ni caracteres especiales.\n• Contraseña: mínimo 6 caracteres, con al menos una mayúscula, un número y un carácter especial."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="En la pantalla de inicio toca Crea una cuenta de Usuario Común. Te pediremos tu nombre, tu correo y una contraseña que debes repetir. Si un campo no cumple las reglas, verás un aviso en rojo debajo de él.\n\n• Nombre: solo letras y espacios, máximo 30 caracteres.\n• Correo: debe ser un correo válido.\n• Contraseña: debe tener una mayúscula, un carácter especial y un número." />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Iniciar sesión" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Escribe tu correo y tu contraseña y toca Iniciar sesión. Según tu tipo de usuario entrarás al menú de habitante o al de representante." />
 
         <TextView
             android:layout_width="wrap_content"
@@ -62,130 +65,112 @@
             android:textStyle="bold" />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Unirse a una comunidad"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Unirse a una comunidad" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Si aún no perteneces a una comunidad, toca el botón Unirse. Busca tu unidad por su nombre o escribe el código que te dio tu representante. Con Visualizar puedes ver su información y con Solicitud para unirse envías tu petición de ingreso. Podrás entrar cuando el representante la acepte."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Mientras no pertenezcas a una comunidad, solo verás Inicio, Unirse y Ayuda en la barra inferior. Toca Unirse y elige una opción: Unirse a comunidad con código, si tu representante te dio uno, o Buscar comunidad para encontrar tu unidad. Podrás entrar cuando el representante acepte tu solicitud." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Reportar un problema"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Inicio de tu comunidad" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Una petición sirve para avisar de una falla, una necesidad de mantenimiento o una propuesta en los espacios comunes. Así el representante sabe en qué conviene usar el presupuesto comunitario.\n\n1. Elige el tipo de problema.\n2. Escribe un título (máximo 50 caracteres) y una descripción detallada.\n3. Indica la ubicación (máximo 100 caracteres) y, si quieres, más detalles para encontrarla mejor.\n4. Si tu unidad ya tiene mapa, marca el punto exacto del problema moviendo el marcador.\n5. Toca Adjuntar evidencias para subir fotos o tomarlas con la cámara.\n6. Revisa la información y toca Enviar petición."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Cuando ya perteneces a una comunidad, Inicio muestra lo nuevo: anuncios del representante, encuestas y peticiones de tus vecinos. Usa los filtros Todo, Publicaciones, Encuestas y Peticiones para ver solo lo que te interesa." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Apoyar peticiones"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Crear una petición" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Puedes ver las peticiones de tus vecinos y tocar Apoyar petición en las que también te afecten. Mientras más apoyos tiene una petición, más importante se vuelve para la comunidad."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Una petición sirve para avisar de una falla, una necesidad de mantenimiento o una propuesta en los espacios comunes. Así el representante sabe en qué conviene usar el presupuesto comunitario.\n\n1. Toca Crear petición en la barra inferior y elige si la quieres Con mapa o Sin mapa.\n2. Elige el tipo de problema, escribe un título y describe el problema.\n3. Con mapa, toca Colocar ubicación para marcar el punto exacto. Escribe también la dirección y los detalles para identificar el lugar.\n4. Agrega fotografías como evidencia.\n5. Toca Enviar petición." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Mapa de la unidad"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Apoyar peticiones" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="En la pestaña del mapa ves dónde están las peticiones de tu comunidad. El color indica su estatus y el tamaño del punto crece con los apoyos. Toca un punto para ver su información."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="En Inicio puedes ver las peticiones de tus vecinos y apoyar las que también te afecten. Mientras más apoyos tiene una petición, más importante se vuelve para la comunidad." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Encuestas y eventos"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Mapa de peticiones" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="El representante publica encuestas para decidir qué atender primero. Elige la opción que más te convenga y toca Dar voto: solo puedes votar una vez por encuesta.\n\nTambién puede organizar eventos, como jornadas de caridad o actividades de la alcaldía. Cada evento puede tener un chat exclusivo para organizarse."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="En la pestaña Mapa ves dónde están las peticiones de tu comunidad. El color indica su estatus: Pendiente, En revisión o Resuelta. Toca un punto para ver su tipo, estatus y apoyos, y usa Centrar para volver a tu unidad." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Chat de la comunidad"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Encuestas" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Toca el icono de chat para platicar con tus vecinos y con el representante. Escribe tu mensaje y toca Enviar. Si el representante te silencia, podrás leer los mensajes pero no enviar nuevos hasta que te desilencie."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="El representante publica encuestas para decidir qué atender primero. Aparecen en Inicio con el porcentaje de cada opción y su fecha de cierre." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Tu cuenta"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Eventos" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Desde tu perfil puedes cambiar tu nombre, tu correo y tu contraseña, o eliminar tu cuenta. Antes de eliminarla se te pedirá confirmación."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="En la pestaña Eventos ves la lista de actividades de tu comunidad. Toca uno para ver su tipo, fecha y descripción. Los eventos marcados como CON CHAT tienen el botón Ir al chat del evento para organizarse." />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chat" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="En la pestaña Chat encuentras el chat general de tu comunidad y los chats de los eventos que lo tengan. Toca uno, escribe tu mensaje y toca el botón de enviar." />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Menú lateral" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Toca el icono de menú, arriba a la izquierda, para abrir tu perfil, la Configuración y Cerrar sesión. En Configuración puedes elegir entre modo claro, modo oscuro o el predeterminado del sistema." />
 
         <TextView
             android:layout_width="wrap_content"
@@ -201,139 +186,76 @@
             android:textStyle="bold" />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Registrarte como representante"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Menú principal" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Además de tus datos, debes adjuntar el acta de asamblea general y el libro de actas de tu unidad con el botón Adjuntar archivos. Con ellos se comprueba que eres el representante vigente."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="En Menú principal ves lo nuevo en tu comunidad con los mismos filtros que los habitantes: Todo, Publicaciones, Encuestas y Peticiones. Consulta las peticiones más apoyadas para decidir a dónde dirigir el presupuesto." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Una vez aprobada tu comunidad, toca Pedir mapa de la zona. Adjunta una imagen con las calles que delimitan la unidad y describe la zona (máximo 1000 caracteres). Cuando el administrador acepte, adjunta el archivo del mapa y revisa que esté bien: puedes tocar Solicitar modificación o Terminar proceso."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Solicitudes de ingreso" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Administrar tu comunidad"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Toca el icono de solicitudes en el menú principal para ver a las personas que quieren unirse a tu comunidad." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="• Solicitudes: acepta o rechaza a quienes quieren unirse.\n• Nombre: puedes cambiarlo (máximo 50 caracteres).\n• Capacidad: modifica el máximo de habitantes con un número entero positivo, hasta 200.\n• Eliminar: para evitar errores, el sistema te pedirá escribir el nombre de la comunidad."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Subir contenido" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Dar seguimiento a las peticiones"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="La pestaña Subir tiene dos opciones: Crear evento y Agregar información." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Consulta las peticiones más apoyadas para decidir a dónde dirigir el presupuesto. Puedes cambiar el estatus de cada una para que los vecinos sepan cómo va, y eliminar las que sean falsas o ya estén atendidas."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Crear un evento" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Encuestas y eventos"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="1. Escribe el título del evento (máximo 60 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Activa Chat del evento si quieres que los habitantes tengan un chat exclusivo para organizarse.\n5. Toca Crear evento." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Crea encuestas con las peticiones más populares o con tus propuestas para que los habitantes voten.\n\nPara un evento toca Crear evento, escribe su título y elige el tipo: de caridad o de la alcaldía, como Enchula tu colonia. Los habitantes tendrán un chat exclusivo para organizarlo."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Compartir lo que haces por la comunidad" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Moderar el chat"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Con Agregar información publicas un título (máximo 60 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Puedes ver la lista de habitantes que participan en el chat y tocar a uno para Silenciar o Desilenciar. Un habitante silenciado puede leer los mensajes pero no enviar nuevos."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Mapa, chat y eventos" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Compartir lo que haces por la comunidad"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Publica un título y una breve descripción de lo que has hecho por tu comunidad para que todos los habitantes lo vean."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Tu cuenta"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Desde tu perfil puedes cambiar tu nombre (máximo 30 caracteres), tu correo y tu contraseña."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Tienes las mismas pestañas de Mapa, Chat y Eventos que los habitantes para dar seguimiento a las peticiones y platicar con tu comunidad." />
 
         <TextView
             android:layout_width="wrap_content"
@@ -349,13 +271,11 @@
             android:textStyle="bold" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
             android:paddingTop="12dp"
-            android:text="Los administradores trabajan desde la versión web. Validan a los representantes, aprueban la creación de comunidades y de mapas, y pueden suspender, reactivar o eliminar comunidades cuando es necesario."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Los administradores trabajan desde la versión web. Validan a los representantes, aprueban la creación de comunidades y de mapas, y pueden suspender, reactivar o eliminar comunidades cuando es necesario." />
 
         <TextView
             android:layout_width="wrap_content"
@@ -371,77 +291,53 @@
             android:textStyle="bold" />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="No me deja avanzar en un formulario"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="No me deja avanzar en un formulario" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Revisa los campos marcados en rojo: alguno no cumple las reglas de longitud o formato."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Revisa los campos con aviso en rojo: alguno no cumple las reglas de longitud o formato." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="No puedo escribir en el chat"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Pedí unirme y todavía no entro" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Es posible que el representante te haya silenciado. Habla con él para que te desilencie."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Tu solicitud queda pendiente hasta que el representante de la comunidad la acepte." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="Pedí unirme y todavía no entro"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="¿Qué cambia entre crear una petición con mapa y sin mapa?" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
-            android:text="Tu solicitud queda pendiente hasta que el representante de la comunidad la acepte."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Con mapa marcas el punto exacto del problema. Sin mapa solo escribes la dirección y los detalles del lugar." />
 
         <TextView
+            style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="20dp"
-            android:text="¿Puedo cambiar mi voto en una encuesta?"
-            android:textColor="@color/terciario"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="¿Cómo cambio el tema de la app?" />
 
         <TextView
+            style="@style/Texto.Cuerpo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingExtra="3dp"
-            android:paddingTop="6dp"
             android:paddingBottom="16dp"
-            android:text="No. Solo puedes votar una vez por encuesta, así que elige con calma."
-            android:textColor="@color/blanco"
-            android:textSize="15sp" />
+            android:text="Abre el menú lateral, entra a Configuración y elige modo claro, modo oscuro o el predeterminado del sistema." />
 
     </LinearLayout>
 </ScrollView>

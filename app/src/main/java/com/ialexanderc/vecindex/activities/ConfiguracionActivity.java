@@ -1,6 +1,5 @@
 package com.ialexanderc.vecindex.activities;
 
-import android.app.Application;
 import android.os.Bundle;
 import android.widget.RadioGroup;
 
