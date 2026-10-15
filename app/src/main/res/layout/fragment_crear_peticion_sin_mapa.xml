@@ -30,7 +30,9 @@
             android:layout_marginTop="24dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog" />
+            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog"
+            android:entries="@array/tipo_peticion"
+            />
 
         <EditText
             android:id="@+id/et_titulo_peticion"
