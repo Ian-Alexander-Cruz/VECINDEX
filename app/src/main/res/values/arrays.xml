@@ -23,4 +23,13 @@
         <item>Español</item>
         <item>English</item>
     </string-array>
+    <string-array name="tipo_peticion">
+        <item>Banquetas</item>
+        <item>Jardines</item>
+        <item>Suelo</item>
+        <item>Estetica</item>
+        <item>Edificios</item>
+        <item>Calles</item>
+        <item>Deterioro</item>
+    </string-array>
 </resources>
