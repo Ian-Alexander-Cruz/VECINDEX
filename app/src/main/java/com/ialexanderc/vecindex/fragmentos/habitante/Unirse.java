@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
+import com.ialexanderc.vecindex.fragmentos.general.BuscarComunidad;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
@@ -58,9 +59,11 @@ public class Unirse extends DialogFragment {
 
         view.findViewById(R.id.btn_buscar_comunidad).setOnClickListener(v -> {
             if (requireActivity() instanceof RepresentanteActivity) {
-                RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
+                BuscarComunidad fragmentBuscar = new BuscarComunidad();
+                fragmentBuscar.show(getParentFragmentManager(), "BuscarComunidad");
             } else if (requireActivity() instanceof HabitanteActivity) {
-                HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+                BuscarComunidad fragmentBuscar = new BuscarComunidad();
+                fragmentBuscar.show(getParentFragmentManager(), "BuscarComunidad");
             }
             dismiss();
         });
