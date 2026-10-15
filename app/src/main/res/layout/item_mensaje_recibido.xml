@@ -20,6 +20,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/terciario"
+            android:text="autor"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -28,11 +29,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
+            android:text="texto"
             android:textColor="@color/blanco"
             android:textSize="15sp" />
 
         <TextView
             android:id="@+id/txt_msg_hora"
+            android:text="12:10:00"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"

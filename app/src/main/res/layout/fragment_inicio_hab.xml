@@ -6,22 +6,20 @@
     android:orientation="vertical">
 
     <TextView
+        style="@style/Texto.Titulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:text="Hola, vecino "
-        android:textColor="@color/blanco"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textSize="24sp" />
 
     <TextView
+        style="@style/Texto.Normal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:text="Esto es lo nuevo en tu comunidad"
-        android:textColor="@color/blanco"
-        android:textSize="14sp" />
+        android:text="Esto es lo nuevo en tu comunidad" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"

@@ -125,7 +125,7 @@
     </style>
 
     <style name="Nav.Icono" parent="">
-        <item name="android:tint">@color/nav_item_color</item>
+        <item name="tint">@color/nav_item_color</item>
     </style>
 
     <style name="Nav.Texto" parent="Widget.AppCompat.TextView">

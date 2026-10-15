@@ -2,17 +2,13 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tarjeta"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
     android:clickable="true"
-    android:focusable="true"
-    app:cardBackgroundColor="#14FFFFFF"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp"
-    app:strokeColor="#26FFFFFF"
-    app:strokeWidth="1dp">
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -28,13 +24,12 @@
 
             <TextView
                 android:id="@+id/txt_evt_tipo"
+                style="@style/Texto.Etiqueta"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:letterSpacing="0.1"
-                android:textColor="@color/terciario"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:text="Tipo de evento" />
 
             <TextView
                 android:id="@+id/txt_evt_chat"
@@ -51,30 +46,31 @@
 
         <TextView
             android:id="@+id/txt_evt_titulo"
+            style="@style/Texto.Subtitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:textColor="@color/blanco"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Título del evento" />
 
         <TextView
             android:id="@+id/txt_evt_fecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:text="Fecha del evento"
             android:textColor="@color/terciario"
             android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txt_evt_desc"
+            style="@style/Texto.Normal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="#CCFFFFFF"
-            android:textSize="14sp" />
+            android:text="Descripción"
+            android:textColor="#CCFFFFFF" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

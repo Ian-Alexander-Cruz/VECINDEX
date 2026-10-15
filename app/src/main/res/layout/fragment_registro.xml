@@ -25,15 +25,13 @@
 
         <TextView
             android:id="@+id/txt_titulo_registro"
+            style="@style/Texto.Titulo"
             android:layout_width="match_parent"
             android:layout_height="30dp"
             app:layout_constraintTop_toBottomOf="@+id/img_logo_view"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:textAlignment="center"
-            android:textColor="@color/blanco"
-            android:textStyle="bold"
-            android:textSize="20sp"
             android:text="Registrate como Habitante"/>
 
 
@@ -62,17 +60,12 @@
 
             <EditText
                 android:id="@+id/et_nombre"
+                style="@style/Campo.Compacto"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:background="@drawable/circulo"
                 android:hint="Introduce tu nombre de usuario"
-                android:inputType="textEmailAddress"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="?colorTertiary"
-                android:textColorHint="?colorTertiary"
-                android:textSize="14sp" />
+                android:inputType="textEmailAddress" />
 
             <TextView
                 android:id="@+id/txt_err_correo"
@@ -86,17 +79,12 @@
 
             <EditText
                 android:id="@+id/et_correo"
+                style="@style/Campo.Compacto"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:background="@drawable/circulo"
                 android:hint="Introduce tu email"
-                android:inputType="textEmailAddress"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="?colorTertiary"
-                android:textColorHint="?colorTertiary"
-                android:textSize="14sp" />
+                android:inputType="textEmailAddress" />
 
             <TextView
                 android:id="@+id/txt_err_contra"
@@ -110,16 +98,11 @@
 
             <EditText
                 android:id="@+id/et_contra"
+                style="@style/Campo.Compacto"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:background="@drawable/circulo"
                 android:hint="Introduce tu contraseña"
-                android:inputType="textPassword"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="?colorTertiary"
-                android:textColorHint="?colorTertiary"
-                android:textSize="14sp" />
+                android:inputType="textPassword" />
 
             <TextView
                 android:id="@+id/txt_err_contra_r"
@@ -133,23 +116,19 @@
 
             <EditText
                 android:id="@+id/et_contra_r"
+                style="@style/Campo.Compacto"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:background="@drawable/circulo"
                 android:hint="Repite tu contraseña"
                 android:inputType="textPassword"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:textColor="?colorTertiary"
-                android:textColorHint="?colorTertiary"
-                android:textSize="14sp"
                 android:textCursorDrawable="@color/terciario"/>
         </LinearLayout>
 
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_registro"
+            style="@style/Boton.Redondo"
             android:layout_width="280dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
@@ -157,14 +136,8 @@
             android:paddingTop="15dp"
             android:paddingBottom="15dp"
             android:text="Registrarse"
-            android:stateListAnimator="@animator/button_press_animator"
             app:rippleColor="@color/terciario"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="16sp"
-            app:cornerRadius="32dp"
             app:strokeColor="#3B3293"
-            app:strokeWidth="2dp"
             app:layout_constraintBottom_toTopOf="@+id/txt_footer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

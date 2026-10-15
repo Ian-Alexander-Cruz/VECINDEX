@@ -12,64 +12,50 @@
 
     <LinearLayout
         android:id="@+id/nav_home"
+        style="@style/Nav.Item"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="2dp"
-        android:background="@drawable/bg_nav_item"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/nav_chat"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            style="@style/Nav.Icono"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:src="@drawable/ic_inicio"
-            app:tint="@color/nav_item_color" />
+            android:src="@drawable/ic_inicio" />
 
         <TextView
+            style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Inicio"
-            android:textColor="@color/nav_item_color"
-            android:textSize="11sp" />
+            android:text="Inicio" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/nav_chat"
+        style="@style/Nav.Item"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="2dp"
-        android:background="@drawable/bg_nav_item"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/nav_crear_peticion"
         app:layout_constraintStart_toEndOf="@id/nav_home"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            style="@style/Nav.Icono"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:src="@drawable/ic_chatm"
-            app:tint="@color/nav_item_color" />
+            android:src="@drawable/ic_chatm" />
 
         <TextView
+            style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chat"
-            android:textColor="@color/nav_item_color"
-            android:textSize="11sp" />
+            android:text="Chat" />
     </LinearLayout>
 
     <LinearLayout
@@ -87,12 +73,9 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Tarjeta.Nav"
             android:layout_width="56dp"
-            android:layout_height="56dp"
-            app:cardBackgroundColor="?colorTertiary"
-            app:cardCornerRadius="28dp"
-            app:cardElevation="8dp"
-            app:strokeWidth="0dp">
+            android:layout_height="56dp">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -116,64 +99,50 @@
 
     <LinearLayout
         android:id="@+id/nav_map"
+        style="@style/Nav.Item"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="2dp"
-        android:background="@drawable/bg_nav_item"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/nav_evento"
         app:layout_constraintStart_toEndOf="@id/nav_crear_peticion"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            style="@style/Nav.Icono"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:src="@drawable/ic_mapa"
-            app:tint="@color/nav_item_color" />
+            android:src="@drawable/ic_mapa" />
 
         <TextView
+            style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mapa"
-            android:textColor="@color/nav_item_color"
-            android:textSize="11sp" />
+            android:text="Mapa" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/nav_evento"
+        style="@style/Nav.Item"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="2dp"
-        android:background="@drawable/bg_nav_item"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingVertical="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/nav_map"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            style="@style/Nav.Icono"
             android:layout_width="26dp"
             android:layout_height="26dp"
-            android:src="@drawable/baseline_event_24"
-            app:tint="@color/nav_item_color" />
+            android:src="@drawable/baseline_event_24" />
 
         <TextView
+            style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Eventos"
-            android:textColor="@color/nav_item_color"
-            android:textSize="11sp" />
+            android:text="Eventos" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

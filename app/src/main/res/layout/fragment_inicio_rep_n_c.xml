@@ -6,13 +6,11 @@
     tools:context=".fragmentos.representante.InicioRepNC">
 
     <TextView
+        style="@style/Texto.Subtitulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:textAlignment="center"
         android:padding="20dp"
-        android:textSize="18sp"
-        android:textColor="@color/blanco"
-        android:textStyle="bold"
-        android:text="No te has unido a una comunidad, ingresa a una para acceder a toda la app o creala" />
+        android:text="No te has unido a una comunidad, ingresa a una para acceder a toda la app o creala"
+        android:textAlignment="center" />
 </FrameLayout>

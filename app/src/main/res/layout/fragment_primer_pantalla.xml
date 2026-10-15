@@ -26,13 +26,11 @@
 
         <TextView
             android:id="@+id/txt_correo"
+            style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="¡INGRESA A NUESTRA APP!"
-            android:textColor="@color/blanco"
-            android:textSize="20sp"
-            android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/btn_registro"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -40,29 +38,25 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_registro"
+            style="@style/Boton.Redondo"
             android:layout_width="280dp"
             android:layout_height="70dp"
             android:layout_marginTop="32dp"
             android:backgroundTint="?colorPrimary"
             android:paddingTop="12dp"
             android:paddingBottom="12dp"
-            android:stateListAnimator="@animator/button_press_animator"
             android:text="Crea una cuenta de\nUsuario Común"
             android:textAlignment="center"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="16sp"
-            app:cornerRadius="32dp"
             app:layout_constraintBottom_toTopOf="@+id/btn_inicio_sesion"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/txt_correo"
             app:rippleColor="?colorTertiary"
-            app:strokeColor="@color/azul"
-            app:strokeWidth="2dp" />
+            app:strokeColor="@color/azul" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_inicio_sesion"
+            style="@style/Boton.Redondo"
             android:layout_width="280dp"
             android:layout_height="70dp"
             android:layout_marginTop="20dp"
@@ -70,20 +64,14 @@
             android:backgroundTint="?colorPrimary"
             android:paddingTop="12dp"
             android:paddingBottom="12dp"
-            android:stateListAnimator="@animator/button_press_animator"
             android:text="Iniciar Sesion"
             android:textAlignment="center"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="16sp"
-            app:cornerRadius="32dp"
             app:layout_constraintBottom_toTopOf="@+id/txt_footer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btn_registro"
             app:rippleColor="?colorTertiary"
-            app:strokeColor="@color/azul"
-            app:strokeWidth="2dp" />
+            app:strokeColor="@color/azul" />
 
         <TextView
             android:id="@+id/txt_footer"

@@ -2,15 +2,11 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tarjeta"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
-    app:cardBackgroundColor="#14FFFFFF"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp"
-    app:strokeColor="#26FFFFFF"
-    app:strokeWidth="1dp">
+    android:layout_marginVertical="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,13 +22,12 @@
 
             <TextView
                 android:id="@+id/txt_pet_tipo"
+                style="@style/Texto.Etiqueta"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="@color/terciario"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.1" />
+                android:letterSpacing="0.1"
+                android:text="Tipo de petición" />
 
             <TextView
                 android:id="@+id/txt_pet_estatus"
@@ -41,6 +36,7 @@
                 android:background="@drawable/bg_pill"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
+                android:text="Estatus"
                 android:textColor="@color/rosa"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -48,18 +44,18 @@
 
         <TextView
             android:id="@+id/txt_pet_titulo"
+            style="@style/Texto.Subtitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:textColor="@color/blanco"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="Título de la petición" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_apoyar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
+            android:text="Apoyar"
             android:textColor="@color/principal"
             app:backgroundTint="@color/terciario"
             app:cornerRadius="20dp" />
