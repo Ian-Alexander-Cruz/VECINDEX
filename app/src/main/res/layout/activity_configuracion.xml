@@ -26,7 +26,7 @@
             android:text="Configuración" />
 
         <TextView
-            android:id="@+id/cfg_subtitulo"
+            android:id="@+id/txt_config_subtitulo"
             style="@style/Texto.Normal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
             android:text="Personaliza tu experiencia en VECINDEX" />
 
         <TextView
-            android:id="@+id/cfg_etq_1"
+            android:id="@+id/txt_config_etq1"
             style="@style/Texto.Etiqueta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -44,11 +44,11 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_subtitulo"
+            app:layout_constraintTop_toBottomOf="@id/txt_config_subtitulo"
             android:text="APARIENCIA" />
 
         <View
-            android:id="@+id/cfg_apar_card"
+            android:id="@+id/view_config_apariencia_tarjeta"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
@@ -68,7 +68,7 @@
             android:text="Apariencia"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_1" />
+            app:layout_constraintTop_toBottomOf="@id/txt_config_etq1" />
 
         <TextView
             android:id="@+id/txt_descripcion_tema"
@@ -125,7 +125,7 @@
         </RadioGroup>
 
         <TextView
-            android:id="@+id/cfg_etq_2"
+            android:id="@+id/txt_config_etq2"
             style="@style/Texto.Etiqueta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -137,17 +137,17 @@
             android:text="NOTIFICACIONES" />
 
         <View
-            android:id="@+id/cfg_notif_card"
+            android:id="@+id/view_config_notificacion_tarjeta"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_notif_s3"
+            app:layout_constraintBottom_toBottomOf="@id/txt_anuncios_y_encuestas_texto"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_notif_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_peticiones" />
 
         <TextView
-            android:id="@+id/cfg_notif_t0"
+            android:id="@+id/txt_peticiones"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -159,10 +159,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_peticiones"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_2" />
+            app:layout_constraintTop_toBottomOf="@id/txt_config_etq2" />
 
         <TextView
-            android:id="@+id/cfg_notif_s0"
+            android:id="@+id/txt_peticiones_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -174,7 +174,7 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_peticiones"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_t0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_peticiones" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_notif_peticiones"
@@ -182,22 +182,22 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:checked="true"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_notif_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_peticiones_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_notif_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_peticiones" />
 
         <View
-            android:id="@+id/cfg_notif_d1"
+            android:id="@+id/view_notificaciones_linea1"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:background="#26FFFFFF"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_s0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_peticiones_texto" />
 
         <TextView
-            android:id="@+id/cfg_notif_t1"
+            android:id="@+id/txt_eventos"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -209,10 +209,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_eventos"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_d1" />
+            app:layout_constraintTop_toBottomOf="@id/view_notificaciones_linea1" />
 
         <TextView
-            android:id="@+id/cfg_notif_s1"
+            android:id="@+id/txt_eventos_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -224,7 +224,7 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_eventos"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_t1" />
+            app:layout_constraintTop_toBottomOf="@id/txt_eventos" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_notif_eventos"
@@ -232,22 +232,22 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:checked="true"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_notif_s1"
+            app:layout_constraintBottom_toBottomOf="@id/txt_eventos_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_notif_t1" />
+            app:layout_constraintTop_toTopOf="@id/txt_eventos" />
 
         <View
-            android:id="@+id/cfg_notif_d2"
+            android:id="@+id/view_notificaciones_linea2"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:background="#26FFFFFF"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_s1" />
+            app:layout_constraintTop_toBottomOf="@id/txt_eventos_texto" />
 
         <TextView
-            android:id="@+id/cfg_notif_t2"
+            android:id="@+id/txt_mensajes_chat"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -259,10 +259,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_chat"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_d2" />
+            app:layout_constraintTop_toBottomOf="@id/view_notificaciones_linea2" />
 
         <TextView
-            android:id="@+id/cfg_notif_s2"
+            android:id="@+id/txt_mensajes_chat_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -274,7 +274,7 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_chat"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_t2" />
+            app:layout_constraintTop_toBottomOf="@id/txt_mensajes_chat" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_notif_chat"
@@ -282,22 +282,22 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:checked="true"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_notif_s2"
+            app:layout_constraintBottom_toBottomOf="@id/txt_mensajes_chat_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_notif_t2" />
+            app:layout_constraintTop_toTopOf="@id/txt_mensajes_chat" />
 
         <View
-            android:id="@+id/cfg_notif_d3"
+            android:id="@+id/view_notificaciones_linea3"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:background="#26FFFFFF"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_s2" />
+            app:layout_constraintTop_toBottomOf="@id/txt_mensajes_chat_texto" />
 
         <TextView
-            android:id="@+id/cfg_notif_t3"
+            android:id="@+id/txt_anuncios_y_encuestas"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -309,10 +309,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_anuncios"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_d3" />
+            app:layout_constraintTop_toBottomOf="@id/view_notificaciones_linea3" />
 
         <TextView
-            android:id="@+id/cfg_notif_s3"
+            android:id="@+id/txt_anuncios_y_encuestas_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -324,7 +324,7 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_anuncios"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_t3" />
+            app:layout_constraintTop_toBottomOf="@id/txt_anuncios_y_encuestas" />
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_notif_anuncios"
@@ -332,12 +332,12 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:checked="false"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_notif_s3"
+            app:layout_constraintBottom_toBottomOf="@id/txt_anuncios_y_encuestas_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_notif_t3" />
+            app:layout_constraintTop_toTopOf="@id/txt_anuncios_y_encuestas" />
 
         <TextView
-            android:id="@+id/cfg_etq_3"
+            android:id="@+id/txt_config_idioma"
             style="@style/Texto.Etiqueta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -345,21 +345,21 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_notif_s3"
+            app:layout_constraintTop_toBottomOf="@id/txt_anuncios_y_encuestas_texto"
             android:text="IDIOMA" />
 
         <View
-            android:id="@+id/cfg_idioma_card"
+            android:id="@+id/view_config_idioma_tarjeta"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_idioma_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_idioma_aplicacion_texto"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_idioma_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_idioma_aplicacion" />
 
         <TextView
-            android:id="@+id/cfg_idioma_t0"
+            android:id="@+id/txt_idioma_aplicacion"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -371,10 +371,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_3" />
+            app:layout_constraintTop_toBottomOf="@id/txt_config_idioma" />
 
         <TextView
-            android:id="@+id/cfg_idioma_s0"
+            android:id="@+id/txt_idioma_aplicacion_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -386,23 +386,23 @@
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_idioma_t0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_idioma_aplicacion" />
 
         <Spinner
             android:id="@+id/spinner_idioma"
             style="@style/Campo.Spinner"
             android:layout_width="140dp"
-            android:layout_height="40dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="16dp"
             android:entries="@array/idiomas"
             android:popupBackground="@color/secundario"
             android:theme="@style/ThemeOverlay.AppCompat.Dark"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_idioma_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_idioma_aplicacion_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_idioma_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_idioma_aplicacion" />
 
         <TextView
-            android:id="@+id/cfg_etq_4"
+            android:id="@+id/txt_privacidad_seguridad"
             style="@style/Texto.Etiqueta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -410,21 +410,21 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_idioma_s0"
+            app:layout_constraintTop_toBottomOf="@id/txt_idioma_aplicacion_texto"
             android:text="PRIVACIDAD Y SEGURIDAD" />
 
         <View
-            android:id="@+id/cfg_priv_card"
+            android:id="@+id/view_config_privacidad_tarjeta"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_cambiar_contra_texto"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_priv_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_cambiar_contra" />
 
         <TextView
-            android:id="@+id/cfg_priv_t0"
+            android:id="@+id/txt_cambiar_contra"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -434,12 +434,12 @@
             android:paddingTop="14dp"
             android:text="Cambiar contraseña"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c0"
+            app:layout_constraintEnd_toStartOf="@id/txt_flecha1"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_4" />
+            app:layout_constraintTop_toBottomOf="@id/txt_privacidad_seguridad" />
 
         <TextView
-            android:id="@+id/cfg_priv_s0"
+            android:id="@+id/txt_cambiar_contra_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -449,24 +449,24 @@
             android:text="Actualiza tu contraseña de acceso"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c0"
+            app:layout_constraintEnd_toStartOf="@id/txt_flecha1"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_t0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_cambiar_contra" />
 
         <TextView
-            android:id="@+id/cfg_priv_c0"
+            android:id="@+id/txt_flecha1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:text="›"
             android:textColor="#B3FFFFFF"
             android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_cambiar_contra_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_priv_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_cambiar_contra" />
 
         <TextView
-            android:id="@+id/cfg_etq_6"
+            android:id="@+id/txt_acerca_de"
             style="@style/Texto.Etiqueta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -474,21 +474,21 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_s0"
+            app:layout_constraintTop_toBottomOf="@id/txt_cambiar_contra_texto"
             android:text="ACERCA DE" />
 
         <View
-            android:id="@+id/cfg_acerca_card"
+            android:id="@+id/view_config_acerca_de_tarjeta"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_acerca_s1"
+            app:layout_constraintBottom_toBottomOf="@id/txt_desarrollado_texto"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_acerca_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_config_acerca_version" />
 
         <TextView
-            android:id="@+id/cfg_acerca_t0"
+            android:id="@+id/txt_config_acerca_version"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -498,12 +498,12 @@
             android:paddingTop="14dp"
             android:text="Versión"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_v0"
+            app:layout_constraintEnd_toStartOf="@id/txt_version_1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_6" />
+            app:layout_constraintTop_toBottomOf="@id/txt_acerca_de" />
 
         <TextView
-            android:id="@+id/cfg_acerca_s0"
+            android:id="@+id/txt_config_acerca_version_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -513,46 +513,46 @@
             android:text="Número de versión de la aplicación"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_v0"
+            app:layout_constraintEnd_toStartOf="@id/txt_version_1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_acerca_t0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_config_acerca_version" />
 
         <TextView
-            android:id="@+id/cfg_acerca_c0"
+            android:id="@+id/txt_flecha2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:text="›"
             android:textColor="#B3FFFFFF"
             android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_acerca_s0"
+            app:layout_constraintBottom_toBottomOf="@id/txt_config_acerca_version_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_acerca_t0" />
+            app:layout_constraintTop_toTopOf="@id/txt_config_acerca_version" />
 
         <TextView
-            android:id="@+id/cfg_acerca_v0"
+            android:id="@+id/txt_version_1.0"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:text="1.0.0"
             android:textColor="#B3FFFFFF"
             android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_acerca_s0"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_c0"
-            app:layout_constraintTop_toTopOf="@id/cfg_acerca_t0" />
+            app:layout_constraintBottom_toBottomOf="@id/txt_config_acerca_version_texto"
+            app:layout_constraintEnd_toStartOf="@id/txt_flecha2"
+            app:layout_constraintTop_toTopOf="@id/txt_config_acerca_version" />
 
         <View
-            android:id="@+id/cfg_acerca_d1"
+            android:id="@+id/view_notificaciones_eventos_linea4"
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginHorizontal="16dp"
             android:background="#26FFFFFF"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_acerca_s0" />
+            app:layout_constraintTop_toBottomOf="@id/txt_config_acerca_version_texto" />
 
         <TextView
-            android:id="@+id/cfg_acerca_t1"
+            android:id="@+id/txt_desarrollado"
             style="@style/Texto.Normal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -562,12 +562,12 @@
             android:paddingTop="14dp"
             android:text="Desarrollado por"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_v1"
+            app:layout_constraintEnd_toStartOf="@id/txt_nombre_software"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_acerca_d1" />
+            app:layout_constraintTop_toBottomOf="@id/view_notificaciones_eventos_linea4" />
 
         <TextView
-            android:id="@+id/cfg_acerca_s1"
+            android:id="@+id/txt_desarrollado_texto"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -577,36 +577,36 @@
             android:text="Equipo de VECINDEX"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_v1"
+            app:layout_constraintEnd_toStartOf="@id/txt_nombre_software"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_acerca_t1" />
+            app:layout_constraintTop_toBottomOf="@id/txt_desarrollado" />
 
         <TextView
-            android:id="@+id/cfg_acerca_c1"
+            android:id="@+id/txt_flecha3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:text="›"
             android:textColor="#B3FFFFFF"
             android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_acerca_s1"
+            app:layout_constraintBottom_toBottomOf="@id/txt_desarrollado_texto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_acerca_t1" />
+            app:layout_constraintTop_toTopOf="@id/txt_desarrollado" />
 
         <TextView
-            android:id="@+id/cfg_acerca_v1"
+            android:id="@+id/txt_nombre_software"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:text="Javalines Software"
             android:textColor="#B3FFFFFF"
             android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_acerca_s1"
-            app:layout_constraintEnd_toStartOf="@id/cfg_acerca_c1"
-            app:layout_constraintTop_toTopOf="@id/cfg_acerca_t1" />
+            app:layout_constraintBottom_toBottomOf="@id/txt_desarrollado_texto"
+            app:layout_constraintEnd_toStartOf="@id/txt_flecha3"
+            app:layout_constraintTop_toTopOf="@id/txt_desarrollado" />
 
         <TextView
-            android:id="@+id/cfg_footer"
+            android:id="@+id/txt_config_footer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
@@ -617,7 +617,7 @@
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_acerca_s1" />
+            app:layout_constraintTop_toBottomOf="@id/txt_desarrollado_texto" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
