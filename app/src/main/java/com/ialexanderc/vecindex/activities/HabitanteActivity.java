@@ -15,7 +15,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.navigation.NavigationView;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
-import com.ialexanderc.vecindex.fragmentos.general.ChatPrincipal;
+import com.ialexanderc.vecindex.fragmentos.general.Chat;
 import com.ialexanderc.vecindex.fragmentos.general.Eventos;
 import com.ialexanderc.vecindex.fragmentos.general.Mapa;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
@@ -66,7 +66,7 @@ public class HabitanteActivity extends AppCompatActivity {
                         con
                                 ? Arrays.asList(
                                 InicioHab::new,
-                                ChatPrincipal::new,
+                                Chat::new,
                                 Mapa::new,
                                 Eventos::new
                         )

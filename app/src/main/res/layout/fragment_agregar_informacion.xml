@@ -127,14 +127,12 @@
             app:strokeColor="@color/rosa"
             app:strokeWidth="1dp" />
 
-        <TextView
+        <Button
             android:id="@+id/btn_cerrar_dialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="8dp"
-            android:clickable="true"
-            android:focusable="true"
             android:padding="8dp"
             android:text="Cerrar"
             android:textColor="@color/terciario"

@@ -49,10 +49,8 @@ public class NavegacionInferiorHabitanteSinComunidad extends Fragment {
             Unirse fragmentUnirse = new Unirse();
             fragmentUnirse.show(getParentFragmentManager(), "FragmentoUnirse");
         });
-    }
 
-    private void marcar(View activo) {
-        for (View v : items) v.setSelected(v == activo);
+
     }
 
     @Override
