@@ -113,19 +113,19 @@
             android:layout_marginTop="16dp"
             android:text="FECHA DEL EVENTO" />
 
+
         <EditText
             android:id="@+id/et_fecha_evento"
             style="@style/Campo"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="6dp"
-            android:clickable="true"
-            android:focusable="false"
-            android:hint="Selecciona fecha y hora"
-            android:inputType="none"
+            android:hint="Escribe la fecha y hora"
+            android:inputType="text"
             android:textColor="@color/blanco"
             android:textColorHint="#80FFFFFF"
             android:textSize="15sp" />
+
 
         <LinearLayout
             android:layout_width="match_parent"
