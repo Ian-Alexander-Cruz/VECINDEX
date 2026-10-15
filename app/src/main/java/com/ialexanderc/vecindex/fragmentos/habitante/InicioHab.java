@@ -8,14 +8,10 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 public class InicioHab extends Fragment {
-    private HabitanteViewModel vm;
-    private RecyclerView recycler;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
