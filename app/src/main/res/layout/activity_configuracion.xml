@@ -369,7 +369,7 @@
             android:paddingTop="14dp"
             android:text="Idioma de la aplicación"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_idioma_v0"
+            app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cfg_etq_3" />
 
@@ -384,32 +384,21 @@
             android:text="Cambia el idioma de los textos"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_idioma_v0"
+            app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cfg_idioma_t0" />
 
-        <TextView
-            android:id="@+id/cfg_idioma_c0"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <Spinner
+            android:id="@+id/spinner_idioma"
+            style="@style/Campo.Spinner"
+            android:layout_width="140dp"
+            android:layout_height="40dp"
             android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
+            android:entries="@array/idiomas"
+            android:popupBackground="@color/secundario"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark"
             app:layout_constraintBottom_toBottomOf="@id/cfg_idioma_s0"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_idioma_t0" />
-
-        <TextView
-            android:id="@+id/cfg_idioma_v0"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:text="Español"
-            android:textColor="#B3FFFFFF"
-            android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_idioma_s0"
-            app:layout_constraintEnd_toStartOf="@id/cfg_idioma_c0"
             app:layout_constraintTop_toTopOf="@id/cfg_idioma_t0" />
 
         <TextView
@@ -429,7 +418,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s2"
+            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s0"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/cfg_priv_t0" />
@@ -476,278 +465,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/cfg_priv_t0" />
 
-        <View
-            android:id="@+id/cfg_priv_d1"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="#26FFFFFF"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_s0" />
-
-        <TextView
-            android:id="@+id/cfg_priv_t1"
-            style="@style/Texto.Normal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="14dp"
-            android:text="Privacidad de la cuenta"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_d1" />
-
-        <TextView
-            android:id="@+id/cfg_priv_s1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp"
-            android:text="Controla qué información ven los demás"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_t1" />
-
-        <TextView
-            android:id="@+id/cfg_priv_c1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_priv_t1" />
-
-        <View
-            android:id="@+id/cfg_priv_d2"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="#26FFFFFF"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_s1" />
-
-        <TextView
-            android:id="@+id/cfg_priv_t2"
-            style="@style/Texto.Normal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="14dp"
-            android:text="Permisos"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_d2" />
-
-        <TextView
-            android:id="@+id/cfg_priv_s2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp"
-            android:text="Ubicación para el mapa y cámara para las fotografías"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_priv_c2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_t2" />
-
-        <TextView
-            android:id="@+id/cfg_priv_c2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_priv_s2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_priv_t2" />
-
-        <TextView
-            android:id="@+id/cfg_etq_5"
-            style="@style/Texto.Etiqueta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="8dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_priv_s2"
-            android:text="AYUDA Y LEGAL" />
-
-        <View
-            android:id="@+id/cfg_ayuda_card"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/bg_input_chat"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_ayuda_s2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_ayuda_t0" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_t0"
-            style="@style/Texto.Normal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="14dp"
-            android:text="Centro de ayuda"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_etq_5" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_s0"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp"
-            android:text="Aprende a usar VECINDEX"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_t0" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_c0"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_ayuda_s0"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_ayuda_t0" />
-
-        <View
-            android:id="@+id/cfg_ayuda_d1"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="#26FFFFFF"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_s0" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_t1"
-            style="@style/Texto.Normal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="14dp"
-            android:text="Términos y condiciones"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_d1" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_s1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp"
-            android:text="Reglas de uso de la aplicación"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_t1" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_c1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_ayuda_s1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_ayuda_t1" />
-
-        <View
-            android:id="@+id/cfg_ayuda_d2"
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_marginHorizontal="16dp"
-            android:background="#26FFFFFF"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_s1" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_t2"
-            style="@style/Texto.Normal"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="14dp"
-            android:text="Aviso de privacidad"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_d2" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_s2"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="12dp"
-            android:paddingTop="2dp"
-            android:paddingBottom="14dp"
-            android:text="Cómo cuidamos tus datos"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toStartOf="@id/cfg_ayuda_c2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_t2" />
-
-        <TextView
-            android:id="@+id/cfg_ayuda_c2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="›"
-            android:textColor="#B3FFFFFF"
-            android:textSize="22sp"
-            app:layout_constraintBottom_toBottomOf="@id/cfg_ayuda_s2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/cfg_ayuda_t2" />
-
         <TextView
             android:id="@+id/cfg_etq_6"
             style="@style/Texto.Etiqueta"
@@ -757,7 +474,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cfg_ayuda_s2"
+            app:layout_constraintTop_toBottomOf="@id/cfg_priv_s0"
             android:text="ACERCA DE" />
 
         <View
