@@ -8,7 +8,6 @@ import java.io.Serializable;
 
 public class Habitante extends Usuario implements Serializable {
     boolean cuentaActiva;
-    Configuracion config;
 
     public Habitante() {
 
@@ -19,20 +18,11 @@ public class Habitante extends Usuario implements Serializable {
         this.cuentaActiva = cuentaActiva;
     }
 
-
     public boolean isCuentaActiva() {
         return cuentaActiva;
     }
 
     public void setCuentaActiva(boolean cuentaActiva) {
         this.cuentaActiva = cuentaActiva;
-    }
-
-    public Configuracion getConfig() {
-        return config;
-    }
-
-    public void setConfig(Configuracion config) {
-        this.config = config;
     }
 }
