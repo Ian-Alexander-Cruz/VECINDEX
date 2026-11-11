@@ -25,7 +25,5 @@ public class MapaVista extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        TextView tv = view.findViewById(R.id.txt_map_incompatible);
-        tv.setText("*mapa* (Requiere back)");
     }
 }

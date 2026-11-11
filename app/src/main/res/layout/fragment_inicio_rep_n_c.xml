@@ -11,6 +11,6 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:padding="20dp"
-        android:text="No te has unido a una comunidad, ingresa a una para acceder a toda la app o creala"
+        android:text="No te has unido a una comunidad, ingresa a una para acceder a toda la app o creala en la pagina web"
         android:textAlignment="center" />
 </FrameLayout>
