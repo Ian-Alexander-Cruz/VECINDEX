@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Documento de requerimientos local (no versionar)
+RequerimientosEquipo7Copia.md

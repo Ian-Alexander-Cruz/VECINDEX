@@ -15,9 +15,9 @@ public class AutenticacionLocal implements ServicioAutenticacion {
     private static final long RETRASO_MS = 1000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final List<Usuario> cuentas = new ArrayList<>();
+    private static final List<Usuario> cuentas = new ArrayList<>();
 
-    public AutenticacionLocal() {
+    static {
         cuentas.add(new Habitante("Habitante de prueba", "habitante@vecindex.com",
                 "Habitante1!", true, new Configuracion(), null));
         cuentas.add(new Representante("Representante de prueba", "representante@vecindex.com",
@@ -34,6 +34,28 @@ public class AutenticacionLocal implements ServicioAutenticacion {
                 callback.onError("Correo o contraseña incorrectos");
             }
         }, RETRASO_MS);
+    }
+
+    @Override
+    public void registrar(String nombre, String correo, String contra, Callback callback) {
+        handler.postDelayed(() -> {
+            if (correoRegistrado(correo)) {
+                callback.onError("Ya existe una cuenta con ese correo");
+                return;
+            }
+            Usuario nuevo = new Habitante(nombre, correo, contra, true, new Configuracion(), null);
+            cuentas.add(nuevo);
+            callback.onExito(nuevo);
+        }, RETRASO_MS);
+    }
+
+    private boolean correoRegistrado(String correo) {
+        for (Usuario cuenta : cuentas) {
+            if (cuenta.getCorreo().equalsIgnoreCase(correo)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private Usuario buscar(String correo, String contra) {
