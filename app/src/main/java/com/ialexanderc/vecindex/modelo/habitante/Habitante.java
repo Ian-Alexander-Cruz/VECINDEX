@@ -9,6 +9,7 @@ import com.ialexanderc.vecindex.modelo.general.Usuario;
 
 public class Habitante extends Usuario implements Parcelable {
     boolean cuentaActiva;
+    int idHabitante;
 
     public Habitante() {
 
@@ -22,6 +23,7 @@ public class Habitante extends Usuario implements Parcelable {
     protected Habitante(Parcel in) {
         super(in);
         cuentaActiva = in.readByte() != 0;
+        idHabitante = in.readInt();
     }
 
     public boolean isCuentaActiva() {
@@ -32,10 +34,19 @@ public class Habitante extends Usuario implements Parcelable {
         this.cuentaActiva = cuentaActiva;
     }
 
+    public int getIdHabitante() {
+        return idHabitante;
+    }
+
+    public void setIdHabitante(int idHabitante) {
+        this.idHabitante = idHabitante;
+    }
+
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         super.writeToParcel(dest, flags);
         dest.writeByte((byte) (cuentaActiva ? 1 : 0));
+        dest.writeInt(idHabitante);
     }
 
     public static final Parcelable.Creator<Habitante> CREATOR = new Parcelable.Creator<Habitante>() {

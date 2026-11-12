@@ -23,6 +23,7 @@ import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
@@ -111,6 +112,7 @@ public class RepresentanteActivity extends AppCompatActivity {
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) {
+                Sesion.cerrar();
                 irAActivityIzquierda(this, Acceso.class, true);
                 return true;
             } else if (id == R.id.nav_configuracion) {

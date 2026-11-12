@@ -11,6 +11,11 @@ public abstract class Usuario implements Parcelable {
 
     Comunidad comunidad;
 
+    int idUsuario;
+    int idRol;
+    int idEstado;
+    String rol;
+
     public Usuario() {
 
     }
@@ -29,6 +34,10 @@ public abstract class Usuario implements Parcelable {
         contra = in.readString();
         config = (Configuracion) in.readParcelable(Configuracion.class.getClassLoader());
         comunidad = (Comunidad) in.readParcelable(Comunidad.class.getClassLoader());
+        idUsuario = in.readInt();
+        idRol = in.readInt();
+        idEstado = in.readInt();
+        rol = in.readString();
     }
 
 
@@ -72,6 +81,38 @@ public abstract class Usuario implements Parcelable {
         this.comunidad = comunidad;
     }
 
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public int getIdRol() {
+        return idRol;
+    }
+
+    public void setIdRol(int idRol) {
+        this.idRol = idRol;
+    }
+
+    public int getIdEstado() {
+        return idEstado;
+    }
+
+    public void setIdEstado(int idEstado) {
+        this.idEstado = idEstado;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
+
     @Override
     public int describeContents() {
         return 0;
@@ -84,6 +125,10 @@ public abstract class Usuario implements Parcelable {
         dest.writeString(contra);
         dest.writeParcelable(config, flags);
         dest.writeParcelable(comunidad, flags);
+        dest.writeInt(idUsuario);
+        dest.writeInt(idRol);
+        dest.writeInt(idEstado);
+        dest.writeString(rol);
     }
 
     // TODO: Usuario es abstracta, por eso no tiene CREATOR propio. Para enviar un Usuario

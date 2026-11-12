@@ -9,6 +9,8 @@ import com.ialexanderc.vecindex.modelo.general.Usuario;
 
 public class Representante extends Usuario implements Parcelable {
 
+    int idRepresentante;
+
     public Representante() {
 
     }
@@ -19,6 +21,21 @@ public class Representante extends Usuario implements Parcelable {
 
     protected Representante(Parcel in) {
         super(in);
+        idRepresentante = in.readInt();
+    }
+
+    public int getIdRepresentante() {
+        return idRepresentante;
+    }
+
+    public void setIdRepresentante(int idRepresentante) {
+        this.idRepresentante = idRepresentante;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        super.writeToParcel(dest, flags);
+        dest.writeInt(idRepresentante);
     }
 
     public static final Parcelable.Creator<Representante> CREATOR = new Parcelable.Creator<Representante>() {

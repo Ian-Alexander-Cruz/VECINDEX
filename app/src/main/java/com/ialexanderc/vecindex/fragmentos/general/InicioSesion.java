@@ -19,11 +19,9 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
 import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
-import com.ialexanderc.vecindex.modelo.general.AutenticacionLocal;
 import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
-import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
@@ -84,7 +82,7 @@ public class InicioSesion extends Fragment {
                 if (btnIniciarSesion == null) {
                     return;
                 }
-                Sesion.iniciar(usuario);
+                // La sesion (usuario + token) ya la guarda AutenticacionApi.
                 if (usuario instanceof Habitante) {
                     irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
                 } else {
