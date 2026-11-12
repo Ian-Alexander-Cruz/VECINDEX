@@ -2,11 +2,17 @@ package com.ialexanderc.vecindex.modelo.utilidades;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Base64;
 
 import com.ialexanderc.vecindex.modelo.general.Configuracion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.nio.charset.StandardCharsets;
 
 public final class Sesion {
 
@@ -24,8 +30,8 @@ public final class Sesion {
     private static final String K_CORREO = "correo";
 
     /**
-     * El token del API dura 1 hora. Se restaura hasta los 55 minutos para no
-     * recuperar una sesion que esta por vencer.
+     * Respaldo cuando el token no se puede leer: el token del API dura 1 hora y se
+     * restaura hasta los 55 minutos para no recuperar una sesion que esta por vencer.
      */
     private static final long VIGENCIA_TOKEN_MS = 55L * 60L * 1000L;
 
@@ -132,7 +138,7 @@ public final class Sesion {
 
         SharedPreferences.Editor editor = preferencias.edit();
         editor.putString(K_TOKEN, token);
-        editor.putLong(K_EXPIRA, System.currentTimeMillis() + VIGENCIA_TOKEN_MS);
+        editor.putLong(K_EXPIRA, vencimiento(token));
         editor.putString(K_ROL, usuario.getRol());
         editor.putString(K_NOMBRE, usuario.getNombre());
         editor.putString(K_CORREO, usuario.getCorreo());
@@ -155,5 +161,37 @@ public final class Sesion {
             return null;
         }
         return contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    /**
+     * Vencimiento real de la sesion: se lee el "exp" del JWT. Si el token no se puede
+     * interpretar, se usa el respaldo de {@link #VIGENCIA_TOKEN_MS}.
+     */
+    private static long vencimiento(String token) {
+        long segundos = leerExpiracion(token);
+        if (segundos <= 0) {
+            return System.currentTimeMillis() + VIGENCIA_TOKEN_MS;
+        }
+        return segundos * 1000L;
+    }
+
+    /** Lee el "exp" (segundos) del payload del JWT, o 0 si no se puede. */
+    private static long leerExpiracion(String token) {
+        if (token == null) {
+            return 0;
+        }
+        String[] partes = token.split("\\.");
+        if (partes.length != 3) {
+            return 0;
+        }
+        try {
+            byte[] datos = Base64.decode(partes[1],
+                    Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
+            JSONObject payload = new JSONObject(new String(datos, StandardCharsets.UTF_8));
+            return payload.optLong("exp", 0);
+        } catch (IllegalArgumentException | JSONException e) {
+            // Token opaco o payload que no es JSON: se usa el respaldo.
+            return 0;
+        }
     }
 }

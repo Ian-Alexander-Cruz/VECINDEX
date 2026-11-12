@@ -67,7 +67,8 @@ public class Registro extends Fragment {
 
         boolean nombreOk = Validador.nombreValido(nombre);
         boolean correoOk = Validador.correoValido(correo);
-        boolean contraOk = Validador.contraValida(contra);
+        String motivoContra = Validador.motivoContraInvalida(contra);
+        boolean contraOk = motivoContra == null;
         boolean contraRepetidaOk = contra.equals(contraRepetida) && !contraRepetida.isEmpty();
 
         if (nombreOk) {
@@ -85,8 +86,7 @@ public class Registro extends Fragment {
         if (contraOk) {
             limpiarError(etContra, txtErrContra);
         } else {
-            mostrarError(etContra, txtErrContra,
-                    "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo");
+            mostrarError(etContra, txtErrContra, motivoContra);
         }
 
         if (contraRepetidaOk) {

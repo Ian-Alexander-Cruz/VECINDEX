@@ -8,25 +8,26 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
-import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
-import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
 public class InicioSesion extends Fragment {
-    private final ServicioAutenticacion servicio = new AutenticacionApi();
+    private InicioSesionViewModel modelo;
 
     private EditText etCorreo;
     private EditText etContra;
@@ -49,6 +50,10 @@ public class InicioSesion extends Fragment {
         btnIniciarSesion = view.findViewById(R.id.btn_iniciar_sesion);
 
         btnIniciarSesion.setOnClickListener(v -> intentarIniciarSesion());
+
+        // El ViewModel vive en la activity: la peticion y su resultado sobreviven a la rotacion.
+        modelo = new ViewModelProvider(requireActivity()).get(InicioSesionViewModel.class);
+        modelo.getResultado().observe(getViewLifecycleOwner(), this::renderizarResultado);
     }
 
     private void intentarIniciarSesion() {
@@ -56,7 +61,8 @@ public class InicioSesion extends Fragment {
         String contra = etContra.getText().toString();
 
         boolean correoOk = Validador.correoValido(correo);
-        boolean contraOk = Validador.contraValida(contra);
+        String motivoContra = Validador.motivoContraInvalida(contra);
+        boolean contraOk = motivoContra == null;
 
         if (correoOk) {
             limpiarError(etCorreo, txtErrCorreo);
@@ -67,39 +73,58 @@ public class InicioSesion extends Fragment {
         if (contraOk) {
             limpiarError(etContra, txtErrContra);
         } else {
-            mostrarError(etContra, txtErrContra, "Ingresa una contraseña válida");
+            mostrarError(etContra, txtErrContra, motivoContra);
         }
 
         if (!correoOk || !contraOk) {
             return;
         }
 
-        mostrarCargando(true);
-        servicio.iniciarSesion(correo, contra, new ServicioAutenticacion.Callback() {
-            @Override
-            public void onExito(Usuario usuario) {
-                // Si el usuario ya salio de esta pantalla, no se hace nada.
-                if (btnIniciarSesion == null) {
-                    return;
-                }
-                // La sesion (usuario + token) ya la guarda AutenticacionApi.
-                if (usuario instanceof Habitante) {
-                    irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
-                } else {
-                    irAActivityDerecha(requireActivity(), RepresentanteActivity.class, true);
-                }
-            }
+        // El ViewModel evita un segundo envio mientras la peticion anterior sigue viva.
+        modelo.iniciarSesion(correo, contra);
+    }
 
-            @Override
-            public void onError(String mensaje) {
-                if (btnIniciarSesion == null) {
-                    return;
-                }
+    private void renderizarResultado(InicioSesionViewModel.Resultado resultado) {
+        if (btnIniciarSesion == null) {
+            return;
+        }
+
+        switch (resultado.getTipo()) {
+            case CARGANDO:
+                mostrarCargando(true);
+                break;
+            case EXITO:
                 mostrarCargando(false);
-                etCorreo.setBackgroundResource(R.drawable.circulo_error);
-                mostrarError(etContra, txtErrContra, mensaje);
-            }
-        });
+                modelo.consumirResultado();
+                abrirPantallaPrincipal();
+                break;
+            case ERROR:
+                mostrarCargando(false);
+                modelo.consumirResultado();
+                // Los errores del servidor no son de un campo concreto: se avisan con un Toast.
+                String mensaje = resultado.getMensaje() != null
+                        ? resultado.getMensaje()
+                        : "Ocurrió un error, intenta de nuevo";
+                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
+                break;
+            case INACTIVO:
+            default:
+                break;
+        }
+    }
+
+    private void abrirPantallaPrincipal() {
+        // La sesion (usuario + token) ya la guarda AutenticacionApi.
+        Usuario usuario = Sesion.getUsuario();
+        if (usuario == null) {
+            Toast.makeText(requireContext(), "No se pudo iniciar la sesión", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (usuario instanceof Habitante) {
+            irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
+        } else {
+            irAActivityDerecha(requireActivity(), RepresentanteActivity.class, true);
+        }
     }
 
     private void mostrarError(EditText campo, TextView texto, String mensaje) {

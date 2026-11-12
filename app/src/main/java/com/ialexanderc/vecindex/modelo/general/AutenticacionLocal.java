@@ -3,6 +3,7 @@ package com.ialexanderc.vecindex.modelo.general;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.ialexanderc.vecindex.modelo.api.RespuestaLogin;
 import com.ialexanderc.vecindex.modelo.api.RespuestaRegistro;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
@@ -28,7 +29,7 @@ public class AutenticacionLocal implements ServicioAutenticacion {
     }
 
     @Override
-    public void iniciarSesion(String correo, String contra, Callback callback) {
+    public Call<RespuestaLogin> iniciarSesion(String correo, String contra, Callback callback) {
         handler.postDelayed(() -> {
             Usuario encontrado = buscar(correo, contra);
             if (encontrado != null) {
@@ -37,6 +38,9 @@ public class AutenticacionLocal implements ServicioAutenticacion {
                 callback.onError("Correo o contraseña incorrectos");
             }
         }, RETRASO_MS);
+
+        // Esta implementacion local no hace peticiones de red, asi que no hay nada que cancelar.
+        return null;
     }
 
     @Override

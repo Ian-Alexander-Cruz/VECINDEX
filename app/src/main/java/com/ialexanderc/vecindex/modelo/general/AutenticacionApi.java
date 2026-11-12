@@ -30,11 +30,12 @@ public class AutenticacionApi implements ServicioAutenticacion {
     private final ApiVecindex api = ClienteApi.servicio();
 
     @Override
-    public void iniciarSesion(String correo, String contra, Callback callback) {
+    public Call<RespuestaLogin> iniciarSesion(String correo, String contra, Callback callback) {
         LoginRequest cuerpo = new LoginRequest(correo, contra);
 
         // Retrofit entrega onResponse/onFailure en el hilo principal.
-        api.iniciarSesion(cuerpo).enqueue(new retrofit2.Callback<RespuestaLogin>() {
+        Call<RespuestaLogin> llamada = api.iniciarSesion(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaLogin>() {
             @Override
             public void onResponse(Call<RespuestaLogin> llamada, Response<RespuestaLogin> respuesta) {
                 RespuestaLogin datos = respuesta.body();
@@ -54,29 +55,31 @@ public class AutenticacionApi implements ServicioAutenticacion {
                         ? ""
                         : datosUsuario.getRol().trim().toLowerCase();
 
-                // El administrador solo opera desde la aplicacion web.
-                if ("administrador".equals(rol)) {
-                    callback.onError("Esta cuenta es de administrador; usa la versión web");
-                    return;
-                }
-
                 Usuario usuario;
                 if ("habitante".equals(rol)) {
+                    if (datosUsuario.getIdHabitante() == null || datosUsuario.getIdHabitante() <= 0) {
+                        callback.onError("El servidor no devolvió una sesión válida");
+                        return;
+                    }
                     Habitante habitante = new Habitante(datosUsuario.getNombre(),
                             datosUsuario.getCorreo(), null, true, new Configuracion(), null);
                     habitante.setIdUsuario(datosUsuario.getIdUsuario());
                     habitante.setIdRol(datosUsuario.getIdRol());
                     habitante.setIdEstado(datosUsuario.getIdEstado() == null ? 0 : datosUsuario.getIdEstado());
-                    habitante.setIdHabitante(datosUsuario.getIdHabitante() == null ? 0 : datosUsuario.getIdHabitante());
+                    habitante.setIdHabitante(datosUsuario.getIdHabitante());
                     habitante.setRol(rol);
                     usuario = habitante;
                 } else if ("representante".equals(rol)) {
+                    if (datosUsuario.getIdRepresentante() == null || datosUsuario.getIdRepresentante() <= 0) {
+                        callback.onError("El servidor no devolvió una sesión válida");
+                        return;
+                    }
                     Representante representante = new Representante(datosUsuario.getNombre(),
                             datosUsuario.getCorreo(), null, new Configuracion(), null);
                     representante.setIdUsuario(datosUsuario.getIdUsuario());
                     representante.setIdRol(datosUsuario.getIdRol());
                     representante.setIdEstado(datosUsuario.getIdEstado() == null ? 0 : datosUsuario.getIdEstado());
-                    representante.setIdRepresentante(datosUsuario.getIdRepresentante() == null ? 0 : datosUsuario.getIdRepresentante());
+                    representante.setIdRepresentante(datosUsuario.getIdRepresentante());
                     representante.setRol(rol);
                     usuario = representante;
                 } else {
@@ -93,6 +96,8 @@ public class AutenticacionApi implements ServicioAutenticacion {
                 callback.onError("No se pudo conectar con el servidor");
             }
         });
+
+        return llamada;
     }
 
     @Override

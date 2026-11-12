@@ -33,9 +33,28 @@ public final class Validador {
         return correo != null && PATRON_CORREO.matcher(correo.trim()).matches();
     }
 
+    /**
+     * Devuelve el motivo por el que la contrasena no es valida, o {@code null} si lo es.
+     * Asi la pantalla puede mostrar el mensaje exacto y no uno generico.
+     */
+    public static String motivoContraInvalida(String contra) {
+        if (contra == null || contra.trim().isEmpty()) {
+            return "La contraseña es obligatoria";
+        }
+        // Se valida el valor tal cual se envia: un espacio de mas no debe pasar en silencio.
+        if (!contra.equals(contra.trim())) {
+            return "La contraseña no puede empezar ni terminar con espacios";
+        }
+        if (contra.getBytes(StandardCharsets.UTF_8).length > CONTRA_MAX_BYTES) {
+            return "La contraseña no puede exceder " + CONTRA_MAX_BYTES + " caracteres";
+        }
+        if (!PATRON_CONTRA.matcher(contra).matches()) {
+            return "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo";
+        }
+        return null;
+    }
+
     public static boolean contraValida(String contra) {
-        return contra != null
-                && contra.getBytes(StandardCharsets.UTF_8).length <= CONTRA_MAX_BYTES
-                && PATRON_CONTRA.matcher(contra.trim()).matches();
+        return motivoContraInvalida(contra) == null;
     }
 }
