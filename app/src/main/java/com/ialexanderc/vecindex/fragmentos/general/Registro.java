@@ -12,17 +12,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
-import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
-import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 public class Registro extends Fragment {
-    private final ServicioAutenticacion servicio = new AutenticacionApi();
+    private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
+
+    private RegistroViewModel modelo;
 
     private EditText etNombre;
     private EditText etCorreo;
@@ -54,6 +54,9 @@ public class Registro extends Fragment {
         btnRegistro = view.findViewById(R.id.btn_registro);
 
         btnRegistro.setOnClickListener(v -> intentarRegistrar());
+
+        modelo = new ViewModelProvider(this).get(RegistroViewModel.class);
+        modelo.getResultado().observe(getViewLifecycleOwner(), this::renderizarResultado);
     }
 
     private void intentarRegistrar() {
@@ -96,28 +99,46 @@ public class Registro extends Fragment {
             return;
         }
 
-        mostrarCargando(true);
-        servicio.registrar(nombre, correo, contra, new ServicioAutenticacion.Callback() {
-            @Override
-            public void onExito(Usuario usuario) {
-                // Si el usuario ya salio de esta pantalla, no se hace nada.
-                if (btnRegistro == null || !isAdded()) {
-                    return;
-                }
+        // El ViewModel conserva la peticion y su resultado aunque la vista se recree.
+        modelo.registrar(nombre, correo, contra);
+    }
+
+    private void renderizarResultado(RegistroViewModel.Resultado resultado) {
+        if (btnRegistro == null) {
+            return;
+        }
+
+        switch (resultado.getTipo()) {
+            case CARGANDO:
+                mostrarCargando(true);
+                break;
+            case EXITO:
                 mostrarCargando(false);
+                modelo.consumirResultado();
                 Toast.makeText(requireContext(), "Cuenta creada. Inicia sesión.", Toast.LENGTH_LONG).show();
                 NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
-            }
-
-            @Override
-            public void onError(String mensaje) {
-                if (btnRegistro == null || !isAdded()) {
-                    return;
-                }
+                break;
+            case ERROR:
                 mostrarCargando(false);
-                mostrarError(etCorreo, txtErrCorreo, mensaje);
-            }
-        });
+                modelo.consumirResultado();
+                mostrarErrorDelServidor(resultado.getMensaje());
+                break;
+            case INACTIVO:
+            default:
+                break;
+        }
+    }
+
+    /**
+     * El campo de correo se reserva para el 409 del correo; los fallos de red o del
+     * servidor se avisan con un Toast para no culpar al correo.
+     */
+    private void mostrarErrorDelServidor(String mensaje) {
+        if (ERROR_CORREO_REGISTRADO.equals(mensaje)) {
+            mostrarError(etCorreo, txtErrCorreo, mensaje);
+        } else {
+            Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void mostrarError(EditText campo, TextView texto, String mensaje) {

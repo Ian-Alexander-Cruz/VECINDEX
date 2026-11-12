@@ -3,11 +3,14 @@ package com.ialexanderc.vecindex.modelo.general;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.ialexanderc.vecindex.modelo.api.RespuestaRegistro;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import retrofit2.Call;
 
 
 public class AutenticacionLocal implements ServicioAutenticacion {
@@ -37,7 +40,7 @@ public class AutenticacionLocal implements ServicioAutenticacion {
     }
 
     @Override
-    public void registrar(String nombre, String correo, String contra, Callback callback) {
+    public Call<RespuestaRegistro> registrar(String nombre, String correo, String contra, Callback callback) {
         handler.postDelayed(() -> {
             if (correoRegistrado(correo)) {
                 callback.onError("Ya existe una cuenta con ese correo");
@@ -47,6 +50,9 @@ public class AutenticacionLocal implements ServicioAutenticacion {
             cuentas.add(nuevo);
             callback.onExito(nuevo);
         }, RETRASO_MS);
+
+        // Esta implementacion local no hace peticiones de red, asi que no hay nada que cancelar.
+        return null;
     }
 
     private boolean correoRegistrado(String correo) {

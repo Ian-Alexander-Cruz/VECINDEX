@@ -64,8 +64,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
+                android:background="@drawable/circulo"
                 android:hint="Introduce tu nombre de usuario"
-                android:inputType="textEmailAddress" />
+                android:inputType="textPersonName" />
 
             <TextView
                 android:id="@+id/txt_err_correo"
@@ -83,6 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
+                android:background="@drawable/circulo"
                 android:hint="Introduce tu email"
                 android:inputType="textEmailAddress" />
 
@@ -101,6 +103,7 @@
                 style="@style/Campo.Compacto"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:background="@drawable/circulo"
                 android:hint="Introduce tu contraseña"
                 android:inputType="textPassword" />
 
@@ -120,6 +123,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
+                android:background="@drawable/circulo"
                 android:hint="Repite tu contraseña"
                 android:inputType="textPassword"
                 android:textCursorDrawable="@color/terciario"/>

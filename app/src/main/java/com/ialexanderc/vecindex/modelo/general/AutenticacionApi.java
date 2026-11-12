@@ -1,6 +1,7 @@
 package com.ialexanderc.vecindex.modelo.general;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
 import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.api.ClienteApi;
 import com.ialexanderc.vecindex.modelo.api.ErrorRespuesta;
@@ -36,18 +37,25 @@ public class AutenticacionApi implements ServicioAutenticacion {
     }
 
     @Override
-    public void registrar(String nombre, String correo, String contra, Callback callback) {
+    public Call<RespuestaRegistro> registrar(String nombre, String correo, String contra, Callback callback) {
         RegistroRequest cuerpo = new RegistroRequest(nombre, correo, contra);
 
         // Retrofit entrega onResponse/onFailure en el hilo principal.
-        api.registrar(cuerpo).enqueue(new retrofit2.Callback<RespuestaRegistro>() {
+        Call<RespuestaRegistro> llamada = api.registrar(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaRegistro>() {
             @Override
             public void onResponse(Call<RespuestaRegistro> llamada, Response<RespuestaRegistro> respuesta) {
                 RespuestaRegistro datos = respuesta.body();
 
-                if (respuesta.isSuccessful() && datos != null) {
+                if (respuesta.isSuccessful()) {
                     // TODO: el API devuelve id_usuario e id_habitante; Usuario todavia no
                     //       tiene esos campos, asi que se descartan por ahora.
+                    if (datos == null) {
+                        // 201 sin cuerpo: la cuenta si se creo y el fragmento solo navega,
+                        // asi que no se puede construir el Habitante.
+                        callback.onExito(null);
+                        return;
+                    }
                     Habitante habitante = new Habitante(datos.getNombre(), datos.getCorreo(),
                             null, true, new Configuracion(), null);
                     callback.onExito(habitante);
@@ -63,6 +71,8 @@ public class AutenticacionApi implements ServicioAutenticacion {
                 callback.onError("No se pudo conectar con el servidor");
             }
         });
+
+        return llamada;
     }
 
     private String mensajeDeError(Response<?> respuesta) {
@@ -90,7 +100,8 @@ public class AutenticacionApi implements ServicioAutenticacion {
         try {
             ErrorRespuesta error = new Gson().fromJson(cuerpo.string(), ErrorRespuesta.class);
             return error != null ? error.getError() : null;
-        } catch (IOException e) {
+        } catch (JsonSyntaxException | IOException e) {
+            // El proxy o la instancia dormida pueden responder HTML o texto plano en un 400.
             return null;
         } finally {
             cuerpo.close();
