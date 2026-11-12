@@ -13,5 +13,7 @@ public interface ApiVecindex {
     @POST("habitante")
     Call<RespuestaRegistro> registrar(@Body RegistroRequest cuerpo);
 
-    // TODO: agregar @POST("usuario/login") cuando se conecte el inicio de sesion.
+    /** POST /api/usuario/login — inicio de sesion de habitante o representante. */
+    @POST("usuario/login")
+    Call<RespuestaLogin> iniciarSesion(@Body LoginRequest cuerpo);
 }
