@@ -48,7 +48,18 @@
     <fragment
         android:id="@+id/fragmentoRegistro"
         android:name="com.ialexanderc.vecindex.fragmentos.general.Registro"
-        tools:layout="@layout/fragment_registro" />
+        tools:layout="@layout/fragment_registro">
+
+        <action
+            android:id="@+id/action_registro_a_login"
+            app:destination="@id/fragmentoInicioSesion"
+            app:enterAnim="@anim/deslizar_derecha_entrada"
+            app:exitAnim="@anim/deslizar_izquierda_salida"
+            app:popEnterAnim="@anim/deslizar_izquierda_entrada"
+            app:popExitAnim="@anim/deslizar_derecha_salida"
+            app:popUpTo="@id/fragmentoRegistro"
+            app:popUpToInclusive="true" />
+    </fragment>
 
 
 </navigation>

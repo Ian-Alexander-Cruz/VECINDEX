@@ -1,6 +1,9 @@
 package com.ialexanderc.vecindex.modelo.general;
 
-public abstract class Usuario {
+import android.os.Parcel;
+import android.os.Parcelable;
+
+public abstract class Usuario implements Parcelable {
     String nombre;
     String correo;
     String contra;
@@ -18,6 +21,14 @@ public abstract class Usuario {
         this.contra = contra;
         this.config = config;
         this.comunidad = comunidad;
+    }
+
+    protected Usuario(Parcel in) {
+        nombre = in.readString();
+        correo = in.readString();
+        contra = in.readString();
+        config = (Configuracion) in.readParcelable(Configuracion.class.getClassLoader());
+        comunidad = (Comunidad) in.readParcelable(Comunidad.class.getClassLoader());
     }
 
 
@@ -60,4 +71,22 @@ public abstract class Usuario {
     public void setComunidad(Comunidad comunidad) {
         this.comunidad = comunidad;
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(nombre);
+        dest.writeString(correo);
+        dest.writeString(contra);
+        dest.writeParcelable(config, flags);
+        dest.writeParcelable(comunidad, flags);
+    }
+
+    // TODO: Usuario es abstracta, por eso no tiene CREATOR propio. Para enviar un Usuario
+    //       por Intent sin conocer su subtipo haria falta escribir una etiqueta de tipo
+    //       (habitante/representante) y leerla aqui antes de construir la subclase.
 }

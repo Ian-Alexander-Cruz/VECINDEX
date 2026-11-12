@@ -51,4 +51,7 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     implementation(libs.viewpager2)
     implementation("org.maplibre.gl:android-sdk:11.13.5")
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
+    implementation(libs.okhttp)
 }

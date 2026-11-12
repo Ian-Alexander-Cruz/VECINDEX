@@ -18,6 +18,7 @@ import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
+import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
 import com.ialexanderc.vecindex.modelo.general.AutenticacionLocal;
 import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
@@ -27,7 +28,7 @@ import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
 public class InicioSesion extends Fragment {
-    private final ServicioAutenticacion servicio = new AutenticacionLocal();
+    private final ServicioAutenticacion servicio = new AutenticacionApi();
 
     private EditText etCorreo;
     private EditText etContra;

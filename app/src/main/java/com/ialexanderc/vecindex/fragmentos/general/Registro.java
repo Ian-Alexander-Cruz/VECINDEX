@@ -1,30 +1,28 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
-
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.activities.HabitanteActivity;
-import com.ialexanderc.vecindex.modelo.general.AutenticacionLocal;
+import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
 import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
-import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 public class Registro extends Fragment {
-    private final ServicioAutenticacion servicio = new AutenticacionLocal();
+    private final ServicioAutenticacion servicio = new AutenticacionApi();
 
     private EditText etNombre;
     private EditText etCorreo;
@@ -59,7 +57,6 @@ public class Registro extends Fragment {
     }
 
     private void intentarRegistrar() {
-        //aki obtiene los valores y con el trim limpia los espacios al inicio y al final
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
         String contra = etContra.getText().toString();
@@ -86,7 +83,7 @@ public class Registro extends Fragment {
             limpiarError(etContra, txtErrContra);
         } else {
             mostrarError(etContra, txtErrContra,
-                    "La contraseña debe tener una mayúscula, un número y un carácter especial");
+                    "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo");
         }
 
         if (contraRepetidaOk) {
@@ -104,16 +101,17 @@ public class Registro extends Fragment {
             @Override
             public void onExito(Usuario usuario) {
                 // Si el usuario ya salio de esta pantalla, no se hace nada.
-                if (btnRegistro == null) {
+                if (btnRegistro == null || !isAdded()) {
                     return;
                 }
-                Sesion.iniciar(usuario);
-                irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
+                mostrarCargando(false);
+                Toast.makeText(requireContext(), "Cuenta creada. Inicia sesión.", Toast.LENGTH_LONG).show();
+                NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
             }
 
             @Override
             public void onError(String mensaje) {
-                if (btnRegistro == null) {
+                if (btnRegistro == null || !isAdded()) {
                     return;
                 }
                 mostrarCargando(false);
