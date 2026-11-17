@@ -30,9 +30,6 @@ import com.ialexanderc.vecindex.modelo.representante.Representante;
  *   - Se puede consultar, actualizar y borrar con SQL.
  *   - Si mañana se guardan más datos (por ejemplo borradores), se agregan
  *     tablas en el mismo archivo.
- *
- * LO QUE FALTA ESTÁ MARCADO CON "TODO (paso N)".
- * Cuando termines un TODO, borra su comentario.
  * ==================================================================
  */
 public final class Sesion {
@@ -74,23 +71,34 @@ public final class Sesion {
         usuarioActual = usuario;
         tokenActual = token;
 
-        // TODO (paso 1): abre la base con ayudante().getWritableDatabase().
-        // TODO (paso 2): guarda UNA sola fila con id = 1 usando
-        //   INSERT OR REPLACE INTO sesion (...) VALUES (...).
-        //   Valores:
-        //     id = 1
-        //     token = token
-        //     vence = System.currentTimeMillis() + VIGENCIA_MS
-        //     rol = usuario.getRol()
-        //     id_usuario = usuario.getIdUsuario()
-        //     id_rol = usuario.getIdRol()
-        //     id_estado = usuario.getIdEstado()
-        //     nombre = usuario.getNombre()
-        //     correo = usuario.getCorreo()
-        //     id_habitante / id_representante según instanceof
-        //   Puedes usar ContentValues + db.insertWithOnConflict(...)
-        //   o db.execSQL("INSERT OR REPLACE ...").
-        // TODO (paso 3): cierra la base.
+        ContentValues valores = new ContentValues();
+        valores.put(C_ID, 1);
+        valores.put(C_TOKEN, token);
+        valores.put(C_VENCE, System.currentTimeMillis() + VIGENCIA_MS);
+        valores.put(C_ROL, usuario.getRol());
+        valores.put(C_ID_USUARIO, usuario.getIdUsuario());
+        valores.put(C_ID_ROL, usuario.getIdRol());
+        valores.put(C_ID_ESTADO, usuario.getIdEstado());
+        valores.put(C_NOMBRE, usuario.getNombre());
+        valores.put(C_CORREO, usuario.getCorreo());
+
+        if (usuario instanceof Habitante) {
+            valores.put(C_ID_HABITANTE, ((Habitante) usuario).getIdHabitante());
+            valores.put(C_ID_REPRESENTANTE, 0);
+        } else if (usuario instanceof Representante) {
+            valores.put(C_ID_HABITANTE, 0);
+            valores.put(C_ID_REPRESENTANTE, ((Representante) usuario).getIdRepresentante());
+        } else {
+            valores.put(C_ID_HABITANTE, 0);
+            valores.put(C_ID_REPRESENTANTE, 0);
+        }
+
+        SQLiteDatabase bd = ayudante().getWritableDatabase();
+        try {
+            bd.insertWithOnConflict(TABLA, null, valores, SQLiteDatabase.CONFLICT_REPLACE);
+        } finally {
+            bd.close();
+        }
     }
 
     public static Usuario getUsuario() {
@@ -114,8 +122,12 @@ public final class Sesion {
         usuarioActual = null;
         tokenActual = null;
 
-        // TODO: abre la base y ejecuta DELETE FROM sesion;
-        //       luego cierra la base.
+        SQLiteDatabase bd = ayudante().getWritableDatabase();
+        try {
+            bd.delete(TABLA, null, null);
+        } finally {
+            bd.close();
+        }
     }
 
     /**
@@ -128,23 +140,62 @@ public final class Sesion {
             return true;
         }
 
-        // TODO (paso 1): abre la base y consulta la fila id = 1.
-        //   Puedes usar db.query(...) o db.rawQuery("SELECT * FROM sesion WHERE id = 1", null).
-        // TODO (paso 2): si no hay fila, cierra la base y return false.
-        // TODO (paso 3): si vence < System.currentTimeMillis(), borra la fila,
-        //   cierra la base y return false.
-        // TODO (paso 4): reconstruye el usuario según la columna "rol":
-        //   - "habitante":
-        //       new Habitante(nombre, correo, null, true, new Configuracion(), null)
-        //       + setIdUsuario, setIdRol, setIdEstado, setIdHabitante, setRol.
-        //   - "representante":
-        //       new Representante(nombre, correo, null, new Configuracion(), null)
-        //       + setIdUsuario, setIdRol, setIdEstado, setIdRepresentante, setRol.
-        //   - otro rol: borra la fila, cierra y return false.
-        // TODO (paso 5): asigna usuarioActual y tokenActual, cierra la base
-        //   y return true.
+        SQLiteDatabase bd = ayudante().getWritableDatabase();
+        Cursor cursor = null;
+        try {
+            cursor = bd.query(TABLA, null, C_ID + " = 1", null, null, null, null);
+            if (cursor == null || !cursor.moveToFirst()) {
+                return false;
+            }
 
-        return false;
+            long vence = cursor.getLong(cursor.getColumnIndexOrThrow(C_VENCE));
+            if (vence < System.currentTimeMillis()) {
+                bd.delete(TABLA, null, null);
+                return false;
+            }
+
+            String rol = cursor.getString(cursor.getColumnIndexOrThrow(C_ROL));
+            String nombre = cursor.getString(cursor.getColumnIndexOrThrow(C_NOMBRE));
+            String correo = cursor.getString(cursor.getColumnIndexOrThrow(C_CORREO));
+            int idUsuario = cursor.getInt(cursor.getColumnIndexOrThrow(C_ID_USUARIO));
+            int idRol = cursor.getInt(cursor.getColumnIndexOrThrow(C_ID_ROL));
+            int idEstado = cursor.getInt(cursor.getColumnIndexOrThrow(C_ID_ESTADO));
+            int idHabitante = cursor.getInt(cursor.getColumnIndexOrThrow(C_ID_HABITANTE));
+            int idRepresentante = cursor.getInt(cursor.getColumnIndexOrThrow(C_ID_REPRESENTANTE));
+
+            Usuario usuario;
+            if ("habitante".equals(rol)) {
+                Habitante habitante = new Habitante(nombre, correo, null, true,
+                        new Configuracion(), null);
+                habitante.setIdUsuario(idUsuario);
+                habitante.setIdRol(idRol);
+                habitante.setIdEstado(idEstado);
+                habitante.setIdHabitante(idHabitante);
+                habitante.setRol(rol);
+                usuario = habitante;
+            } else if ("representante".equals(rol)) {
+                Representante representante = new Representante(nombre, correo, null,
+                        new Configuracion(), null);
+                representante.setIdUsuario(idUsuario);
+                representante.setIdRol(idRol);
+                representante.setIdEstado(idEstado);
+                representante.setIdRepresentante(idRepresentante);
+                representante.setRol(rol);
+                usuario = representante;
+            } else {
+                bd.delete(TABLA, null, null);
+                return false;
+            }
+
+            usuarioActual = usuario;
+            tokenActual = cursor.getString(cursor.getColumnIndexOrThrow(C_TOKEN));
+            return true;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+            bd.close();
+        }
     }
 
     /**
@@ -165,33 +216,25 @@ public final class Sesion {
 
         @Override
         public void onCreate(SQLiteDatabase bd) {
-            // TODO: ejecuta el CREATE TABLE con este esquema:
-            //
-            // CREATE TABLE sesion (
-            //   id INTEGER PRIMARY KEY CHECK (id = 1),
-            //   token TEXT NOT NULL,
-            //   vence INTEGER NOT NULL,
-            //   rol TEXT NOT NULL,
-            //   id_usuario INTEGER NOT NULL,
-            //   id_rol INTEGER NOT NULL,
-            //   id_estado INTEGER NOT NULL,
-            //   id_habitante INTEGER NOT NULL DEFAULT 0,
-            //   id_representante INTEGER NOT NULL DEFAULT 0,
-            //   nombre TEXT,
-            //   correo TEXT
-            // );
-            //
-            // El CHECK (id = 1) garantiza que solo exista una sesión.
-            // Usa bd.execSQL("...").
+            bd.execSQL("CREATE TABLE " + TABLA + " ("
+                    + C_ID + " INTEGER PRIMARY KEY CHECK (" + C_ID + " = 1), "
+                    + C_TOKEN + " TEXT NOT NULL, "
+                    + C_VENCE + " INTEGER NOT NULL, "
+                    + C_ROL + " TEXT NOT NULL, "
+                    + C_ID_USUARIO + " INTEGER NOT NULL, "
+                    + C_ID_ROL + " INTEGER NOT NULL, "
+                    + C_ID_ESTADO + " INTEGER NOT NULL, "
+                    + C_ID_HABITANTE + " INTEGER NOT NULL DEFAULT 0, "
+                    + C_ID_REPRESENTANTE + " INTEGER NOT NULL DEFAULT 0, "
+                    + C_NOMBRE + " TEXT, "
+                    + C_CORREO + " TEXT"
+                    + ")");
         }
 
         @Override
         public void onUpgrade(SQLiteDatabase bd, int versionAnterior, int versionNueva) {
-            // TODO: para esta práctica, borra la tabla y vuelve a crearla:
-            //   bd.execSQL("DROP TABLE IF EXISTS sesion");
-            //   onCreate(bd);
-            //
-            // Si más adelante hay datos que conservar, aquí se migran.
+            bd.execSQL("DROP TABLE IF EXISTS " + TABLA);
+            onCreate(bd);
         }
     }
 }

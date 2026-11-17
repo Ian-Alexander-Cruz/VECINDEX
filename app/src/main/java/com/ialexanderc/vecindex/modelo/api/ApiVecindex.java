@@ -1,13 +1,20 @@
 package com.ialexanderc.vecindex.modelo.api;
 
+import com.google.gson.Gson;
 import com.google.gson.annotations.SerializedName;
+import com.ialexanderc.vecindex.modelo.general.Configuracion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
+import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Constantes;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
+import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.Body;
@@ -32,8 +39,7 @@ import retrofit2.http.POST;
  *   POST /api/usuario/login  pide { correo, contrasena }
  *   POST /api/habitante      pide { nombre, correo, contrasena }
  *
- * LO QUE FALTA ESTÁ MARCADO CON "TODO (paso N)".
- * Cuando termines un TODO, borra su comentario.
+ * Login y registro ya están implementados.
  * ==================================================================
  */
 public final class ApiVecindex {
@@ -97,63 +103,116 @@ public final class ApiVecindex {
         void onError(String mensaje);
     }
 
+    /** Traduce el código HTTP del login a un mensaje fijo en español. */
+    private static String mensajeDeErrorLogin(Response<RespuestaLogin> respuesta) {
+        switch (respuesta.code()) {
+            case 400:
+                return mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo");
+            case 401:
+                return "Credenciales incorrectas";
+            case 403:
+                return mensajeDelApi(respuesta, "No tienes permiso para entrar");
+            case 503:
+                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+            default:
+                return "Ocurrió un error, intenta de nuevo";
+        }
+    }
+
+    private static String mensajeDelApi(Response<?> respuesta, String porDefecto) {
+        ResponseBody cuerpoError = respuesta.errorBody();
+        if (cuerpoError == null) {
+            return porDefecto;
+        }
+        try {
+            ErrorRespuesta error = new Gson().fromJson(cuerpoError.string(), ErrorRespuesta.class);
+            if (error != null && error.getError() != null && !error.getError().isEmpty()) {
+                return error.getError();
+            }
+        } catch (Exception e) {
+            // Si el cuerpo del error no es el JSON esperado, se usa el mensaje por defecto.
+        }
+        return porDefecto;
+    }
+
     /**
      * Inicia sesión contra el API.
      *
      * @return la llamada en curso para que el ViewModel pueda cancelarla.
      */
     public static Call<RespuestaLogin> iniciarSesion(String correo, String contra, Callback callback) {
-        // TODO (paso 1): crea el cuerpo de la petición:
-        //   LoginRequest cuerpo = new LoginRequest(correo, contra);
-        //
-        // TODO (paso 2): pide la llamada al servicio:
-        //   Call<RespuestaLogin> llamada = servicio().iniciarSesion(cuerpo);
-        //
-        // TODO (paso 3): ejecútala en segundo plano con llamada.enqueue(...).
-        //   Ojo: Retrofit también tiene una clase Callback; dentro de este
-        //   archivo usa el nombre completo: new retrofit2.Callback<RespuestaLogin>().
-        //
-        // TODO (paso 4) en onResponse:
-        //   a) Si !respuesta.isSuccessful() o el body/usuario viene null:
-        //        callback.onError(mensajeDeErrorLogin(respuesta));
-        //        return;
-        //      Mensajes sugeridos:
-        //        400 -> el "error" que manda el API o "Revisa los datos e intenta de nuevo"
-        //        401 -> "Credenciales incorrectas"
-        //        403 -> el "error" que manda el API (cuenta bloqueada)
-        //        503 -> "El servidor está iniciando, intenta de nuevo en unos segundos"
-        //        otro -> "Ocurrió un error, intenta de nuevo"
-        //   b) Si el token viene vacío:
-        //        callback.onError("El servidor no devolvió una sesión válida");
-        //        return;
-        //   c) rol = usuario.rol.trim().toLowerCase()
-        //   d) Si rol es "administrador":
-        //        callback.onError("Esta cuenta es de administrador; usa la versión web");
-        //        return;
-        //   e) Si rol es "habitante":
-        //        crea Habitante (nombre, correo, null, true, new Configuracion(), null)
-        //        y copia setIdUsuario, setIdRol, setIdEstado, setIdHabitante, setRol.
-        //   f) Si rol es "representante":
-        //        crea Representante (nombre, correo, null, new Configuracion(), null)
-        //        y copia setIdUsuario, setIdRol, setIdEstado, setIdRepresentante, setRol.
-        //   g) Si es otro rol:
-        //        callback.onError("No se pudo identificar el tipo de cuenta");
-        //        return;
-        //   h) Guarda la sesión: Sesion.iniciar(usuario, datos.getToken());
-        //   i) callback.onExito(usuario);
-        //
-        // TODO (paso 5) en onFailure:
-        //   callback.onError("No se pudo conectar con el servidor");
-        //
-        // TODO (paso 6): return llamada;
-        //
-        // Recuerda agregar estos imports cuando implementes:
-        //   Habitante, Representante, Configuracion, Sesion, Response,
-        //   ResponseBody, Gson.
-        //
-        // Mientras no lo implementes, la pantalla mostrará este aviso:
-        callback.onError("Pendiente: implementar el inicio de sesión");
-        return null;
+
+        LoginRequest cuerpo = new LoginRequest(correo, contra);
+        Call<RespuestaLogin> llamada = servicio().iniciarSesion(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaLogin>(){
+            @Override
+            public void onResponse(Call<RespuestaLogin> llamada, Response<RespuestaLogin> respuesta){
+                if(!respuesta.isSuccessful()){
+                    callback.onError(mensajeDeErrorLogin(respuesta));
+                    return;
+                }
+
+                RespuestaLogin datos = respuesta.body();
+                if (datos == null || datos.getUsuario() == null
+                        || datos.getToken() == null || datos.getToken().trim().isEmpty()) {
+                    callback.onError("El servidor no devolvió una sesión válida");
+                    return;
+                }
+
+                UsuarioLogin info = datos.getUsuario();
+                String rol = info.getRol() == null ? "" : info.getRol().trim().toLowerCase();
+
+                if ("administrador".equals(rol)) {
+                    callback.onError("Esta cuenta es de administrador; usa la versión web");
+                    return;
+                }
+                if (info.getIdEstado() == null) {
+                    callback.onError("El servidor no devolvió una sesión válida");
+                    return;
+                }
+
+                Usuario usuario;
+                if ("habitante".equals(rol)) {
+                    if (info.getIdHabitante() == null) {
+                        callback.onError("El servidor no devolvió una sesión válida");
+                        return;
+                    }
+                    Habitante habitante = new Habitante(info.getNombre(), info.getCorreo(),
+                            null, true, new Configuracion(), null);
+                    habitante.setIdUsuario(info.getIdUsuario());
+                    habitante.setIdRol(info.getIdRol());
+                    habitante.setIdEstado(info.getIdEstado());
+                    habitante.setIdHabitante(info.getIdHabitante());
+                    habitante.setRol(rol);
+                    usuario = habitante;
+                } else if ("representante".equals(rol)) {
+                    if (info.getIdRepresentante() == null) {
+                        callback.onError("El servidor no devolvió una sesión válida");
+                        return;
+                    }
+                    Representante representante = new Representante(info.getNombre(), info.getCorreo(),
+                            null, new Configuracion(), null);
+                    representante.setIdUsuario(info.getIdUsuario());
+                    representante.setIdRol(info.getIdRol());
+                    representante.setIdEstado(info.getIdEstado());
+                    representante.setIdRepresentante(info.getIdRepresentante());
+                    representante.setRol(rol);
+                    usuario = representante;
+                } else {
+                    callback.onError("No se pudo identificar el tipo de cuenta");
+                    return;
+                }
+
+                Sesion.iniciar(usuario, datos.getToken());
+                callback.onExito(usuario);
+            }
+            @Override
+            public void onFailure(Call<RespuestaLogin> llamada, Throwable error){
+                callback.onError("No se pudo conectar con el servidor");
+            }
+
+        });
+        return llamada;
     }
 
     /**
@@ -164,21 +223,33 @@ public final class ApiVecindex {
      */
     public static Call<RespuestaRegistro> registrar(String nombre, String correo,
                                                     String contra, Callback callback) {
-        // TODO (paso 1): RegistroRequest cuerpo = new RegistroRequest(nombre, correo, contra);
-        // TODO (paso 2): Call<RespuestaRegistro> llamada = servicio().registrar(cuerpo);
-        // TODO (paso 3): llamada.enqueue(...)
-        // TODO (paso 4) en onResponse:
-        //   - 201: callback.onExito(null);   (no hay usuario que guardar)
-        //   - 409: callback.onError("El correo ya está registrado");
-        //   - 400: callback.onError(el "error" del API o "Revisa los datos e intenta de nuevo");
-        //   - otro: callback.onError("Ocurrió un error, intenta de nuevo");
-        // TODO (paso 5) en onFailure:
-        //   callback.onError("No se pudo conectar con el servidor");
-        // TODO (paso 6): return llamada;
-        //
-        // Mientras no lo implementes, la pantalla mostrará este aviso:
-        callback.onError("Pendiente: implementar el registro");
-        return null;
+
+        RegistroRequest cuerpo = new RegistroRequest(nombre, correo, contra);
+        Call<RespuestaRegistro> llamada = servicio().registrar(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaRegistro>() {
+            @Override
+            public void onResponse(Call<RespuestaRegistro> call, Response<RespuestaRegistro> respuesta) {
+                if (respuesta.isSuccessful()) {          // Del 200 al 299
+                    callback.onExito(null);              // no hay token entonces no hay sesion
+                    return;
+                }
+                if (respuesta.code() == 409) {
+                    callback.onError("El correo ya está registrado");
+                    return;
+                }
+                if (respuesta.code() == 400) {
+                    callback.onError(mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo"));
+                    return;
+                }
+                callback.onError("Ocurrió un error, intenta de nuevo");
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaRegistro> call, Throwable error) {
+                callback.onError("No se pudo conectar con el servidor");
+            }
+        });
+        return llamada;
     }
 
     // ------------------------------------------------------------------
