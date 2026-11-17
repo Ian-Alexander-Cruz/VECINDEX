@@ -9,8 +9,10 @@ import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Constantes;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 
+import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -18,7 +20,9 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 import retrofit2.http.Body;
+import retrofit2.http.GET;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 
 /**
  * GUÍA PARA LA IA / EQUIPO
@@ -63,6 +67,22 @@ public final class ApiVecindex {
                     OkHttpClient cliente = new OkHttpClient.Builder()
                             .connectTimeout(ESPERA_SEGUNDOS, TimeUnit.SECONDS)
                             .readTimeout(ESPERA_SEGUNDOS, TimeUnit.SECONDS)
+                            .addInterceptor(new Interceptor() {
+                                @Override
+                                public okhttp3.Response intercept(Interceptor.Chain cadena) throws IOException {
+                                    okhttp3.Request peticion = cadena.request();
+                                    String ruta = peticion.url().encodedPath();
+                                    boolean rutaPublica = "/api/usuario/login".equals(ruta)
+                                            || "/api/habitante".equals(ruta);
+                                    String token = Sesion.getToken();
+                                    if (!rutaPublica && token != null && !token.isEmpty()) {
+                                        peticion = peticion.newBuilder()
+                                                .header("Authorization", "Bearer " + token)
+                                                .build();
+                                    }
+                                    return cadena.proceed(peticion);
+                                }
+                            })
                             .build();
 
                     servicio = new Retrofit.Builder()
@@ -89,6 +109,14 @@ public final class ApiVecindex {
         /** POST /api/habitante — registro público de habitante. */
         @POST("habitante")
         Call<RespuestaRegistro> registrar(@Body RegistroRequest cuerpo);
+
+        /** GET /api/usuario/perfil — datos del usuario dueño del token. */
+        @GET("usuario/perfil")
+        Call<RespuestaPerfil> obtenerPerfil();
+
+        /** PUT /api/usuario/perfil — edita nombre, correo y (opcional) contraseña. */
+        @PUT("usuario/perfil")
+        Call<RespuestaPerfil> actualizarPerfil(@Body PerfilRequest cuerpo);
     }
 
     /**
@@ -252,6 +280,130 @@ public final class ApiVecindex {
         return llamada;
     }
 
+    /** Traduce el código HTTP de las rutas de perfil a un mensaje fijo en español. */
+    private static String mensajeDeErrorPerfil(Response<?> respuesta) {
+        switch (respuesta.code()) {
+            case 400:
+                return mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo");
+            case 403:
+                return mensajeDelApi(respuesta, "No tienes permiso para hacer esta acción");
+            case 404:
+                return mensajeDelApi(respuesta, "El usuario no existe");
+            case 503:
+                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+            default:
+                return "Ocurrió un error, intenta de nuevo";
+        }
+    }
+
+    /**
+     * Pide el perfil del usuario dueño del token.
+     *
+     * @return la llamada en curso para que el ViewModel pueda cancelarla.
+     */
+    public static Call<RespuestaPerfil> obtenerPerfil(Callback callback) {
+        Call<RespuestaPerfil> llamada = servicio().obtenerPerfil();
+        llamada.enqueue(new retrofit2.Callback<RespuestaPerfil>() {
+            @Override
+            public void onResponse(Call<RespuestaPerfil> call, Response<RespuestaPerfil> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    callback.onError(mensajeDeErrorPerfil(respuesta));
+                    return;
+                }
+
+                Usuario actual = Sesion.getUsuario();
+                if (actual == null) {
+                    Sesion.cerrar();
+                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    return;
+                }
+
+                RespuestaPerfil datos = respuesta.body();
+                if (datos == null) {
+                    callback.onError("Ocurrió un error, intenta de nuevo");
+                    return;
+                }
+
+                actual.setNombre(datos.getNombre());
+                actual.setCorreo(datos.getCorreo());
+                actual.setRol(datos.getRol());
+                Sesion.iniciar(actual, Sesion.getToken());
+                callback.onExito(actual);
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaPerfil> call, Throwable error) {
+                callback.onError("No se pudo conectar con el servidor");
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * Actualiza nombre, correo y (opcionalmente) la contraseña del usuario
+     * dueño del token.
+     *
+     * @return la llamada en curso para que el ViewModel pueda cancelarla.
+     */
+    // TODO: el contrato del API no pide la contraseña actual al cambiarla; revisar si debe exigirse para que un token robado no pueda cambiarla sin conocerla.
+    public static Call<RespuestaPerfil> actualizarPerfil(String nombre, String correo,
+                                                         String contrasena, Callback callback) {
+        PerfilRequest cuerpo = new PerfilRequest(nombre, correo, contrasena);
+        Call<RespuestaPerfil> llamada = servicio().actualizarPerfil(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaPerfil>() {
+            @Override
+            public void onResponse(Call<RespuestaPerfil> call, Response<RespuestaPerfil> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    return;
+                }
+                if (respuesta.code() == 409) {
+                    callback.onError("El correo ya está registrado");
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    callback.onError(mensajeDeErrorPerfil(respuesta));
+                    return;
+                }
+
+                Usuario actual = Sesion.getUsuario();
+                if (actual == null) {
+                    Sesion.cerrar();
+                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    return;
+                }
+
+                RespuestaPerfil datos = respuesta.body();
+                if (datos != null) {
+                    if (datos.getNombre() != null) {
+                        actual.setNombre(datos.getNombre());
+                    }
+                    if (datos.getCorreo() != null) {
+                        actual.setCorreo(datos.getCorreo());
+                    }
+                    if (datos.getRol() != null) {
+                        actual.setRol(datos.getRol());
+                    }
+                }
+
+                Sesion.iniciar(actual, Sesion.getToken());
+                callback.onExito(actual);
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaPerfil> call, Throwable error) {
+                callback.onError("No se pudo conectar con el servidor");
+            }
+        });
+        return llamada;
+    }
+
     // ------------------------------------------------------------------
     // DTO: forma exacta del JSON. No cambiar los @SerializedName.
     // ------------------------------------------------------------------
@@ -399,6 +551,70 @@ public final class ApiVecindex {
 
         public String getFechaRegistro() {
             return fechaRegistro;
+        }
+    }
+
+    /** Respuesta 200 de GET/PUT /api/usuario/perfil. */
+    public static class RespuestaPerfil {
+
+        @SerializedName("id_usuario")
+        private int idUsuario;
+
+        @SerializedName("id_rol")
+        private int idRol;
+
+        private String correo;
+        private String nombre;
+
+        @SerializedName("fecha_registro")
+        private String fechaRegistro;
+
+        private String rol;
+
+        public int getIdUsuario() {
+            return idUsuario;
+        }
+
+        public int getIdRol() {
+            return idRol;
+        }
+
+        public String getCorreo() {
+            return correo;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public String getFechaRegistro() {
+            return fechaRegistro;
+        }
+
+        public String getRol() {
+            return rol;
+        }
+    }
+
+    /**
+     * Cuerpo de PUT /api/usuario/perfil.
+     * Si "contrasena" queda en null, Gson no la incluye en el JSON y el API
+     * mantiene la contraseña actual.
+     */
+    public static class PerfilRequest {
+
+        private final String nombre;
+        private final String correo;
+
+        @SerializedName("contrasena")
+        private String contrasena;
+
+        public PerfilRequest(String nombre, String correo, String contrasena) {
+            this.nombre = nombre;
+            this.correo = correo;
+            this.contrasena = (contrasena == null || contrasena.trim().isEmpty())
+                    ? null
+                    : contrasena;
         }
     }
 
