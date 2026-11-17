@@ -24,6 +24,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Oculto: el API no pide la contraseña actual. Si algún día la acepta,
+     basta con quitar el visibility="gone". -->
         <EditText
             android:id="@+id/et_contrasena_actual"
             style="@style/Campo"
@@ -34,6 +36,7 @@
             android:importantForAutofill="no"
             android:inputType="textPassword"
             android:maxLines="1"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_titulo_contrasena" />
