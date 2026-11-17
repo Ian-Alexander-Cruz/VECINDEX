@@ -22,20 +22,31 @@ import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
-// Pantalla de inicio de sesión: solo interfaz y validación.
-// La petición al API está en modelo/api/ApiVecindex.java.
+/**
+ * Pantalla de inicio de sesión.
+ *
+ * Aquí solo hay interfaz: leer lo que escribió el usuario, revisar que el
+ * formato sea correcto, pintar los errores y, si todo sale bien, mandarlo a su
+ * pantalla principal.
+ *
+ * Lo que NO está aquí:
+ *   - La petición al servidor: modelo/api/ApiVecindex.java
+ *   - El estado de esa petición: InicioSesionViewModel
+ *   - Las reglas de correo y contraseña: modelo/utilidades/Validador.java
+ */
 public class InicioSesion extends Fragment {
     private InicioSesionViewModel modelo;
-
     private EditText etCorreo;
     private EditText etContra;
     private TextView txtErrCorreo;
     private TextView txtErrContra;
     private MaterialButton btnIniciarSesion;
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -45,6 +56,8 @@ public class InicioSesion extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // findViewById busca cada vista del XML por su id.
         etCorreo = view.findViewById(R.id.et_email);
         etContra = view.findViewById(R.id.et_contraseña);
         txtErrCorreo = view.findViewById(R.id.txt_err_correo_is);
@@ -52,9 +65,7 @@ public class InicioSesion extends Fragment {
         btnIniciarSesion = view.findViewById(R.id.btn_iniciar_sesion);
 
         btnIniciarSesion.setOnClickListener(v -> intentarIniciarSesion());
-
-        // El ViewModel vive en la activity: la peticion y su resultado sobreviven a la rotacion.
-        modelo = new ViewModelProvider(requireActivity()).get(InicioSesionViewModel.class);
+        modelo = new ViewModelProvider(this).get(InicioSesionViewModel.class);
         modelo.getResultado().observe(getViewLifecycleOwner(), this::renderizarResultado);
     }
 
@@ -81,8 +92,6 @@ public class InicioSesion extends Fragment {
         if (!correoOk || !contraOk) {
             return;
         }
-
-        // El ViewModel evita un segundo envio mientras la peticion anterior sigue viva.
         modelo.iniciarSesion(correo, contra);
     }
 
@@ -95,37 +104,39 @@ public class InicioSesion extends Fragment {
             case CARGANDO:
                 mostrarCargando(true);
                 break;
+
             case EXITO:
                 mostrarCargando(false);
                 modelo.consumirResultado();
                 abrirPantallaPrincipal();
                 break;
+
             case ERROR:
                 mostrarCargando(false);
                 modelo.consumirResultado();
-                // Los errores del servidor no son de un campo concreto: se avisan con un Toast.
                 String mensaje = resultado.getMensaje() != null
                         ? resultado.getMensaje()
                         : "Ocurrió un error, intenta de nuevo";
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
                 break;
+
+            // INACTIVO es el estado de reposo: no hay nada que dibujar.
             case INACTIVO:
             default:
                 break;
         }
     }
 
+
     private void abrirPantallaPrincipal() {
-        // La sesión (usuario + token) ya la guarda Sesion.iniciar() dentro de ApiVecindex.
+
         Usuario usuario = Sesion.getUsuario();
-        if (usuario == null) {
-            Toast.makeText(requireContext(), "No se pudo iniciar la sesión", Toast.LENGTH_LONG).show();
-            return;
-        }
         if (usuario instanceof Habitante) {
             irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
-        } else {
+        } else if (usuario instanceof Representante) {
             irAActivityDerecha(requireActivity(), RepresentanteActivity.class, true);
+        } else {
+            Toast.makeText(requireContext(), "No se pudo iniciar la sesión", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -140,6 +151,7 @@ public class InicioSesion extends Fragment {
         campo.setBackgroundResource(R.drawable.circulo);
         texto.setVisibility(View.INVISIBLE);
     }
+
 
     private void mostrarCargando(boolean cargando) {
         btnIniciarSesion.setEnabled(!cargando);

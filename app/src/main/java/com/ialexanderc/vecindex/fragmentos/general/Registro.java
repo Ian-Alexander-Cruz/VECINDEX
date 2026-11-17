@@ -19,13 +19,23 @@ import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
-// Pantalla de registro: solo interfaz y validación.
-// La petición al API está en modelo/api/ApiVecindex.java.
+/**
+ * Pantalla de registro de habitantes.
+ *
+ * Solo registra habitantes. El registro de representante necesita adjuntar la
+ * constancia y su vigencia, y eso no está en esta fase.
+ *
+ * Aquí solo hay interfaz: leer los campos, revisar el formato, pintar errores y,
+ * si el servidor acepta, mandar al usuario a iniciar sesión.
+ *
+ * Lo que NO está aquí:
+ *   - La petición al servidor: modelo/api/ApiVecindex.java
+ *   - El estado de esa petición: RegistroViewModel
+ *   - Las reglas de nombre, correo y contraseña: modelo/utilidades/Validador.java
+ */
 public class Registro extends Fragment {
     private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
-
     private RegistroViewModel modelo;
-
     private EditText etNombre;
     private EditText etCorreo;
     private EditText etContra;
@@ -36,15 +46,19 @@ public class Registro extends Fragment {
     private TextView txtErrContraRepetida;
     private MaterialButton btnRegistro;
 
+    // Convierte el XML en vistas de verdad y las muestra en pantalla.
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_registro, container, false);
     }
 
+    // Se ejecuta cuando la pantalla ya existe y se le puede empezar a dar trabajo.
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // findViewById busca cada vista del XML por su id.
         etNombre = view.findViewById(R.id.et_nombre);
         etCorreo = view.findViewById(R.id.et_correo);
         etContra = view.findViewById(R.id.et_contra);
@@ -57,10 +71,17 @@ public class Registro extends Fragment {
 
         btnRegistro.setOnClickListener(v -> intentarRegistrar());
 
+        // El ViewModel se le pide al propio fragmento: sobrevive al giro del
+        // teléfono y se limpia solo cuando esta pantalla desaparece de verdad.
         modelo = new ViewModelProvider(this).get(RegistroViewModel.class);
+
+        // "Observar" quiere decir: cada vez que el ViewModel publique un estado
+        // nuevo, se ejecuta solo renderizarResultado. getViewLifecycleOwner hace
+        // que deje de avisar en cuanto la vista desaparece.
         modelo.getResultado().observe(getViewLifecycleOwner(), this::renderizarResultado);
     }
 
+    // Se ejecuta al tocar el botón. Revisa los cuatro campos antes de molestar al servidor.
     private void intentarRegistrar() {
         String nombre = etNombre.getText().toString().trim();
         String correo = etCorreo.getText().toString().trim();
@@ -69,10 +90,25 @@ public class Registro extends Fragment {
 
         boolean nombreOk = Validador.nombreValido(nombre);
         boolean correoOk = Validador.correoValido(correo);
+
+        // Devuelve el motivo exacto del problema, o null si la contraseña está bien.
         String motivoContra = Validador.motivoContraInvalida(contra);
         boolean contraOk = motivoContra == null;
-        boolean contraRepetidaOk = contra.equals(contraRepetida) && !contraRepetida.isEmpty();
 
+        // Mismo estilo que arriba: guarda el motivo exacto, o null si está bien.
+        // Se distingue entre "no escribió nada" y "escribió algo distinto".
+        String motivoContraRepetida;
+        if (contraRepetida.isEmpty()) {
+            motivoContraRepetida = "Repite tu contraseña";
+        } else if (!contra.equals(contraRepetida)) {
+            motivoContraRepetida = "Las contraseñas no coinciden";
+        } else {
+            motivoContraRepetida = null;
+        }
+        boolean contraRepetidaOk = motivoContraRepetida == null;
+
+        // Se revisan los cuatro campos aunque el primero falle, para que el usuario
+        // vea de una vez todo lo que tiene que corregir.
         if (nombreOk) {
             limpiarError(etNombre, txtErrNombre);
         } else {
@@ -94,17 +130,20 @@ public class Registro extends Fragment {
         if (contraRepetidaOk) {
             limpiarError(etContraRepetida, txtErrContraRepetida);
         } else {
-            mostrarError(etContraRepetida, txtErrContraRepetida, "Las contraseñas no coinciden");
+            mostrarError(etContraRepetida, txtErrContraRepetida, motivoContraRepetida);
         }
 
+        // Si algo está mal, no se envía nada: el usuario corrige y vuelve a intentar.
         if (!nombreOk || !correoOk || !contraOk || !contraRepetidaOk) {
             return;
         }
 
-        // El ViewModel conserva la peticion y su resultado aunque la vista se recree.
+        // El ViewModel ignora este aviso si ya hay una petición en curso,
+        // así que tocar el botón varias veces no crea varias cuentas.
         modelo.registrar(nombre, correo, contra);
     }
 
+    // Dibuja en pantalla lo que el ViewModel acaba de publicar.
     private void renderizarResultado(RegistroViewModel.Resultado resultado) {
         if (btnRegistro == null) {
             return;
@@ -112,19 +151,27 @@ public class Registro extends Fragment {
 
         switch (resultado.getTipo()) {
             case CARGANDO:
+                // Mientras se espera al servidor el botón queda bloqueado.
                 mostrarCargando(true);
                 break;
+
             case EXITO:
                 mostrarCargando(false);
+                // Marca el resultado como atendido para que no se navegue dos veces
+                // si la pantalla se recrea.
                 modelo.consumirResultado();
+                // El registro no devuelve sesión: hay que iniciarla aparte.
                 Toast.makeText(requireContext(), "Cuenta creada. Inicia sesión.", Toast.LENGTH_LONG).show();
                 NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
                 break;
+
             case ERROR:
                 mostrarCargando(false);
                 modelo.consumirResultado();
                 mostrarErrorDelServidor(resultado.getMensaje());
                 break;
+
+            // INACTIVO es el estado de reposo: no hay nada que dibujar.
             case INACTIVO:
             default:
                 break;
@@ -132,8 +179,11 @@ public class Registro extends Fragment {
     }
 
     /**
-     * El campo de correo se reserva para el 409 del correo; los fallos de red o del
-     * servidor se avisan con un Toast para no culpar al correo.
+     * Decide dónde mostrar un error que vino del servidor.
+     *
+     * Si el correo ya existe, el problema sí es de un campo concreto y se marca
+     * ese campo. Cualquier otro error (sin internet, servidor caído) se avisa con
+     * un Toast, para no culpar al correo de algo que no es su culpa.
      */
     private void mostrarErrorDelServidor(String mensaje) {
         if (ERROR_CORREO_REGISTRADO.equals(mensaje)) {
@@ -143,6 +193,7 @@ public class Registro extends Fragment {
         }
     }
 
+    // Marca un campo en rojo y escribe el motivo arriba de él.
     private void mostrarError(EditText campo, TextView texto, String mensaje) {
         campo.setBackgroundResource(R.drawable.circulo_error);
         texto.setText(mensaje);
@@ -150,16 +201,20 @@ public class Registro extends Fragment {
         texto.setVisibility(View.VISIBLE);
     }
 
+    // Regresa el campo a su aspecto normal y esconde el mensaje.
     private void limpiarError(EditText campo, TextView texto) {
         campo.setBackgroundResource(R.drawable.circulo);
         texto.setVisibility(View.INVISIBLE);
     }
 
+    // Bloquea el botón y cambia su texto mientras se espera al servidor.
     private void mostrarCargando(boolean cargando) {
         btnRegistro.setEnabled(!cargando);
         btnRegistro.setText(cargando ? "Registrando..." : "Registrarse");
     }
 
+    // La vista se destruye antes que el fragmento. Soltar las referencias evita
+    // que queden apuntando a vistas que ya no existen.
     @Override
     public void onDestroyView() {
         super.onDestroyView();

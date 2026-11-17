@@ -11,7 +11,7 @@ import retrofit2.Call;
 
 /**
  * GUÍA PARA LA IA / EQUIPO
- * ==================================================================
+ *
  * Estado del registro, separado de la pantalla.
  *
  * Por qué existe (y por qué conviene conservarlo):
@@ -23,7 +23,7 @@ import retrofit2.Call;
  *
  * No contiene lógica de red: solo llama a ApiVecindex y publica el
  * resultado con LiveData para que Registro lo dibuje.
- * ==================================================================
+ *
  */
 public class RegistroViewModel extends ViewModel {
 
