@@ -26,6 +26,8 @@ import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
+// Pantalla de inicio de sesión: solo interfaz y validación.
+// La petición al API está en modelo/api/ApiVecindex.java.
 public class InicioSesion extends Fragment {
     private InicioSesionViewModel modelo;
 
@@ -114,7 +116,7 @@ public class InicioSesion extends Fragment {
     }
 
     private void abrirPantallaPrincipal() {
-        // La sesion (usuario + token) ya la guarda AutenticacionApi.
+        // La sesión (usuario + token) ya la guarda Sesion.iniciar() dentro de ApiVecindex.
         Usuario usuario = Sesion.getUsuario();
         if (usuario == null) {
             Toast.makeText(requireContext(), "No se pudo iniciar la sesión", Toast.LENGTH_LONG).show();

@@ -4,16 +4,26 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.ialexanderc.vecindex.modelo.api.RespuestaRegistro;
-import com.ialexanderc.vecindex.modelo.general.AutenticacionApi;
-import com.ialexanderc.vecindex.modelo.general.ServicioAutenticacion;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 
 import retrofit2.Call;
 
 /**
- * Guarda el estado del registro para que la peticion y su resultado sobrevivan a la
- * recreacion de la vista (por ejemplo, una rotacion) y para poder cancelar la llamada.
+ * GUÍA PARA LA IA / EQUIPO
+ * ==================================================================
+ * Estado del registro, separado de la pantalla.
+ *
+ * Por qué existe (y por qué conviene conservarlo):
+ *   1. Si giras el teléfono, el Fragment se destruye y se vuelve a crear.
+ *      El ViewModel sobrevive, así que la petición y su resultado no se
+ *      pierden y la pantalla no se queda "registrando" para siempre.
+ *   2. Permite cancelar la llamada en onCleared() cuando la pantalla
+ *      desaparece, para no actualizar una vista que ya no existe.
+ *
+ * No contiene lógica de red: solo llama a ApiVecindex y publica el
+ * resultado con LiveData para que Registro lo dibuje.
+ * ==================================================================
  */
 public class RegistroViewModel extends ViewModel {
 
@@ -52,10 +62,9 @@ public class RegistroViewModel extends ViewModel {
         }
     }
 
-    private final ServicioAutenticacion servicio = new AutenticacionApi();
     private final MutableLiveData<Resultado> resultado = new MutableLiveData<>(Resultado.INACTIVO);
 
-    private Call<RespuestaRegistro> llamada;
+    private Call<ApiVecindex.RespuestaRegistro> llamada;
 
     public LiveData<Resultado> getResultado() {
         return resultado;
@@ -64,12 +73,12 @@ public class RegistroViewModel extends ViewModel {
     public void registrar(String nombre, String correo, String contra) {
         Resultado actual = resultado.getValue();
         if (actual != null && actual.getTipo() == Resultado.Tipo.CARGANDO) {
-            // Evita un segundo envio mientras la peticion anterior sigue viva.
+            // Evita un segundo envío mientras la petición anterior sigue viva.
             return;
         }
 
         resultado.setValue(Resultado.CARGANDO);
-        llamada = servicio.registrar(nombre, correo, contra, new ServicioAutenticacion.Callback() {
+        llamada = ApiVecindex.registrar(nombre, correo, contra, new ApiVecindex.Callback() {
             @Override
             public void onExito(Usuario usuario) {
                 llamada = null;
@@ -85,8 +94,8 @@ public class RegistroViewModel extends ViewModel {
     }
 
     /**
-     * Vuelve a INACTIVO despues de atender un resultado, para que no se repita (por
-     * ejemplo, una navegacion doble) cuando se recrea la vista.
+     * Vuelve a INACTIVO después de atender un resultado, para que no se repita
+     * (por ejemplo, una navegación doble) cuando se recrea la vista.
      */
     public void consumirResultado() {
         Resultado actual = resultado.getValue();

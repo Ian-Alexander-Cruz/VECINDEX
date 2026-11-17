@@ -1,51 +1,96 @@
 package com.ialexanderc.vecindex.modelo.utilidades;
 
+import android.content.ContentValues;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Base64;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 
 import com.ialexanderc.vecindex.modelo.general.Configuracion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.nio.charset.StandardCharsets;
-
+/**
+ * GUÍA PARA LA IA / EQUIPO
+ * ==================================================================
+ * Guarda la sesión en SQLite (ya no en SharedPreferences).
+ *
+ * Tabla "sesion": una sola fila (id = 1). Columnas:
+ *   id, token, vence, rol, id_usuario, id_rol, id_estado,
+ *   id_habitante, id_representante, nombre, correo
+ *
+ * Flujo:
+ *   1. El login llama a Sesion.iniciar(usuario, token).
+ *   2. Al abrir la app, PrimerPantalla llama a Sesion.restaurar().
+ *   3. Al cerrar sesión, la Activity llama a Sesion.cerrar().
+ *
+ * Por qué SQLite:
+ *   - Es base de datos local, no archivos sueltos de preferencias.
+ *   - Se puede consultar, actualizar y borrar con SQL.
+ *   - Si mañana se guardan más datos (por ejemplo borradores), se agregan
+ *     tablas en el mismo archivo.
+ *
+ * LO QUE FALTA ESTÁ MARCADO CON "TODO (paso N)".
+ * Cuando termines un TODO, borra su comentario.
+ * ==================================================================
+ */
 public final class Sesion {
 
-    private static final String PREFS = "sesion";
+    /** Nombre del archivo de base de datos. */
+    private static final String BD = "vecindex.db";
 
-    private static final String K_TOKEN = "token";
-    private static final String K_EXPIRA = "expira";
-    private static final String K_ROL = "rol";
-    private static final String K_ID_USUARIO = "id_usuario";
-    private static final String K_ID_ROL = "id_rol";
-    private static final String K_ID_ESTADO = "id_estado";
-    private static final String K_ID_HABITANTE = "id_habitante";
-    private static final String K_ID_REPRESENTANTE = "id_representante";
-    private static final String K_NOMBRE = "nombre";
-    private static final String K_CORREO = "correo";
+    /** Súbelo a 2 cuando cambie el esquema (ver onUpgrade). */
+    private static final int VERSION_BD = 1;
 
-    /**
-     * Respaldo cuando el token no se puede leer: el token del API dura 1 hora y se
-     * restaura hasta los 55 minutos para no recuperar una sesion que esta por vencer.
-     */
-    private static final long VIGENCIA_TOKEN_MS = 55L * 60L * 1000L;
+    private static final String TABLA = "sesion";
+
+    private static final String C_ID = "id";
+    private static final String C_TOKEN = "token";
+    private static final String C_VENCE = "vence";
+    private static final String C_ROL = "rol";
+    private static final String C_ID_USUARIO = "id_usuario";
+    private static final String C_ID_ROL = "id_rol";
+    private static final String C_ID_ESTADO = "id_estado";
+    private static final String C_ID_HABITANTE = "id_habitante";
+    private static final String C_ID_REPRESENTANTE = "id_representante";
+    private static final String C_NOMBRE = "nombre";
+    private static final String C_CORREO = "correo";
+
+    /** El token del API dura 1 hora; se restaura hasta los 55 minutos. */
+    private static final long VIGENCIA_MS = 55L * 60L * 1000L;
 
     private static Usuario usuarioActual;
     private static String tokenActual;
 
     private Sesion() {
-
     }
 
+    /**
+     * Guarda la sesión en memoria y en SQLite.
+     * Lo llama ApiVecindex cuando el login sale bien.
+     */
     public static void iniciar(Usuario usuario, String token) {
         usuarioActual = usuario;
         tokenActual = token;
-        guardar(usuario, token);
+
+        // TODO (paso 1): abre la base con ayudante().getWritableDatabase().
+        // TODO (paso 2): guarda UNA sola fila con id = 1 usando
+        //   INSERT OR REPLACE INTO sesion (...) VALUES (...).
+        //   Valores:
+        //     id = 1
+        //     token = token
+        //     vence = System.currentTimeMillis() + VIGENCIA_MS
+        //     rol = usuario.getRol()
+        //     id_usuario = usuario.getIdUsuario()
+        //     id_rol = usuario.getIdRol()
+        //     id_estado = usuario.getIdEstado()
+        //     nombre = usuario.getNombre()
+        //     correo = usuario.getCorreo()
+        //     id_habitante / id_representante según instanceof
+        //   Puedes usar ContentValues + db.insertWithOnConflict(...)
+        //   o db.execSQL("INSERT OR REPLACE ...").
+        // TODO (paso 3): cierra la base.
     }
 
     public static Usuario getUsuario() {
@@ -64,134 +109,89 @@ public final class Sesion {
         return usuarioActual != null && tokenActual != null;
     }
 
+    /** Borra la sesión de memoria y de SQLite. */
     public static void cerrar() {
         usuarioActual = null;
         tokenActual = null;
-        SharedPreferences preferencias = preferencias();
-        if (preferencias != null) {
-            preferencias.edit().clear().apply();
-        }
+
+        // TODO: abre la base y ejecuta DELETE FROM sesion;
+        //       luego cierra la base.
     }
 
     /**
-     * Recupera la sesion guardada en SharedPreferences.
+     * Recupera la sesión guardada en SQLite.
      *
-     * @return true si habia una sesion vigente y se restauro.
+     * @return true si había una sesión vigente y se restauró.
      */
     public static boolean restaurar() {
         if (haySesion()) {
             return true;
         }
 
-        SharedPreferences preferencias = preferencias();
-        if (preferencias == null) {
-            return false;
-        }
+        // TODO (paso 1): abre la base y consulta la fila id = 1.
+        //   Puedes usar db.query(...) o db.rawQuery("SELECT * FROM sesion WHERE id = 1", null).
+        // TODO (paso 2): si no hay fila, cierra la base y return false.
+        // TODO (paso 3): si vence < System.currentTimeMillis(), borra la fila,
+        //   cierra la base y return false.
+        // TODO (paso 4): reconstruye el usuario según la columna "rol":
+        //   - "habitante":
+        //       new Habitante(nombre, correo, null, true, new Configuracion(), null)
+        //       + setIdUsuario, setIdRol, setIdEstado, setIdHabitante, setRol.
+        //   - "representante":
+        //       new Representante(nombre, correo, null, new Configuracion(), null)
+        //       + setIdUsuario, setIdRol, setIdEstado, setIdRepresentante, setRol.
+        //   - otro rol: borra la fila, cierra y return false.
+        // TODO (paso 5): asigna usuarioActual y tokenActual, cierra la base
+        //   y return true.
 
-        String token = preferencias.getString(K_TOKEN, null);
-        String rol = preferencias.getString(K_ROL, null);
-        long expira = preferencias.getLong(K_EXPIRA, 0L);
-
-        if (token == null || rol == null || expira < System.currentTimeMillis()) {
-            preferencias.edit().clear().apply();
-            return false;
-        }
-
-        String nombre = preferencias.getString(K_NOMBRE, null);
-        String correo = preferencias.getString(K_CORREO, null);
-        int idUsuario = preferencias.getInt(K_ID_USUARIO, 0);
-        int idRol = preferencias.getInt(K_ID_ROL, 0);
-        int idEstado = preferencias.getInt(K_ID_ESTADO, 0);
-
-        Usuario usuario;
-        if ("habitante".equals(rol)) {
-            Habitante habitante = new Habitante(nombre, correo, null, true, new Configuracion(), null);
-            habitante.setIdUsuario(idUsuario);
-            habitante.setIdRol(idRol);
-            habitante.setIdEstado(idEstado);
-            habitante.setIdHabitante(preferencias.getInt(K_ID_HABITANTE, 0));
-            habitante.setRol(rol);
-            usuario = habitante;
-        } else if ("representante".equals(rol)) {
-            Representante representante = new Representante(nombre, correo, null, new Configuracion(), null);
-            representante.setIdUsuario(idUsuario);
-            representante.setIdRol(idRol);
-            representante.setIdEstado(idEstado);
-            representante.setIdRepresentante(preferencias.getInt(K_ID_REPRESENTANTE, 0));
-            representante.setRol(rol);
-            usuario = representante;
-        } else {
-            preferencias.edit().clear().apply();
-            return false;
-        }
-
-        usuarioActual = usuario;
-        tokenActual = token;
-        return true;
-    }
-
-    private static void guardar(Usuario usuario, String token) {
-        SharedPreferences preferencias = preferencias();
-        if (preferencias == null) {
-            return;
-        }
-
-        SharedPreferences.Editor editor = preferencias.edit();
-        editor.putString(K_TOKEN, token);
-        editor.putLong(K_EXPIRA, vencimiento(token));
-        editor.putString(K_ROL, usuario.getRol());
-        editor.putString(K_NOMBRE, usuario.getNombre());
-        editor.putString(K_CORREO, usuario.getCorreo());
-        editor.putInt(K_ID_USUARIO, usuario.getIdUsuario());
-        editor.putInt(K_ID_ROL, usuario.getIdRol());
-        editor.putInt(K_ID_ESTADO, usuario.getIdEstado());
-
-        if (usuario instanceof Habitante) {
-            editor.putInt(K_ID_HABITANTE, ((Habitante) usuario).getIdHabitante());
-        } else if (usuario instanceof Representante) {
-            editor.putInt(K_ID_REPRESENTANTE, ((Representante) usuario).getIdRepresentante());
-        }
-
-        editor.apply();
-    }
-
-    private static SharedPreferences preferencias() {
-        Context contexto = VecindexApp.contexto();
-        if (contexto == null) {
-            return null;
-        }
-        return contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return false;
     }
 
     /**
-     * Vencimiento real de la sesion: se lee el "exp" del JWT. Si el token no se puede
-     * interpretar, se usa el respaldo de {@link #VIGENCIA_TOKEN_MS}.
+     * Crea el ayudante de SQLite. No necesitas cambiar esto.
      */
-    private static long vencimiento(String token) {
-        long segundos = leerExpiracion(token);
-        if (segundos <= 0) {
-            return System.currentTimeMillis() + VIGENCIA_TOKEN_MS;
-        }
-        return segundos * 1000L;
+    private static Ayudante ayudante() {
+        return new Ayudante(VecindexApp.contexto());
     }
 
-    /** Lee el "exp" (segundos) del payload del JWT, o 0 si no se puede. */
-    private static long leerExpiracion(String token) {
-        if (token == null) {
-            return 0;
+    /**
+     * Abre/crea la base y define el esquema.
+     */
+    private static final class Ayudante extends SQLiteOpenHelper {
+
+        Ayudante(Context contexto) {
+            super(contexto, BD, null, VERSION_BD);
         }
-        String[] partes = token.split("\\.");
-        if (partes.length != 3) {
-            return 0;
+
+        @Override
+        public void onCreate(SQLiteDatabase bd) {
+            // TODO: ejecuta el CREATE TABLE con este esquema:
+            //
+            // CREATE TABLE sesion (
+            //   id INTEGER PRIMARY KEY CHECK (id = 1),
+            //   token TEXT NOT NULL,
+            //   vence INTEGER NOT NULL,
+            //   rol TEXT NOT NULL,
+            //   id_usuario INTEGER NOT NULL,
+            //   id_rol INTEGER NOT NULL,
+            //   id_estado INTEGER NOT NULL,
+            //   id_habitante INTEGER NOT NULL DEFAULT 0,
+            //   id_representante INTEGER NOT NULL DEFAULT 0,
+            //   nombre TEXT,
+            //   correo TEXT
+            // );
+            //
+            // El CHECK (id = 1) garantiza que solo exista una sesión.
+            // Usa bd.execSQL("...").
         }
-        try {
-            byte[] datos = Base64.decode(partes[1],
-                    Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
-            JSONObject payload = new JSONObject(new String(datos, StandardCharsets.UTF_8));
-            return payload.optLong("exp", 0);
-        } catch (IllegalArgumentException | JSONException e) {
-            // Token opaco o payload que no es JSON: se usa el respaldo.
-            return 0;
+
+        @Override
+        public void onUpgrade(SQLiteDatabase bd, int versionAnterior, int versionNueva) {
+            // TODO: para esta práctica, borra la tabla y vuelve a crearla:
+            //   bd.execSQL("DROP TABLE IF EXISTS sesion");
+            //   onCreate(bd);
+            //
+            // Si más adelante hay datos que conservar, aquí se migran.
         }
     }
 }

@@ -19,6 +19,8 @@ import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
+// Pantalla de registro: solo interfaz y validación.
+// La petición al API está en modelo/api/ApiVecindex.java.
 public class Registro extends Fragment {
     private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
 
