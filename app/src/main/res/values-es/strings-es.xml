@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VECINDEX</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="lorem_ipsum">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
+        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
+        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
+        litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse blandit eleifend
+        diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
+        ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.\n\n
+        Suspendisse interdum ornare ante. Aliquam nec cursus lorem. Morbi id magna felis. Vivamus
+        egestas, est a condimentum egestas, turpis nisl iaculis ipsum, in dictum tellus dolor sed
+        neque. Morbi tellus erat, dapibus ut sem a, iaculis tincidunt dui. Interdum et malesuada
+        fames ac ante ipsum primis in faucibus. Curabitur et eros porttitor, ultricies urna vitae,
+        molestie nibh. Phasellus at commodo eros, non aliquet metus. Sed maximus nisl nec dolor
+        bibendum, vel congue leo egestas.\n\n
+        Sed interdum tortor nibh, in sagittis risus mollis quis. Curabitur mi odio, condimentum sit
+        amet auctor at, mollis non turpis. Nullam pretium libero vestibulum, finibus orci vel,
+        molestie quam. Fusce blandit tincidunt nulla, quis sollicitudin libero facilisis et. Integer
+        interdum nunc ligula, et fermentum metus hendrerit id. Vestibulum lectus felis, dictum at
+        lacinia sit amet, tristique id quam. Cras eu consequat dui. Suspendisse sodales nunc ligula,
+        in lobortis sem porta sed. Integer id ultrices magna, in luctus elit. Sed a pellentesque
+        est.\n\n
+        Aenean nunc velit, lacinia sed dolor sed, ultrices viverra nulla. Etiam a venenatis nibh.
+        Morbi laoreet, tortor sed facilisis varius, nibh orci rhoncus nulla, id elementum leo dui
+        non lorem. Nam mollis ipsum quis auctor varius. Quisque elementum eu libero sed commodo. In
+        eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
+        quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
+        ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
+        placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
+        convallis.\n\n
+        Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et
+        malesuada fames ac turpis egestas. In volutpat arcu ut felis sagittis, in finibus massa
+        gravida. Pellentesque id tellus orci. Integer dictum, lorem sed efficitur ullamcorper,
+        libero justo consectetur ipsum, in mollis nisl ex sed nisl. Donec maximus ullamcorper
+        sodales. Praesent bibendum rhoncus tellus nec feugiat. In a ornare nulla. Donec rhoncus
+        libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
+        vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
+    </string>
+    <!-- Textos de la interfaz -->
+    <string name="configuracion">Configuración</string>
+    <string name="configuracion_subtitulo">Personaliza tu experiencia en VECINDEX</string>
+    <string name="apariencia">APARIENCIA</string>
+    <string name="apariencia_titulo">Apariencia</string>
+    <string name="apariencia_descripcion">Selecciona el tema de la aplicación.</string>
+    <string name="modo_claro">Modo claro</string>
+    <string name="modo_oscuro">Modo oscuro</string>
+    <string name="modo_sistema">Predeterminado del sistema</string>
+    <string name="notificaciones">NOTIFICACIONES</string>
+    <string name="peticiones">Peticiones</string>
+    <string name="notif_peticiones_descripcion">Avisos cuando cambie el estatus de tus peticiones</string>
+    <string name="eventos">Eventos</string>
+    <string name="notif_eventos_descripcion">Recordatorios de los eventos de tu comunidad</string>
+    <string name="notif_chat_titulo">Mensajes del chat</string>
+    <string name="notif_chat_descripcion">Avisos de mensajes nuevos</string>
+    <string name="notif_anuncios_titulo">Anuncios y encuestas</string>
+    <string name="notif_anuncios_descripcion">Novedades que publica tu representante</string>
+    <string name="idioma">IDIOMA</string>
+    <string name="idioma_titulo">Idioma de la aplicación</string>
+    <string name="idioma_descripcion">Cambia el idioma de los textos</string>
+    <string name="privacidad_seguridad">PRIVACIDAD Y SEGURIDAD</string>
+    <string name="cambiar_contrasena">Cambiar contraseña</string>
+    <string name="cambiar_contrasena_descripcion">Actualiza tu contraseña de acceso</string>
+    <string name="acerca_de">ACERCA DE</string>
+    <string name="version">Versión</string>
+    <string name="version_descripcion">Número de versión de la aplicación</string>
+    <string name="desarrollado_por">Desarrollado por</string>
+    <string name="equipo_vecindex">Equipo de VECINDEX</string>
+    <string name="javalines_software">Javalines Software</string>
+    <string name="pie_pagina">JAVALINES SOFTWARE | VECINDEX | © 2026</string>
+    <string name="mi_perfil">Mi perfil</string>
+    <string name="perfil_subtitulo">Administra tus datos personales</string>
+    <string name="datos_personales">DATOS PERSONALES</string>
+    <string name="nombre">Nombre</string>
+    <string name="tu_nombre">Tu nombre</string>
+    <string name="nombre_ayuda">El nombre solo admite letras y un espacio entre palabras</string>
+    <string name="correo">Correo</string>
+    <string name="tu_correo">Tu correo</string>
+    <string name="correo_invalido">Introduce un correo válido</string>
+    <string name="rol">Rol: —</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="cuenta">CUENTA</string>
+    <string name="eliminar_cuenta_aviso">Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella.</string>
+    <string name="eliminar_cuenta">Eliminar cuenta</string>
+    <string name="agregar_informacion">Agregar información</string>
+    <string name="agregar_info_subtitulo">Cuéntales a los habitantes lo que has hecho por la comunidad</string>
+    <string name="titulo_mayus">TÍTULO</string>
+    <string name="ejemplo_titulo_publicacion">Ej. Se arregló el alumbrado</string>
+    <string name="descripcion_mayus">DESCRIPCIÓN</string>
+    <string name="descripcion_ayuda">Describe brevemente lo que hiciste</string>
+    <string name="imagen">IMAGEN</string>
+    <string name="imagen_ayuda">Toca el recuadro para elegir una imagen</string>
+    <string name="publicar_informacion">Publicar información</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="ayuda_titulo">¿Necesitas ayuda?</string>
+    <string name="ayuda_intro">VECINDEX conecta a los habitantes de una unidad habitacional con su representante. Desde aquí pueden reportar problemas de infraestructura, apoyar las peticiones de sus vecinos, votar en encuestas, enterarse de los eventos y platicar en el chat de la comunidad.</string>
+    <string name="ayuda_crear_cuenta">Crear tu cuenta</string>
+    <string name="ayuda_crear_cuenta_texto">En la pantalla de inicio toca Crea una cuenta de Usuario Común. Te pediremos tu nombre, tu correo y una contraseña que debes repetir. Si un campo no cumple las reglas, verás un aviso en rojo debajo de él.\n\n• Nombre: solo letras y espacios, máximo 30 caracteres.\n• Correo: debe ser un correo válido.\n• Contraseña: debe tener una mayúscula, un carácter especial y un número.</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="ayuda_iniciar_sesion_texto">Escribe tu correo y tu contraseña y toca Iniciar sesión. Según tu tipo de usuario entrarás al menú de habitante o al de representante.</string>
+    <string name="para_habitantes">PARA HABITANTES</string>
+    <string name="unirse_a_comunidad">Unirse a una comunidad</string>
+    <string name="ayuda_unirse_texto">Mientras no pertenezcas a una comunidad, solo verás Inicio, Unirse y Ayuda en la barra inferior. Toca Unirse y elige una opción: Unirse a comunidad con código, si tu representante te dio uno, o Buscar comunidad para encontrar tu unidad. Podrás entrar cuando el representante acepte tu solicitud.</string>
+    <string name="inicio_comunidad">Inicio de tu comunidad</string>
+    <string name="ayuda_inicio_texto">Cuando ya perteneces a una comunidad, Inicio muestra lo nuevo: anuncios del representante, encuestas y peticiones de tus vecinos. Usa los filtros Todo, Publicaciones, Encuestas y Peticiones para ver solo lo que te interesa.</string>
+    <string name="crear_una_peticion">Crear una petición</string>
+    <string name="ayuda_crear_peticion_texto">Una petición sirve para avisar de una falla, una necesidad de mantenimiento o una propuesta en los espacios comunes. Así el representante sabe en qué conviene usar el presupuesto comunitario.\n\n1. Toca Crear petición en la barra inferior y elige si la quieres Con mapa o Sin mapa.\n2. Elige el tipo de problema, escribe un título y describe el problema.\n3. Con mapa, toca Colocar ubicación para marcar el punto exacto. Escribe también la dirección y los detalles para identificar el lugar.\n4. Agrega fotografías como evidencia.\n5. Toca Enviar petición.</string>
+    <string name="apoyar_peticiones">Apoyar peticiones</string>
+    <string name="ayuda_apoyar_texto">En Inicio puedes ver las peticiones de tus vecinos y apoyar las que también te afecten. Mientras más apoyos tiene una petición, más importante se vuelve para la comunidad.</string>
+    <string name="mapa_peticiones">Mapa de peticiones</string>
+    <string name="ayuda_mapa_texto">En la pestaña Mapa ves dónde están las peticiones de tu comunidad. El color indica su estatus: Pendiente, En revisión o Resuelta. Toca un punto para ver su tipo, estatus y apoyos, y usa Centrar para volver a tu unidad.</string>
+    <string name="encuestas">Encuestas</string>
+    <string name="ayuda_encuestas_texto">El representante publica encuestas para decidir qué atender primero. Aparecen en Inicio con el porcentaje de cada opción y su fecha de cierre.</string>
+    <string name="ayuda_eventos_texto">En la pestaña Eventos ves la lista de actividades de tu comunidad. Toca uno para ver su tipo, fecha y descripción. Los eventos marcados como CON CHAT tienen el botón Ir al chat del evento para organizarse.</string>
+    <string name="chat">Chat</string>
+    <string name="ayuda_chat_texto">En la pestaña Chat encuentras el chat general de tu comunidad y los chats de los eventos que lo tengan. Toca uno, escribe tu mensaje y toca el botón de enviar.</string>
+    <string name="menu_lateral">Menú lateral</string>
+    <string name="ayuda_menu_lateral_texto">Toca el icono de menú, arriba a la izquierda, para abrir tu perfil, la Configuración y Cerrar sesión. En Configuración puedes elegir entre modo claro, modo oscuro o el predeterminado del sistema.</string>
+    <string name="para_representantes">PARA REPRESENTANTES</string>
+    <string name="menu_principal">Menú principal</string>
+    <string name="ayuda_menu_principal_texto">En Menú principal ves lo nuevo en tu comunidad con los mismos filtros que los habitantes: Todo, Publicaciones, Encuestas y Peticiones. Consulta las peticiones más apoyadas para decidir a dónde dirigir el presupuesto.</string>
+    <string name="solicitudes_ingreso">Solicitudes de ingreso</string>
+    <string name="ayuda_solicitudes_texto">Toca el icono de solicitudes en el menú principal para ver a las personas que quieren unirse a tu comunidad.</string>
+    <string name="subir_contenido">Subir contenido</string>
+    <string name="ayuda_subir_texto">La pestaña Subir tiene dos opciones: Crear evento y Agregar información.</string>
+    <string name="crear_un_evento">Crear un evento</string>
+    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 60 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Activa Chat del evento si quieres que los habitantes tengan un chat exclusivo para organizarse.\n5. Toca Crear evento.</string>
+    <string name="compartir_logros">Compartir lo que haces por la comunidad</string>
+    <string name="ayuda_compartir_texto">Con Agregar información publicas un título (máximo 60 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar.</string>
+    <string name="mapa_chat_eventos">Mapa, chat y eventos</string>
+    <string name="ayuda_mapa_chat_eventos_texto">Tienes las mismas pestañas de Mapa, Chat y Eventos que los habitantes para dar seguimiento a las peticiones y platicar con tu comunidad.</string>
+    <string name="administradores">ADMINISTRADORES (SOLO WEB)</string>
+    <string name="ayuda_administradores_texto">Los administradores trabajan desde la versión web. Validan a los representantes, aprueban la creación de comunidades y de mapas, y pueden suspender, reactivar o eliminar comunidades cuando es necesario.</string>
+    <string name="preguntas_frecuentes">PREGUNTAS FRECUENTES</string>
+    <string name="faq_formulario">No me deja avanzar en un formulario</string>
+    <string name="faq_formulario_respuesta">Revisa los campos con aviso en rojo: alguno no cumple las reglas de longitud o formato.</string>
+    <string name="faq_solicitud">Pedí unirme y todavía no entro</string>
+    <string name="faq_solicitud_respuesta">Tu solicitud queda pendiente hasta que el representante de la comunidad la acepte.</string>
+    <string name="faq_mapa">¿Qué cambia entre crear una petición con mapa y sin mapa?</string>
+    <string name="faq_mapa_respuesta">Con mapa marcas el punto exacto del problema. Sin mapa solo escribes la dirección y los detalles del lugar.</string>
+    <string name="faq_tema">¿Cómo cambio el tema de la app?</string>
+    <string name="faq_tema_respuesta">Abre el menú lateral, entra a Configuración y elige modo claro, modo oscuro o el predeterminado del sistema.</string>
+    <string name="buscar_comunidad">Buscar comunidad</string>
+    <string name="buscar_comunidad_hint">Escribe el nombre de la comunidad</string>
+    <string name="nombre_comunidad">Nombre de la comunidad</string>
+    <string name="buscar">Buscar</string>
+    <string name="sin_comunidades">No se encontraron comunidades</string>
+    <string name="vecindex">VECINDEX</string>
+    <string name="contrasena_actual">Contraseña actual</string>
+    <string name="nueva_contrasena">Nueva contraseña</string>
+    <string name="confirmar_contrasena">Confirmar nueva contraseña</string>
+    <string name="guardar_contrasena">Guardar contraseña</string>
+    <string name="cargando_datos">Cargando datos...</string>
+    <string name="escribir_mensaje">Escribe un mensaje</string>
+    <string name="crear_evento">Crear evento</string>
+    <string name="crear_evento_subtitulo">Organiza una actividad para los habitantes de tu unidad</string>
+    <string name="titulo_evento_mayus">TÍTULO DEL EVENTO</string>
+    <string name="ejemplo_titulo_evento">Ej. Jornada de limpieza</string>
+    <string name="tipo_evento_mayus">TIPO DE EVENTO</string>
+    <string name="descripcion_evento_hint">¿De qué trata el evento?</string>
+    <string name="fecha_evento_mayus">FECHA DEL EVENTO</string>
+    <string name="fecha_hora_hint">Escribe la fecha y hora</string>
+    <string name="chat_evento">Chat del evento</string>
+    <string name="chat_evento_ayuda">Chat exclusivo para organizarse</string>
+    <string name="crear_peticion">Crear petición</string>
+    <string name="titulo_peticion">Título de la petición</string>
+    <string name="descripcion_problema">Descripción del problema</string>
+    <string name="colocar_ubicacion">Colocar ubicación</string>
+    <string name="direccion_problema">Dirección del problema</string>
+    <string name="detalles_lugar">Detalles para identificar el lugar</string>
+    <string name="agregar_fotos">Agregar fotografías de evidencia</string>
+    <string name="enviar_peticion">Enviar petición</string>
+    <string name="pregunta_crear_peticion">¿Cómo deseas crear la petición?</string>
+    <string name="con_mapa">Con mapa</string>
+    <string name="sin_mapa">Sin mapa</string>
+    <string name="adjuntar_fotos">Adjuntar fotografías de la evidencia</string>
+    <string name="ejemplo">Ejemplo</string>
+    <string name="placeholder_descripcion">Descripcion</string>
+    <string name="ir_chat_evento">Ir al chat del evento</string>
+    <string name="hola_vecino">"Hola, vecino "</string>
+    <string name="inicio_lo_nuevo">Esto es lo nuevo en tu comunidad</string>
+    <string name="todo">Todo</string>
+    <string name="publicaciones">Publicaciones</string>
+    <string name="sin_comunidad_habitante">No te haz unido a una comunidad, ingresa a una para acceder a toda la app.</string>
+    <string name="hola_representante">Hola, representante</string>
+    <string name="sin_comunidad_representante">No te has unido a una comunidad, ingresa a una para acceder a toda la app o creala en la pagina web</string>
+    <string name="correo_valido_aviso">Ingresa un correo valido</string>
+    <string name="email_hint">Introduce tu email</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="contrasena_hint">Introduce tu contraseña</string>
+    <string name="pendiente">Pendiente</string>
+    <string name="en_revision">En revisión</string>
+    <string name="resuelta">Resuelta</string>
+    <string name="centrar">Centrar</string>
+    <string name="tipo_peticion">Tipo de petición</string>
+    <string name="estatus">Estatus</string>
+    <string name="apoyos">Apoyos</string>
+    <string name="mapa_placeholder">*mapa* (Requiere back)</string>
+    <string name="usuario_vecino">Usuario Vecino</string>
+    <string name="correo_ejemplo">vecino@vecindex.com</string>
+    <string name="inicio">Inicio</string>
+    <string name="mapa">Mapa</string>
+    <string name="unirse">Unirse</string>
+    <string name="ayuda">Ayuda</string>
+    <string name="subir">Subir</string>
+    <string name="opciones_subida">Opciones de subida</string>
+    <string name="agregar_informacion_sin_tilde">Agregar informacion</string>
+    <string name="bienvenida">¡INGRESA A NUESTRA APP!</string>
+    <string name="crear_cuenta_usuario_comun">Crea una cuenta de\nUsuario Común</string>
+    <string name="iniciar_sesion_sin_tilde">Iniciar Sesion</string>
+    <string name="registro_titulo">Registrate como Habitante</string>
+    <string name="nombre_ayuda_registro">Usa solo letras y espacios (máx. 30)</string>
+    <string name="nombre_hint">Introduce tu nombre de usuario</string>
+    <string name="email_valido_aviso">Introduce un email valido</string>
+    <string name="contrasena_regla">La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo</string>
+    <string name="contrasena_no_coincide">La contraseña no coincide</string>
+    <string name="repetir_contrasena">Repite tu contraseña</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="solicitudes_subtitulo">Personas que quieren unirse a tu comunidad</string>
+    <string name="sin_solicitudes">No hay solicitudes por ahora</string>
+    <string name="unirse_con_codigo">Unirse a comunidad con código</string>
+    <string name="placeholder_titulo">titulo</string>
+    <string name="placeholder_ultimo_mensaje">ultimo mensaje</string>
+    <string name="tu_comunidad">TU COMUNIDAD</string>
+    <string name="placeholder_nombre_comunidad">Nombre comunidad</string>
+    <string name="integrantes_ejemplo">100 integrantes</string>
+    <string name="encuesta_mayus">ENCUESTA</string>
+    <string name="placeholder_subtitulo">subtitulo</string>
+    <string name="calle_principal">Calle Principal</string>
+    <string name="parque_central">Parque central</string>
+    <string name="entrada_norte">Entrada norte</string>
+    <string name="tipo_evento">Tipo de evento</string>
+    <string name="con_chat">CON CHAT</string>
+    <string name="titulo_evento">Título del evento</string>
+    <string name="fecha_evento">Fecha del evento</string>
+    <string name="descripcion">Descripción</string>
+    <string name="placeholder_texto_enviado">Texto</string>
+    <string name="placeholder_autor">autor</string>
+    <string name="placeholder_texto_recibido">texto</string>
+    <string name="apoyar">Apoyar</string>
+    <string name="anuncio_mayus">ANUNCIO</string>
+    <string name="titulo_publicacion">Título de la publicación</string>
+    <string name="fecha">Fecha</string>
+    <string name="solicitud_ingreso_mayus">SOLICITUD DE INGRESO</string>
+    <string name="nombre_solicitante">Nombre del solicitante</string>
+    <string name="fecha_solicitud">Fecha de solicitud</string>
+    <string name="rechazar">Rechazar</string>
+    <string name="aceptar">Aceptar</string>
+    <!-- Textos accesibles y menus -->
+    <string name="desc_imagen_informacion">Imagen de la información</string>
+    <string name="desc_menu_lateral">Menú lateral</string>
+    <string name="desc_enviar">Enviar</string>
+    <string name="desc_agregar_fotos">Agregar fotografías como evidencia</string>
+    <string name="desc_solicitudes_ingreso">Solicitudes de ingreso</string>
+    <string name="menu_mi_perfil">Mi Perfil</string>
+    <string name="menu_configuracion">Configuración</string>
+    <string name="menu_cuenta">Cuenta</string>
+    <string name="menu_cerrar_sesion">Cerrar Sesión</string>
+
+</resources>

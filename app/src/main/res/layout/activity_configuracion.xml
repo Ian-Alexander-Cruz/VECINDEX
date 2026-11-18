@@ -23,7 +23,7 @@
             android:textSize="28sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="Configuración" />
+            android:text="@string/configuracion" />
 
         <TextView
             android:id="@+id/txt_config_subtitulo"
@@ -33,7 +33,7 @@
             android:layout_marginTop="4dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_tituloconfig"
-            android:text="Personaliza tu experiencia en VECINDEX" />
+            android:text="@string/configuracion_subtitulo" />
 
         <TextView
             android:id="@+id/txt_config_etq1"
@@ -45,7 +45,7 @@
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_config_subtitulo"
-            android:text="APARIENCIA" />
+            android:text="@string/apariencia" />
 
         <View
             android:id="@+id/view_config_apariencia_tarjeta"
@@ -65,7 +65,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:paddingTop="16dp"
-            android:text="Apariencia"
+            android:text="@string/apariencia_titulo"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_config_etq1" />
@@ -81,7 +81,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_tema"
-            android:text="Selecciona el tema de la aplicación." />
+            android:text="@string/apariencia_descripcion" />
 
         <RadioGroup
             android:id="@+id/rg_tema"
@@ -102,7 +102,7 @@
                 android:layout_height="wrap_content"
                 android:buttonTint="@color/blanco"
                 android:padding="8dp"
-                android:text="Modo claro"
+                android:text="@string/modo_claro"
                 android:textColor="@color/blanco" />
 
             <RadioButton
@@ -111,7 +111,7 @@
                 android:layout_height="wrap_content"
                 android:buttonTint="@color/blanco"
                 android:padding="8dp"
-                android:text="Modo oscuro"
+                android:text="@string/modo_oscuro"
                 android:textColor="@color/blanco" />
 
             <RadioButton
@@ -120,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:buttonTint="@color/blanco"
                 android:padding="8dp"
-                android:text="Predeterminado del sistema"
+                android:text="@string/modo_sistema"
                 android:textColor="@color/blanco" />
         </RadioGroup>
 
@@ -134,7 +134,7 @@
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/rg_tema"
-            android:text="NOTIFICACIONES" />
+            android:text="@string/notificaciones" />
 
         <View
             android:id="@+id/view_config_notificacion_tarjeta"
@@ -155,7 +155,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Peticiones"
+            android:text="@string/peticiones"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_peticiones"
             app:layout_constraintStart_toStartOf="parent"
@@ -169,7 +169,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Avisos cuando cambie el estatus de tus peticiones"
+            android:text="@string/notif_peticiones_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_peticiones"
@@ -205,7 +205,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Eventos"
+            android:text="@string/eventos"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_eventos"
             app:layout_constraintStart_toStartOf="parent"
@@ -219,7 +219,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Recordatorios de los eventos de tu comunidad"
+            android:text="@string/notif_eventos_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_eventos"
@@ -255,7 +255,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Mensajes del chat"
+            android:text="@string/notif_chat_titulo"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_chat"
             app:layout_constraintStart_toStartOf="parent"
@@ -269,7 +269,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Avisos de mensajes nuevos"
+            android:text="@string/notif_chat_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_chat"
@@ -305,7 +305,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Anuncios y encuestas"
+            android:text="@string/notif_anuncios_titulo"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_anuncios"
             app:layout_constraintStart_toStartOf="parent"
@@ -319,7 +319,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Novedades que publica tu representante"
+            android:text="@string/notif_anuncios_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/switch_notif_anuncios"
@@ -346,7 +346,7 @@
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_anuncios_y_encuestas_texto"
-            android:text="IDIOMA" />
+            android:text="@string/idioma" />
 
         <View
             android:id="@+id/view_config_idioma_tarjeta"
@@ -367,7 +367,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Idioma de la aplicación"
+            android:text="@string/idioma_titulo"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
             app:layout_constraintStart_toStartOf="parent"
@@ -381,7 +381,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Cambia el idioma de los textos"
+            android:text="@string/idioma_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/spinner_idioma"
@@ -411,7 +411,7 @@
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_idioma_aplicacion_texto"
-            android:text="PRIVACIDAD Y SEGURIDAD" />
+            android:text="@string/privacidad_seguridad" />
 
         <View
             android:id="@+id/view_config_cambiar_contra"
@@ -432,7 +432,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Cambiar contraseña"
+            android:text="@string/cambiar_contrasena"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/txt_flecha1"
             app:layout_constraintStart_toStartOf="parent"
@@ -446,7 +446,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Actualiza tu contraseña de acceso"
+            android:text="@string/cambiar_contrasena_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/txt_flecha1"
@@ -475,7 +475,7 @@
             android:layout_marginBottom="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_cambiar_contra_texto"
-            android:text="ACERCA DE" />
+            android:text="@string/acerca_de" />
 
         <View
             android:id="@+id/view_config_acerca_de_tarjeta"
@@ -496,7 +496,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Versión"
+            android:text="@string/version"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/txt_version_1.0"
             app:layout_constraintStart_toStartOf="parent"
@@ -510,7 +510,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Número de versión de la aplicación"
+            android:text="@string/version_descripcion"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/txt_version_1.0"
@@ -560,7 +560,7 @@
             android:layout_marginTop="0dp"
             android:layout_marginEnd="12dp"
             android:paddingTop="14dp"
-            android:text="Desarrollado por"
+            android:text="@string/desarrollado_por"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/txt_nombre_software"
             app:layout_constraintStart_toStartOf="parent"
@@ -574,7 +574,7 @@
             android:layout_marginEnd="12dp"
             android:paddingTop="2dp"
             android:paddingBottom="14dp"
-            android:text="Equipo de VECINDEX"
+            android:text="@string/equipo_vecindex"
             android:textColor="#B3FFFFFF"
             android:textSize="11sp"
             app:layout_constraintEnd_toStartOf="@id/txt_nombre_software"
@@ -598,7 +598,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:text="Javalines Software"
+            android:text="@string/javalines_software"
             android:textColor="#B3FFFFFF"
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@id/txt_desarrollado_texto"
@@ -612,7 +612,7 @@
             android:layout_marginTop="32dp"
             android:layout_marginBottom="8dp"
             android:fontFamily="serif"
-            android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+            android:text="@string/pie_pagina"
             android:textColor="#88FFFFFF"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"

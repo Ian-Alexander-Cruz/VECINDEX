@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:letterSpacing="0.1"
-                android:text="Tipo de petición" />
+                android:text="@string/tipo_peticion" />
 
             <TextView
                 android:id="@+id/txt_pet_estatus"
@@ -36,7 +36,7 @@
                 android:background="@drawable/bg_pill"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
-                android:text="Estatus"
+                android:text="@string/estatus"
                 android:textColor="@color/rosa"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -48,14 +48,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Título de la petición" />
+            android:text="@string/titulo_peticion" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_apoyar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:text="Apoyar"
+            android:text="@string/apoyar"
             android:textColor="@color/principal"
             app:backgroundTint="@color/terciario"
             app:cornerRadius="20dp" />

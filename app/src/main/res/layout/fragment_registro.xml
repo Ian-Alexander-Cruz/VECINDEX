@@ -32,7 +32,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:textAlignment="center"
-            android:text="Registrate como Habitante"/>
+            android:text="@string/registro_titulo"/>
 
 
 
@@ -53,7 +53,7 @@
                 android:id="@+id/txt_err_nombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Usa solo letras y espacios (máx. 30)"
+                android:text="@string/nombre_ayuda_registro"
                 android:textColor="@color/rosa"
                 android:textSize="14sp"
                 android:visibility="invisible"/>
@@ -65,7 +65,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/circulo"
-                android:hint="Introduce tu nombre de usuario"
+                android:hint="@string/nombre_hint"
                 android:inputType="textPersonName" />
 
             <TextView
@@ -73,7 +73,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Introduce un email valido"
+                android:text="@string/email_valido_aviso"
                 android:textColor="@color/rosa"
                 android:textSize="14sp"
                 android:visibility="invisible"/>
@@ -85,7 +85,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/circulo"
-                android:hint="Introduce tu email"
+                android:hint="@string/email_hint"
                 android:inputType="textEmailAddress" />
 
             <TextView
@@ -93,7 +93,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo"
+                android:text="@string/contrasena_regla"
                 android:textColor="@color/rosa"
                 android:textSize="14sp"
                 android:visibility="invisible" />
@@ -104,7 +104,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:background="@drawable/circulo"
-                android:hint="Introduce tu contraseña"
+                android:hint="@string/contrasena_hint"
                 android:inputType="textPassword" />
 
             <TextView
@@ -112,7 +112,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="La contraseña no coincide"
+                android:text="@string/contrasena_no_coincide"
                 android:textColor="@color/rosa"
                 android:textSize="14sp"
                 android:visibility="invisible"/>
@@ -124,7 +124,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/circulo"
-                android:hint="Repite tu contraseña"
+                android:hint="@string/repetir_contrasena"
                 android:inputType="textPassword"
                 android:textCursorDrawable="@color/terciario"/>
         </LinearLayout>
@@ -139,7 +139,7 @@
             android:backgroundTint="#201C4E"
             android:paddingTop="15dp"
             android:paddingBottom="15dp"
-            android:text="Registrarse"
+            android:text="@string/registrarse"
             app:rippleColor="@color/terciario"
             app:strokeColor="#3B3293"
             app:layout_constraintBottom_toTopOf="@+id/txt_footer"
@@ -156,7 +156,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
             android:fontFamily="serif"
-            android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+            android:text="@string/pie_pagina"
             android:textColor="#88FFFFFF"
             android:textSize="13sp"
             android:textStyle="normal"

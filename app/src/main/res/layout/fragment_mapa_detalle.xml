@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:letterSpacing="0.1"
-                android:text="Tipo de petición"
+                android:text="@string/tipo_peticion"
                 android:textColor="?colorTertiary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -39,7 +39,7 @@
                 android:background="@drawable/bg_pill"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
-                android:text="Estatus"
+                android:text="@string/estatus"
                 android:textColor="?colorPrimaryVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -51,14 +51,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Título de la petición" />
+            android:text="@string/titulo_peticion" />
 
         <TextView
             android:id="@+id/txt_map_apoyos"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Apoyos"
+            android:text="@string/apoyos"
             android:textColor="?colorTertiary"
             android:textSize="13sp"
             android:textStyle="bold" />

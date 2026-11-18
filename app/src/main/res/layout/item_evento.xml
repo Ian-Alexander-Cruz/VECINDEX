@@ -29,7 +29,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:letterSpacing="0.1"
-                android:text="Tipo de evento" />
+                android:text="@string/tipo_evento" />
 
             <TextView
                 android:id="@+id/txt_evt_chat"
@@ -38,7 +38,7 @@
                 android:background="@drawable/bg_pill"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="2dp"
-                android:text="CON CHAT"
+                android:text="@string/con_chat"
                 android:textColor="@color/terciario"
                 android:textSize="10sp"
                 android:textStyle="bold" />
@@ -50,14 +50,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Título del evento" />
+            android:text="@string/titulo_evento" />
 
         <TextView
             android:id="@+id/txt_evt_fecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Fecha del evento"
+            android:text="@string/fecha_evento"
             android:textColor="@color/terciario"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -70,7 +70,7 @@
             android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:text="Descripción"
+            android:text="@string/descripcion"
             android:textColor="#CCFFFFFF" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

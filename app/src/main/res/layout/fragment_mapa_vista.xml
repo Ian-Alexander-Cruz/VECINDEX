@@ -18,7 +18,7 @@
         android:padding="32dp"
         android:textColor="?colorTertiary"
         android:textSize="16sp"
-        android:text="*mapa* (Requiere back)"
+        android:text="@string/mapa_placeholder"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

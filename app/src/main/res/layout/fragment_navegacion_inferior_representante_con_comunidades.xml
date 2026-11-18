@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="2"
-            android:text="Menú principal"
+            android:text="@string/menu_principal"
             android:textAlignment="center" />
     </LinearLayout>
 
@@ -57,7 +57,7 @@
             style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chat" />
+            android:text="@string/chat" />
     </LinearLayout>
 
     <LinearLayout
@@ -92,7 +92,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:maxLines="2"
-            android:text="Subir"
+            android:text="@string/subir"
             android:textAlignment="center"
             android:textColor="?colorTertiary"
             android:textSize="11sp"
@@ -120,7 +120,7 @@
             style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mapa" />
+            android:text="@string/mapa" />
     </LinearLayout>
 
     <LinearLayout
@@ -144,7 +144,7 @@
             style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Eventos" />
+            android:text="@string/eventos" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

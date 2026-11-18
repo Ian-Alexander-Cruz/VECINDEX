@@ -28,7 +28,7 @@
             style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mi perfil"
+            android:text="@string/mi_perfil"
             android:textSize="28sp" />
 
         <TextView
@@ -37,7 +37,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Administra tus datos personales" />
+            android:text="@string/perfil_subtitulo" />
 
         <TextView
             android:id="@+id/txt_perfil_etq_datos"
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_marginTop="24dp"
-            android:text="DATOS PERSONALES" />
+            android:text="@string/datos_personales" />
 
         <TextView
             android:id="@+id/txt_perfil_etq_nombre"
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginStart="4dp"
-            android:text="Nombre" />
+            android:text="@string/nombre" />
 
         <EditText
             android:id="@+id/et_perfil_nombre"
@@ -64,7 +64,7 @@
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/circulo"
-            android:hint="Tu nombre"
+            android:hint="@string/tu_nombre"
             android:inputType="textPersonName"
             android:maxLines="1"
             android:textCursorDrawable="@color/terciario" />
@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="El nombre solo admite letras y un espacio entre palabras"
+            android:text="@string/nombre_ayuda"
             android:textColor="@color/rosa"
             android:textSize="13sp"
             android:visibility="invisible" />
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginStart="4dp"
-            android:text="Correo" />
+            android:text="@string/correo" />
 
         <EditText
             android:id="@+id/et_perfil_correo"
@@ -95,7 +95,7 @@
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/circulo"
-            android:hint="Tu correo"
+            android:hint="@string/tu_correo"
             android:inputType="textEmailAddress"
             android:maxLines="1"
             android:textCursorDrawable="@color/terciario" />
@@ -105,7 +105,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="Introduce un correo válido"
+            android:text="@string/correo_invalido"
             android:textColor="@color/rosa"
             android:textSize="13sp"
             android:visibility="invisible" />
@@ -117,7 +117,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginStart="4dp"
-            android:text="Rol: —" />
+            android:text="@string/rol" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_guardar_perfil"
@@ -128,7 +128,7 @@
             android:backgroundTint="#201C4E"
             android:paddingTop="14dp"
             android:paddingBottom="14dp"
-            android:text="Guardar cambios"
+            android:text="@string/guardar_cambios"
             app:rippleColor="@color/terciario"
             app:strokeColor="#3B3293" />
 
@@ -141,7 +141,7 @@
             android:backgroundTint="@android:color/transparent"
             android:paddingTop="14dp"
             android:paddingBottom="14dp"
-            android:text="Cambiar contraseña"
+            android:text="@string/cambiar_contrasena"
             app:rippleColor="@color/terciario"
             app:strokeColor="#3B3293" />
 
@@ -154,7 +154,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_marginTop="32dp"
-            android:text="CUENTA" />
+            android:text="@string/cuenta" />
 
         <TextView
             android:id="@+id/txt_perfil_aviso_eliminar"
@@ -163,7 +163,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginStart="4dp"
-            android:text="Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella." />
+            android:text="@string/eliminar_cuenta_aviso" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_eliminar_cuenta"
@@ -174,7 +174,7 @@
             android:backgroundTint="@android:color/transparent"
             android:paddingTop="14dp"
             android:paddingBottom="14dp"
-            android:text="Eliminar cuenta"
+            android:text="@string/eliminar_cuenta"
             android:textColor="@color/rosa"
             app:rippleColor="@color/rosa"
             app:strokeColor="@color/rosa" />
@@ -187,7 +187,7 @@
             android:layout_marginTop="32dp"
             android:layout_marginBottom="16dp"
             android:fontFamily="serif"
-            android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+            android:text="@string/pie_pagina"
             android:textColor="#88FFFFFF"
             android:textSize="13sp" />
 

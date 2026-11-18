@@ -19,7 +19,7 @@
             android:id="@+id/txt_msg_texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ejemplo"
+            android:text="@string/ejemplo"
             android:textColor="@color/principal"
             android:textSize="15sp" />
 
@@ -30,7 +30,7 @@
             android:layout_gravity="end"
             android:layout_marginTop="2dp"
             android:textColor="#99201C4E"
-            android:text="Texto"
+            android:text="@string/placeholder_texto_enviado"
             android:textSize="10sp" />
     </LinearLayout>
 </FrameLayout>

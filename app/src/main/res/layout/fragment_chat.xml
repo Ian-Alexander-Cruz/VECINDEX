@@ -94,7 +94,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_input_chat"
-            android:hint="Escribe un mensaje"
+            android:hint="@string/escribir_mensaje"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLines="4"
             android:minHeight="48dp"
@@ -110,7 +110,7 @@
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_boton_enviar"
-            android:contentDescription="Enviar"
+            android:contentDescription="@string/desc_enviar"
             android:src="@drawable/outline_send_24"
             app:tint="@color/principal"
             android:stateListAnimator="@animator/button_press_animator"/>

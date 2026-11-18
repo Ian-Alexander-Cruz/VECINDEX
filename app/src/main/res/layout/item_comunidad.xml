@@ -48,7 +48,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TU COMUNIDAD"
+                    android:text="@string/tu_comunidad"
                     android:textColor="@color/principal"
                     android:textSize="10sp"
                     android:textStyle="bold"
@@ -56,7 +56,7 @@
 
                 <TextView
                     android:id="@+id/txt_com_nombre"
-                    android:text="Nombre comunidad"
+                    android:text="@string/placeholder_nombre_comunidad"
                     style="@style/Texto.Titulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -67,7 +67,7 @@
         <TextView
             android:id="@+id/txt_com_desc"
             style="@style/Texto.Normal"
-            android:text="Descripcion"
+            android:text="@string/placeholder_descripcion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -78,7 +78,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="100 integrantes"
+            android:text="@string/integrantes_ejemplo"
             android:background="@drawable/bg_pill"
             android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"

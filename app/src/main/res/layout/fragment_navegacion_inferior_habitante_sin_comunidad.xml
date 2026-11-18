@@ -28,7 +28,7 @@
             style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Inicio"
+            android:text="@string/inicio"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -64,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Unirse"
+            android:text="@string/unirse"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -89,7 +89,7 @@
             style="@style/Nav.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ayuda"
+            android:text="@string/ayuda"
             android:textSize="12sp" />
     </LinearLayout>
 

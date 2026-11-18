@@ -40,7 +40,7 @@
                 android:id="@+id/txt_err_correo_is"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ingresa un correo valido"
+                android:text="@string/correo_valido_aviso"
                 android:textColor="?colorPrimaryVariant"
                 android:textSize="14sp"
                 android:visibility="invisible"/>
@@ -51,7 +51,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:hint="Introduce tu email"
+                android:hint="@string/email_hint"
                 android:inputType="textEmailAddress" />
 
             <TextView
@@ -60,7 +60,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Contraseña"
+                android:text="@string/contrasena"
                 android:visibility="invisible"/>
 
             <EditText
@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:hint="Introduce tu contraseña"
+                android:hint="@string/contrasena_hint"
                 android:inputType="textPassword" />
 
         </LinearLayout>
@@ -84,7 +84,7 @@
             android:backgroundTint="?colorPrimary"
             android:paddingTop="15dp"
             android:paddingBottom="15dp"
-            android:text="Iniciar sesión"
+            android:text="@string/iniciar_sesion"
             app:layout_constraintBottom_toTopOf="@+id/txt_footer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -99,7 +99,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
             android:fontFamily="serif"
-            android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+            android:text="@string/pie_pagina"
             android:textColor="#88FFFFFF"
             android:textSize="13sp"
             android:textStyle="normal"

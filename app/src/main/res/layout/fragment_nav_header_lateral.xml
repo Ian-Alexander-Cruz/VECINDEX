@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="8dp"
-        android:text="Usuario Vecino"
+        android:text="@string/usuario_vecino"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1"
         android:textColor="@color/blanco"
         android:textStyle="bold" />
@@ -28,7 +28,7 @@
         android:id="@+id/txt_correo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="vecino@vecindex.com"
+        android:text="@string/correo_ejemplo"
         android:textColor="@color/blanco" />
 
 </LinearLayout>

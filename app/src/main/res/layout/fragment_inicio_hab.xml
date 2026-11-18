@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
-        android:text="Hola, vecino "
+        android:text="@string/hola_vecino"
         android:textSize="24sp" />
 
     <TextView
@@ -19,7 +19,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:text="Esto es lo nuevo en tu comunidad" />
+        android:text="@string/inicio_lo_nuevo" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Todo"
+                android:text="@string/todo"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -54,7 +54,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Publicaciones"
+                android:text="@string/publicaciones"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -64,7 +64,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Encuestas"
+                android:text="@string/encuestas"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -74,7 +74,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Peticiones"
+                android:text="@string/peticiones"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />

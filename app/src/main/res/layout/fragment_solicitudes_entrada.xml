@@ -11,13 +11,13 @@
         style="@style/Texto.Titulo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Solicitudes de ingreso" />
+        android:text="@string/solicitudes_ingreso" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Personas que quieren unirse a tu comunidad"
+        android:text="@string/solicitudes_subtitulo"
         android:textColor="@color/terciario"
         android:textSize="13sp" />
 
@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingVertical="32dp"
-        android:text="No hay solicitudes por ahora"
+        android:text="@string/sin_solicitudes"
         android:textColor="#B3FFFFFF"
         android:textSize="14sp" />
 </LinearLayout>

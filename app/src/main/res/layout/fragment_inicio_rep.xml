@@ -23,14 +23,14 @@
                 style="@style/Texto.Titulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Hola, representante"
+                android:text="@string/hola_representante"
                 android:textSize="24sp" />
 
             <TextView
                 style="@style/Texto.Normal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Esto es lo nuevo en tu comunidad" />
+                android:text="@string/inicio_lo_nuevo" />
         </LinearLayout>
 
         <ImageButton
@@ -39,7 +39,7 @@
             android:layout_height="48dp"
             android:layout_marginStart="12dp"
             android:background="@drawable/bg_pill"
-            android:contentDescription="Solicitudes de ingreso"
+            android:contentDescription="@string/desc_solicitudes_ingreso"
             android:padding="12dp"
             android:src="@drawable/ic_solicitudes"
             app:tint="@color/terciario" />
@@ -68,7 +68,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Todo"
+                android:text="@string/todo"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -78,7 +78,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Publicaciones"
+                android:text="@string/publicaciones"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -88,7 +88,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Encuestas"
+                android:text="@string/encuestas"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />
@@ -98,7 +98,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Peticiones"
+                android:text="@string/peticiones"
                 android:textColor="@color/chip_texto"
                 app:chipBackgroundColor="@color/chip_fondo"
                 app:chipStrokeWidth="0dp" />

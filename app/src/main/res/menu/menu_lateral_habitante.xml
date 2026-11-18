@@ -4,17 +4,17 @@
         <item
             android:id="@+id/nav_perfil"
             android:icon="@drawable/ic_cuenta"
-            android:title="Mi Perfil" />
+            android:title="@string/menu_mi_perfil" />
         <item
             android:id="@+id/nav_configuracion"
-            android:title="Configuración" />
+            android:title="@string/menu_configuracion" />
     </group>
 
-    <item android:title="Cuenta">
+    <item android:title="@string/menu_cuenta">
         <menu>
             <item
                 android:id="@+id/nav_cerrar_sesion"
-                android:title="Cerrar Sesión" />
+                android:title="@string/menu_cerrar_sesion" />
         </menu>
     </item>
 </menu>

@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
-        android:text="Eventos"
+        android:text="@string/eventos"
         android:textSize="24sp" />
 
     <androidx.recyclerview.widget.RecyclerView
