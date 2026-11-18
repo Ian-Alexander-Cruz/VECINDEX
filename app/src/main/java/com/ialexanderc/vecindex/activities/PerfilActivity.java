@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,44 +17,21 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.general.CambiarContra;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.general.Usuario;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
+import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 import retrofit2.Call;
 
-/**
- * GUÍA PARA LA IA / EQUIPO
- * ==================================================================
- * Pantalla "Mi perfil". Se abre desde el menú lateral (Mi Perfil) del
- * habitante y del representante. Hasta hoy ese ítem del menú no hacía nada.
- *
- * Qué hace esta pantalla:
- *   1. Ver los datos del usuario  -> ApiVecindex.obtenerPerfil(...)
- *   2. Editar nombre y correo     -> ApiVecindex.actualizarPerfil(...)
- *   3. Cambiar la contraseña      -> abre el diálogo CambiarContra que YA existe
- *   4. Eliminar la cuenta         -> ApiVecindex.eliminarCuentaHabitante(...)
- *                                    ApiVecindex.eliminarCuentaRepresentante(...)
- *
- * Por qué es una Activity y no un Fragment:
- *   Es una pantalla completa que se abre desde el menú lateral, igual que
- *   ConfiguracionActivity. No hay que meterla en el ViewPager ni en la
- *   navegación de pestañas.
- *
- * Por qué NO tiene ViewModel:
- *   Solo hace dos cosas: una lectura y una escritura. Si giras el teléfono,
- *   basta con volver a pedir el perfil. Para no crear clases de más, la
- *   petición se guarda en el campo "llamada" y se cancela en onDestroy.
- *
- * Contrato (InIA/rutas.md):
- *   GET  /api/usuario/perfil  -> { id_usuario, id_rol, correo, nombre, fecha_registro, rol }
- *   PUT  /api/usuario/perfil  -> pide { nombre, correo, contrasena } (contrasena opcional)
- *   DELETE /api/habitante/perfil      -> { "mensaje": "Cuenta eliminada" }
- *   DELETE /api/representante/perfil  -> { "mensaje": "Cuenta eliminada" }
- *
- * LO QUE FALTA ESTÁ MARCADO CON "TODO (paso N)". Cuando lo implementes,
- * borra el comentario del paso. Los ayudantes de interfaz (avisar,
- * mostrarCargando, volverAlLogin, abrirCambiarContra) YA están hechos.
- * ==================================================================
- */
 public class PerfilActivity extends AppCompatActivity {
+
+    // Mensajes de validación, en un solo lugar para no repetirlos.
+    private static final String ERROR_NOMBRE = "Usa solo letras y espacios (máx. 30)";
+    private static final String ERROR_CORREO = "Ingresa un correo válido";
+
+    // Texto exacto que manda ApiVecindex cuando el servidor responde 409.
+    private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
 
     // Campos y textos del layout activity_perfil.xml.
     private EditText etNombre;
@@ -114,29 +92,49 @@ public class PerfilActivity extends AppCompatActivity {
      * Pide GET /api/usuario/perfil y pinta nombre, correo y rol.
      */
     private void cargarPerfil() {
-        // TODO (paso 1): si Sesion.getUsuario() es null, la sesión ya no sirve:
-        //   llama a volverAlLogin() y termina con return.
-        //
-        // TODO (paso 2): mostrarCargando(true).
-        //
-        // TODO (paso 3): pide la llamada y guárdala en "llamada":
-        //   llamada = ApiVecindex.obtenerPerfil(new ApiVecindex.Callback() { ... });
-        //
-        // TODO (paso 4) en onExito(Usuario usuario):
-        //   - Si isFinishing() es true, no toques vistas: return.
-        //   - mostrarCargando(false).
-        //   - etNombre.setText(usuario.getNombre());
-        //   - etCorreo.setText(usuario.getCorreo());
-        //   - txtRol.setText("Rol: " + usuario.getRol());
-        //   - Limpia los dos errores con marcar(...) o poniéndolos invisible.
-        //
-        // TODO (paso 5) en onError(String mensaje):
-        //   - Si isFinishing() es true, return.
-        //   - mostrarCargando(false) y avisar(mensaje).
-        //   - Si !Sesion.haySesion(), es que el 401 cerró la sesión: volverAlLogin().
-        //
-        // Mientras no lo implementes, la pantalla se queda con los campos vacíos:
-        // es lo esperado en este esqueleto.
+        // Sin usuario en memoria no hay token que mandar: la sesión ya no sirve.
+        if (Sesion.getUsuario() == null) {
+            volverAlLogin();
+            return;
+        }
+
+        mostrarCargando(true);
+        // Al abrir la pantalla no se está guardando nada, se está leyendo.
+        btnGuardar.setText("Cargando...");
+
+        llamada = ApiVecindex.obtenerPerfil(new ApiVecindex.Callback() {
+
+            @Override
+            public void onExito(Usuario usuario) {
+                if (!pantallaViva()) {
+                    return;
+                }
+                mostrarCargando(false);
+
+                etNombre.setText(usuario.getNombre());
+                etCorreo.setText(usuario.getCorreo());
+                txtRol.setText("Rol: " + (usuario.getRol() != null ? usuario.getRol() : "—"));
+
+                // Son datos recién traídos del servidor: nada que marcar como error.
+                marcar(etNombre, txtErrorNombre, true, null);
+                marcar(etCorreo, txtErrorCorreo, true, null);
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                if (!pantallaViva()) {
+                    return;
+                }
+                mostrarCargando(false);
+                avisar(mensaje);
+
+                // ApiVecindex cierra la sesión cuando el servidor responde 401.
+                // Si ya no hay sesión, el token venció y hay que volver a entrar.
+                if (!Sesion.haySesion()) {
+                    volverAlLogin();
+                }
+            }
+        });
     }
 
     // ------------------------------------------------------------------
@@ -148,38 +146,75 @@ public class PerfilActivity extends AppCompatActivity {
      * La contraseña se manda como null: así el servidor no la cambia.
      */
     private void guardarCambios() {
-        // TODO (paso 1): lee los campos y quítales los espacios:
-        //   String nombre = etNombre.getText().toString().trim();
-        //   String correo = etCorreo.getText().toString().trim();
-        //
-        // TODO (paso 2): valida con las funciones que ya existen en Validador:
-        //   boolean nombreOk = Validador.nombreValido(nombre);
-        //   boolean correoOk = Validador.correoValido(correo);
-        //   Marca cada campo: si está mal, fondo circulo_error y su texto visible;
-        //   si está bien, fondo circulo y su texto invisible.
-        //
-        // TODO (paso 3): si !nombreOk, avisa el motivo y return.
-        //   Si !correoOk, avisa el motivo y return.
-        //   (Un solo mensaje a la vez, como en Registro.)
-        //
-        // TODO (paso 4): si el nombre y el correo son iguales a los que ya hay en
-        //   Sesion.getUsuario(), avisa "No hay cambios que guardar" y return.
-        //
-        // TODO (paso 5): mostrarCargando(true) y llama a:
-        //   llamada = ApiVecindex.actualizarPerfil(nombre, correo, null,
-        //           new ApiVecindex.Callback() { ... });
-        //
-        // TODO (paso 6) en onExito(Usuario usuario):
-        //   - Si isFinishing(), return. mostrarCargando(false).
-        //   - Actualiza los campos con lo que devolvió el servidor.
-        //   - avisar("Datos actualizados").
-        //
-        // TODO (paso 7) en onError(String mensaje):
-        //   - Si isFinishing(), return. mostrarCargando(false).
-        //   - avisar(mensaje).
-        //   - Si el mensaje es "El correo ya está registrado", muéstralo también
-        //     en txtErrorCorreo (el servidor responde 409 cuando el correo ya existe).
-        //   - Si !Sesion.haySesion(), volverAlLogin().
+        String nombre = etNombre.getText().toString().trim();
+        String correo = etCorreo.getText().toString().trim();
+
+        boolean nombreOk = Validador.nombreValido(nombre);
+        boolean correoOk = Validador.correoValido(correo);
+
+        // Los dos campos se marcan o se limpian de una vez, para que el usuario
+        // vea todo lo que tiene que corregir.
+        marcar(etNombre, txtErrorNombre, nombreOk, ERROR_NOMBRE);
+        marcar(etCorreo, txtErrorCorreo, correoOk, ERROR_CORREO);
+
+        // Pero solo se avisa del primer problema, para no encimar dos Toast.
+        if (!nombreOk) {
+            avisar(ERROR_NOMBRE);
+            return;
+        }
+        if (!correoOk) {
+            avisar(ERROR_CORREO);
+            return;
+        }
+
+        Usuario usuario = Sesion.getUsuario();
+        if (usuario == null) {
+            volverAlLogin();
+            return;
+        }
+
+        // Si no cambió nada, no tiene sentido molestar al servidor.
+        if (nombre.equals(usuario.getNombre()) && correo.equals(usuario.getCorreo())) {
+            avisar("No hay cambios que guardar");
+            return;
+        }
+
+        mostrarCargando(true);
+        // Se manda null en la contraseña: el servidor deja la que ya tenía.
+        llamada = ApiVecindex.actualizarPerfil(nombre, correo, null, new ApiVecindex.Callback() {
+
+            @Override
+            public void onExito(Usuario actualizado) {
+                if (!pantallaViva()) {
+                    return;
+                }
+                mostrarCargando(false);
+
+                // Se repintan con lo que devolvió el servidor, no con lo que se escribió:
+                // así se ve exactamente lo que quedó guardado.
+                etNombre.setText(actualizado.getNombre());
+                etCorreo.setText(actualizado.getCorreo());
+                avisar("Datos actualizados");
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                if (!pantallaViva()) {
+                    return;
+                }
+                mostrarCargando(false);
+                avisar(mensaje);
+
+                // Este error sí es culpa de un campo concreto, así que también se marca.
+                if (ERROR_CORREO_REGISTRADO.equals(mensaje)) {
+                    marcar(etCorreo, txtErrorCorreo, false, mensaje);
+                }
+
+                if (!Sesion.haySesion()) {
+                    volverAlLogin();
+                }
+            }
+        });
     }
 
     // ------------------------------------------------------------------
@@ -223,13 +258,42 @@ public class PerfilActivity extends AppCompatActivity {
     }
 
     // ------------------------------------------------------------------
-    // AYUDANTES DE INTERFAZ (ya funcionan, no hay que cambiarlos)
+    // AYUDANTES DE INTERFAZ
     // ------------------------------------------------------------------
 
     /** Abre el diálogo de cambio de contraseña que ya existe. */
     private void abrirCambiarContra() {
         CambiarContra dialogo = new CambiarContra();
         dialogo.show(getSupportFragmentManager(), "cambiar_contra");
+    }
+
+    /**
+     * Pone un campo en rojo con su mensaje, o lo deja normal y esconde el mensaje.
+     *
+     * @param correcto true deja el campo como siempre; false lo marca como error.
+     * @param mensaje  qué decir cuando hay error; se ignora si correcto es true.
+     */
+    private void marcar(EditText campo, TextView texto, boolean correcto, String mensaje) {
+        if (correcto) {
+            campo.setBackgroundResource(R.drawable.circulo);
+            texto.setVisibility(View.INVISIBLE);
+        } else {
+            campo.setBackgroundResource(R.drawable.circulo_error);
+            texto.setText(mensaje);
+            texto.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /**
+     * Dice si la pantalla sigue en pie.
+     *
+     * Hace falta porque al cancelar una petición Retrofit avisa igualmente de que
+     * falló, y al girar el teléfono esta Activity deja de existir sin que
+     * isFinishing() lo note. Sin esta comprobación saldría un aviso de error que
+     * no es real.
+     */
+    private boolean pantallaViva() {
+        return !isFinishing() && !isDestroyed();
     }
 
     /** Bloquea los botones mientras hay una petición en curso. */
