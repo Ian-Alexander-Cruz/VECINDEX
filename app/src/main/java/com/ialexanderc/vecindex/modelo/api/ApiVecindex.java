@@ -23,6 +23,7 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.DELETE;
 
 /**
  * GUÍA PARA LA IA / EQUIPO
@@ -117,6 +118,12 @@ public final class ApiVecindex {
         /** PUT /api/usuario/perfil — edita nombre, correo y (opcional) contraseña. */
         @PUT("usuario/perfil")
         Call<RespuestaPerfil> actualizarPerfil(@Body PerfilRequest cuerpo);
+
+        @DELETE("habitante/perfil")
+        Call<Void> eliminarCuentaHabitante();
+
+        @DELETE("representante/perfil")
+        Call<Void> eliminarCuentaRepresentante();
     }
 
     /**
@@ -296,6 +303,22 @@ public final class ApiVecindex {
         }
     }
 
+    /** Traduce el código HTTP de las rutas de baja de cuenta a un mensaje fijo en español. */
+    private static String mensajeDeErrorEliminarCuenta(Response<?> respuesta) {
+        switch (respuesta.code()) {
+            case 403:
+                return mensajeDelApi(respuesta, "No tienes permiso para esta acción");
+            case 404:
+                return mensajeDelApi(respuesta, "La cuenta ya no existe");
+            case 409:
+                return mensajeDelApi(respuesta, "No se puede eliminar la cuenta porque tiene información asociada");
+            case 503:
+                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+            default:
+                return "Ocurrió un error, intenta de nuevo";
+        }
+    }
+
     /**
      * Pide el perfil del usuario dueño del token.
      *
@@ -398,6 +421,54 @@ public final class ApiVecindex {
 
             @Override
             public void onFailure(Call<RespuestaPerfil> call, Throwable error) {
+                callback.onError("No se pudo conectar con el servidor");
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * El habitante dueño del token elimina su propia cuenta (baja lógica).
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<Void> eliminarCuentaHabitante(Callback callback) {
+        return ejecutarBajaCuenta(servicio().eliminarCuentaHabitante(), callback);
+    }
+
+    /**
+     * El representante dueño del token elimina su propia cuenta (baja lógica).
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<Void> eliminarCuentaRepresentante(Callback callback) {
+        return ejecutarBajaCuenta(servicio().eliminarCuentaRepresentante(), callback);
+    }
+
+    /**
+     * Envía cualquiera de las dos bajas de cuenta y traduce la respuesta.
+     * 200 no cierra la sesión: la pantalla decide cerrarla y navegar.
+     */
+    private static Call<Void> ejecutarBajaCuenta(Call<Void> llamada, Callback callback) {
+        llamada.enqueue(new retrofit2.Callback<Void>(){
+
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> respuesta) {
+                if(respuesta.code() == 401){
+                    Sesion.cerrar();
+                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    return;
+                }
+                //como el isSuccessful solo entra en 200 a 299 cualquier otro error como 400, 403, 404,etc, entraran aqui
+                if(!respuesta.isSuccessful()){
+                    callback.onError(mensajeDeErrorEliminarCuenta(respuesta));
+                    return;
+                }
+                callback.onExito(null);
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable error) {
                 callback.onError("No se pudo conectar con el servidor");
             }
         });
