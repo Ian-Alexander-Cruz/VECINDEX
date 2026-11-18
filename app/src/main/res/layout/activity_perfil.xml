@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla "Mi perfil" (PerfilActivity).
+
+    Qué muestra:
+      - Nombre y correo editables  -> PUT /api/usuario/perfil
+      - Rol de la cuenta (solo lectura)
+      - Botón "Cambiar contraseña" -> abre el diálogo CambiarContra que ya existe
+      - Botón "Eliminar cuenta"    -> DELETE /api/habitante/perfil o /api/representante/perfil
+
+    Los ids que usa PerfilActivity.java son:
+      et_perfil_nombre, txt_err_nombre, et_perfil_correo, txt_err_correo,
+      txt_perfil_rol, btn_guardar_perfil, btn_cambiar_contra, btn_eliminar_cuenta
+
+    Estilos: los mismos de registro/configuración para que se vea igual.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo_decorativo_interior"
+    android:clipToPadding="false"
+    android:scrollbars="none"
+    tools:context=".activities.PerfilActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/txt_perfil_titulo"
+            style="@style/Texto.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mi perfil"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/txt_perfil_subtitulo"
+            style="@style/Texto.Normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Administra tus datos personales" />
+
+        <!-- ================= DATOS PERSONALES ================= -->
+
+        <TextView
+            android:id="@+id/txt_perfil_etq_datos"
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="24dp"
+            android:text="DATOS PERSONALES" />
+
+        <TextView
+            android:id="@+id/txt_perfil_etq_nombre"
+            style="@style/Texto.Normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="4dp"
+            android:text="Nombre" />
+
+        <EditText
+            android:id="@+id/et_perfil_nombre"
+            style="@style/Campo.Compacto"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/circulo"
+            android:hint="Tu nombre"
+            android:inputType="textPersonName"
+            android:maxLines="1"
+            android:textCursorDrawable="@color/terciario" />
+
+        <TextView
+            android:id="@+id/txt_err_nombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="El nombre solo admite letras y un espacio entre palabras"
+            android:textColor="@color/rosa"
+            android:textSize="13sp"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/txt_perfil_etq_correo"
+            style="@style/Texto.Normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="4dp"
+            android:text="Correo" />
+
+        <EditText
+            android:id="@+id/et_perfil_correo"
+            style="@style/Campo.Compacto"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/circulo"
+            android:hint="Tu correo"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:textCursorDrawable="@color/terciario" />
+
+        <TextView
+            android:id="@+id/txt_err_correo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Introduce un correo válido"
+            android:textColor="@color/rosa"
+            android:textSize="13sp"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/txt_perfil_rol"
+            style="@style/Texto.Normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="4dp"
+            android:text="Rol: —" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_guardar_perfil"
+            style="@style/Boton.Redondo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#201C4E"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:text="Guardar cambios"
+            app:rippleColor="@color/terciario"
+            app:strokeColor="#3B3293" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cambiar_contra"
+            style="@style/Boton.Redondo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@android:color/transparent"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:text="Cambiar contraseña"
+            app:rippleColor="@color/terciario"
+            app:strokeColor="#3B3293" />
+
+        <!-- ================= CUENTA ================= -->
+
+        <TextView
+            android:id="@+id/txt_perfil_etq_cuenta"
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="32dp"
+            android:text="CUENTA" />
+
+        <TextView
+            android:id="@+id/txt_perfil_aviso_eliminar"
+            style="@style/Texto.Normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="4dp"
+            android:text="Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_eliminar_cuenta"
+            style="@style/Boton.Redondo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@android:color/transparent"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp"
+            android:text="Eliminar cuenta"
+            android:textColor="@color/rosa"
+            app:rippleColor="@color/rosa"
+            app:strokeColor="@color/rosa" />
+
+        <TextView
+            android:id="@+id/txt_perfil_footer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="serif"
+            android:text="JAVALINES SOFTWARE | VECINDEX | © 2026"
+            android:textColor="#88FFFFFF"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</ScrollView>

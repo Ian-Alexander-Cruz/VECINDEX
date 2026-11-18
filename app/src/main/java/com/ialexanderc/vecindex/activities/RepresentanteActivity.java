@@ -115,6 +115,9 @@ public class RepresentanteActivity extends AppCompatActivity {
                 Sesion.cerrar();
                 irAActivityIzquierda(this, Acceso.class, true);
                 return true;
+            } else if (id == R.id.nav_perfil) {
+                irAActivityDerecha(this, PerfilActivity.class, false);
+                return true;
             } else if (id == R.id.nav_configuracion) {
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
                 return true;
