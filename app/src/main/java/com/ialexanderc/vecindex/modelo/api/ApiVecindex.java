@@ -14,6 +14,8 @@ import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.VecindexApp;
 
 import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.Interceptor;
@@ -28,6 +30,7 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.DELETE;
+import retrofit2.http.Query;
 
 /**
  * GUÍA PARA LA IA / EQUIPO
@@ -128,6 +131,22 @@ public final class ApiVecindex {
 
         @DELETE("representante/perfil")
         Call<Void> eliminarCuentaRepresentante();
+
+        /** GET /api/habitante/perfil — perfil con sus membresías. */
+        @GET("habitante/perfil")
+        Call<RespuestaPerfilHabitante> obtenerPerfilHabitante();
+
+        /** GET /api/representante/perfil — perfil con su comunidad (o null). */
+        @GET("representante/perfil")
+        Call<RespuestaPerfilRepresentante> obtenerPerfilRepresentante();
+
+        /** GET /api/comunidad?nombre=texto — busca comunidades aprobadas. */
+        @GET("comunidad")
+        Call<List<ComunidadDto>> listarComunidades(@Query("nombre") String nombre);
+
+        /** POST /api/comunidad — crea la comunidad del representante. */
+        @POST("comunidad")
+        Call<RespuestaMensaje> crearComunidad(@Body ComunidadRequest cuerpo);
     }
 
     /**
@@ -138,6 +157,38 @@ public final class ApiVecindex {
     public interface Callback {
 
         void onExito(Usuario usuario);
+
+        void onError(String mensaje);
+    }
+
+    /** Resultado de GET /api/habitante/perfil. */
+    public interface CallbackPerfilHabitante {
+
+        void onExito(RespuestaPerfilHabitante perfil);
+
+        void onError(String mensaje);
+    }
+
+    /** Resultado de GET /api/representante/perfil. */
+    public interface CallbackPerfilRepresentante {
+
+        void onExito(RespuestaPerfilRepresentante perfil);
+
+        void onError(String mensaje);
+    }
+
+    /** Resultado de GET /api/comunidad. */
+    public interface CallbackComunidades {
+
+        void onExito(List<ComunidadDto> comunidades);
+
+        void onError(String mensaje);
+    }
+
+    /** Resultado de una acción que solo devuelve { "mensaje": "..." }. */
+    public interface CallbackSimple {
+
+        void onExito(String mensaje);
 
         void onError(String mensaje);
     }
@@ -341,6 +392,20 @@ public final class ApiVecindex {
         }
     }
 
+    /** Traduce el código HTTP de las rutas de comunidad a un mensaje fijo en español. */
+    private static String mensajeDeErrorComunidad(Response<?> respuesta) {
+        switch (respuesta.code()) {
+            case 400:
+                return mensajeDelApi(respuesta, texto(R.string.error_revisa_datos));
+            case 403:
+                return mensajeDelApi(respuesta, texto(R.string.error_sin_permiso_accion));
+            case 503:
+                return texto(R.string.error_servidor_iniciando);
+            default:
+                return texto(R.string.error_generico);
+        }
+    }
+
     /**
      * Pide el perfil del usuario dueño del token.
      *
@@ -492,6 +557,155 @@ public final class ApiVecindex {
             @Override
             public void onFailure(Call<Void> call, Throwable error) {
                 callback.onError(texto(R.string.error_sin_conexion));
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * Pide GET /api/habitante/perfil: datos del habitante y sus membresías.
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<RespuestaPerfilHabitante> obtenerPerfilHabitante(CallbackPerfilHabitante cb) {
+        Call<RespuestaPerfilHabitante> llamada = servicio().obtenerPerfilHabitante();
+        llamada.enqueue(new retrofit2.Callback<RespuestaPerfilHabitante>() {
+            @Override
+            public void onResponse(Call<RespuestaPerfilHabitante> call,
+                                   Response<RespuestaPerfilHabitante> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    cb.onError(texto(R.string.error_sesion_vencida));
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    cb.onError(mensajeDeErrorPerfil(respuesta));
+                    return;
+                }
+
+                RespuestaPerfilHabitante perfil = respuesta.body();
+                if (perfil == null) {
+                    cb.onError(texto(R.string.error_generico));
+                    return;
+                }
+                cb.onExito(perfil);
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaPerfilHabitante> call, Throwable error) {
+                cb.onError(texto(R.string.error_sin_conexion));
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * Pide GET /api/representante/perfil: datos del representante y su comunidad.
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<RespuestaPerfilRepresentante> obtenerPerfilRepresentante(
+            CallbackPerfilRepresentante cb) {
+        Call<RespuestaPerfilRepresentante> llamada = servicio().obtenerPerfilRepresentante();
+        llamada.enqueue(new retrofit2.Callback<RespuestaPerfilRepresentante>() {
+            @Override
+            public void onResponse(Call<RespuestaPerfilRepresentante> call,
+                                   Response<RespuestaPerfilRepresentante> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    cb.onError(texto(R.string.error_sesion_vencida));
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    cb.onError(mensajeDeErrorPerfil(respuesta));
+                    return;
+                }
+
+                RespuestaPerfilRepresentante perfil = respuesta.body();
+                if (perfil == null) {
+                    cb.onError(texto(R.string.error_generico));
+                    return;
+                }
+                cb.onExito(perfil);
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaPerfilRepresentante> call, Throwable error) {
+                cb.onError(texto(R.string.error_sin_conexion));
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * Pide GET /api/comunidad. Si nombre es null o está vacío, el filtro no se envía.
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<List<ComunidadDto>> listarComunidades(String nombre, CallbackComunidades cb) {
+        String filtro = (nombre == null || nombre.trim().isEmpty()) ? null : nombre.trim();
+        Call<List<ComunidadDto>> llamada = servicio().listarComunidades(filtro);
+        llamada.enqueue(new retrofit2.Callback<List<ComunidadDto>>() {
+            @Override
+            public void onResponse(Call<List<ComunidadDto>> call,
+                                   Response<List<ComunidadDto>> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    cb.onError(texto(R.string.error_sesion_vencida));
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    cb.onError(mensajeDeErrorComunidad(respuesta));
+                    return;
+                }
+
+                List<ComunidadDto> comunidades = respuesta.body();
+                // Una lista vacía es un resultado válido: la pantalla muestra "sin resultados".
+                cb.onExito(comunidades != null ? comunidades : Collections.emptyList());
+            }
+
+            @Override
+            public void onFailure(Call<List<ComunidadDto>> call, Throwable error) {
+                cb.onError(texto(R.string.error_sin_conexion));
+            }
+        });
+        return llamada;
+    }
+
+    /**
+     * Pide POST /api/comunidad: crea la comunidad del representante autenticado.
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<RespuestaMensaje> crearComunidad(String nombre, String descripcion,
+                                                        String ubicacion, int maximo,
+                                                        CallbackSimple cb) {
+        ComunidadRequest cuerpo = new ComunidadRequest(nombre, descripcion, ubicacion, maximo);
+        Call<RespuestaMensaje> llamada = servicio().crearComunidad(cuerpo);
+        llamada.enqueue(new retrofit2.Callback<RespuestaMensaje>() {
+            @Override
+            public void onResponse(Call<RespuestaMensaje> call, Response<RespuestaMensaje> respuesta) {
+                if (respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    cb.onError(texto(R.string.error_sesion_vencida));
+                    return;
+                }
+                if (respuesta.code() == 409) {
+                    cb.onError(mensajeDelApi(respuesta, texto(R.string.error_generico)));
+                    return;
+                }
+                if (!respuesta.isSuccessful()) {
+                    cb.onError(mensajeDeErrorComunidad(respuesta));
+                    return;
+                }
+
+                RespuestaMensaje datos = respuesta.body();
+                cb.onExito(datos != null ? datos.getMensaje() : null);
+            }
+
+            @Override
+            public void onFailure(Call<RespuestaMensaje> call, Throwable error) {
+                cb.onError(texto(R.string.error_sin_conexion));
             }
         });
         return llamada;
@@ -708,6 +922,240 @@ public final class ApiVecindex {
             this.contrasena = (contrasena == null || contrasena.trim().isEmpty())
                     ? null
                     : contrasena;
+        }
+    }
+
+    /** Respuesta 200 de GET /api/habitante/perfil. */
+    public static class RespuestaPerfilHabitante {
+
+        @SerializedName("id_habitante")
+        private int idHabitante;
+
+        @SerializedName("id_usuario")
+        private int idUsuario;
+
+        private String nombre;
+        private String correo;
+
+        @SerializedName("fecha_registro")
+        private String fechaRegistro;
+
+        private List<Membresia> membresias;
+
+        public int getIdHabitante() {
+            return idHabitante;
+        }
+
+        public int getIdUsuario() {
+            return idUsuario;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public String getCorreo() {
+            return correo;
+        }
+
+        public String getFechaRegistro() {
+            return fechaRegistro;
+        }
+
+        public List<Membresia> getMembresias() {
+            return membresias;
+        }
+    }
+
+    /**
+     * Elemento de "membresias" del perfil del habitante.
+     * Ojo: el JSON llama "comunidad" al NOMBRE de la comunidad, por eso el
+     * campo Java se llama "nombre" y lleva @SerializedName("comunidad").
+     */
+    public static class Membresia {
+
+        @SerializedName("id_integrante")
+        private int idIntegrante;
+
+        @SerializedName("id_comunidad")
+        private int idComunidad;
+
+        @SerializedName("comunidad")
+        private String nombre;
+
+        private boolean silenciado;
+        private String estado;
+
+        public int getIdIntegrante() {
+            return idIntegrante;
+        }
+
+        public int getIdComunidad() {
+            return idComunidad;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public boolean isSilenciado() {
+            return silenciado;
+        }
+
+        public String getEstado() {
+            return estado;
+        }
+    }
+
+    /** Respuesta 200 de GET /api/representante/perfil. */
+    public static class RespuestaPerfilRepresentante {
+
+        @SerializedName("id_representante")
+        private int idRepresentante;
+
+        private String constancia;
+        private String vigencia;
+
+        @SerializedName("id_usuario")
+        private int idUsuario;
+
+        private String nombre;
+        private String correo;
+
+        @SerializedName("fecha_registro")
+        private String fechaRegistro;
+
+        /** null si el representante todavía no tiene comunidad. */
+        private ComunidadDto comunidad;
+
+        public int getIdRepresentante() {
+            return idRepresentante;
+        }
+
+        public String getConstancia() {
+            return constancia;
+        }
+
+        public String getVigencia() {
+            return vigencia;
+        }
+
+        public int getIdUsuario() {
+            return idUsuario;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public String getCorreo() {
+            return correo;
+        }
+
+        public String getFechaRegistro() {
+            return fechaRegistro;
+        }
+
+        public ComunidadDto getComunidad() {
+            return comunidad;
+        }
+    }
+
+    /**
+     * Comunidad tal como la devuelven GET /api/comunidad y el perfil del
+     * representante. Algunos campos solo vienen en una de las dos rutas:
+     * "integrantes" solo en el listado; "foto" y las fechas solo en el perfil.
+     * Por eso integrantes es Integer: ausente = null, no un 0 engañoso.
+     */
+    public static class ComunidadDto {
+
+        @SerializedName("id_comunidad")
+        private int idComunidad;
+
+        private String nombre;
+        private String descripcion;
+        private String ubicacion;
+        private String foto;
+        private String estado;
+
+        @SerializedName("maximo_habitantes")
+        private int maximoHabitantes;
+
+        @SerializedName("fecha_solicitud")
+        private String fechaSolicitud;
+
+        @SerializedName("fecha_revision")
+        private String fechaRevision;
+
+        private Integer integrantes;
+
+        public int getIdComunidad() {
+            return idComunidad;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public String getDescripcion() {
+            return descripcion;
+        }
+
+        public String getUbicacion() {
+            return ubicacion;
+        }
+
+        public String getFoto() {
+            return foto;
+        }
+
+        public String getEstado() {
+            return estado;
+        }
+
+        public int getMaximoHabitantes() {
+            return maximoHabitantes;
+        }
+
+        public String getFechaSolicitud() {
+            return fechaSolicitud;
+        }
+
+        public String getFechaRevision() {
+            return fechaRevision;
+        }
+
+        public Integer getIntegrantes() {
+            return integrantes;
+        }
+    }
+
+    /** Cuerpo de POST /api/comunidad. */
+    public static class ComunidadRequest {
+
+        private final String nombre;
+        private final String descripcion;
+        private final String ubicacion;
+
+        @SerializedName("maximo_habitantes")
+        private final int maximoHabitantes;
+
+        public ComunidadRequest(String nombre, String descripcion, String ubicacion,
+                                int maximoHabitantes) {
+            this.nombre = nombre;
+            this.descripcion = descripcion;
+            this.ubicacion = ubicacion;
+            this.maximoHabitantes = maximoHabitantes;
+        }
+    }
+
+    /** Respuesta con un solo mensaje: { "mensaje": "..." }. */
+    public static class RespuestaMensaje {
+
+        private String mensaje;
+
+        public String getMensaje() {
+            return mensaje;
         }
     }
 
