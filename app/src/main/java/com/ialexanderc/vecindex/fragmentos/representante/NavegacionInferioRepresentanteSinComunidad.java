@@ -12,7 +12,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.fragmentos.habitante.Unirse;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
@@ -43,8 +42,9 @@ public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
 
         LinearLayout unirse = view.findViewById(R.id.nav_agregar);
         unirse.setOnClickListener(v -> {
-            Unirse fragmentUnirse = new Unirse();
-            fragmentUnirse.show(getParentFragmentManager(), "FragmentoUnirse");
+            // El representante no "se une": crea su comunidad.
+            CrearComunidad fragmentCrear = new CrearComunidad();
+            fragmentCrear.show(getParentFragmentManager(), "CrearComunidad");
         });
     }
 }

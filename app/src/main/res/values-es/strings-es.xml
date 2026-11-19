@@ -321,4 +321,16 @@
     <string name="editar_informacion">Editar información</string>
     <string name="apoyar_formato">Apoyar · %1$d</string>
     <string name="cargando_datos_progreso">Cargando datos... %1$d%%</string>
+
+    <!-- Pantallas de comunidad (miercoles 18) -->
+    <string name="crear">Crear</string>
+    <string name="crear_comunidad">Crear comunidad</string>
+    <string name="crear_comunidad_subtitulo">Registra tu unidad habitacional para empezar</string>
+    <string name="descripcion_comunidad_hint">Describe brevemente tu unidad habitacional</string>
+    <string name="ubicacion_comunidad">UBICACIÓN</string>
+    <string name="ubicacion_comunidad_hint">Ej. Calle Reforma 123, entre Av. Juárez y 5 de Mayo</string>
+    <string name="maximo_habitantes">MÁXIMO DE HABITANTES</string>
+    <string name="maximo_habitantes_hint">Ej. 50</string>
+    <string name="integrante_formato">%1$d/%2$d integrantes</string>
+    <string name="solicitud_para_unirse">Solicitud para unirse</string>
 </resources>

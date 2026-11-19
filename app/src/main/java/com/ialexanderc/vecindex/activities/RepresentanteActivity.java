@@ -130,6 +130,94 @@ public class RepresentanteActivity extends AppCompatActivity {
             }
             return false;
         });
+
+        // Comunidad real: se pregunta al servidor al abrir la pantalla.
+        cargarComunidad(vm);
+    }
+
+    /**
+     * INSTRUCCIONES (miércoles 18) — CON COMUNIDAD REAL (REPRESENTANTE)
+     * ==================================================================
+     * Hoy conComunidad arranca siempre en false y solo cambiaba con el
+     * botón falso de "unirse con código". Eso ya se quitó.
+     *
+     * Este método debe averiguar, al abrir la Activity, si el
+     * representante ya creó su comunidad. Así el valor sobrevive a
+     * cerrar y abrir la app (Sesion no guarda la comunidad en SQLite).
+     *
+     * El endpoint YA EXISTE y responde 401 sin token:
+     *   GET /api/representante/perfil
+     * Devuelve, entre otras cosas:
+     *   "comunidad": null   o   { "id_comunidad", "nombre", ... }
+     *
+     * Lo que ya está resuelto:
+     *   - El observador de vm.getConComunidad() cambia las páginas y la
+     *     barra inferior. No hay que tocar nada de eso.
+     *
+     * Lo que falta: los PASOS 1 a 4.
+     * ==================================================================
+     */
+    private void cargarComunidad(RepresentanteViewModel vm) {
+        /*
+         * PASO 1 — Dependencia del compañero.
+         *
+         * El compañero va a agregar a ApiVecindex:
+         *   Call<?> obtenerPerfilRepresentante(CallbackPerfil cb)
+         * con un DTO anidado que incluya:
+         *   ComunidadDto comunidad;
+         *
+         * TODO: confirmar con el compañero el nombre exacto del callback
+         * y de los getters antes de escribir el PASO 2.
+         */
+
+        /*
+         * PASO 2 — Pedir el perfil.
+         *
+         * Ejemplo (NO descomentar hasta que el método exista):
+         *
+         * ApiVecindex.obtenerPerfilRepresentante(new ApiVecindex.CallbackPerfil() {
+         *     @Override public void onExito(ApiVecindex.RespuestaPerfilRepresentante datos) {
+         *         boolean tiene = datos != null && datos.getComunidad() != null;
+         *         vm.setConComunidad(tiene);
+         *     }
+         *     @Override public void onError(String mensaje) {
+         *         // PASO 4
+         *     }
+         * });
+         *
+         * TODO: implementar cuando exista obtenerPerfilRepresentante().
+         */
+
+        /*
+         * PASO 3 — Llenar también el modelo Usuario.
+         *
+         * Usuario ya tiene comunidad y getComunidad()/setComunidad(),
+         * pero hoy nadie los llena:
+         *
+         *   Usuario actual = Sesion.getUsuario();
+         *   if (actual != null) actual.setComunidad(comunidad);
+         *
+         * TODO: implementar junto con el PASO 2.
+         */
+
+        /*
+         * PASO 4 — Si falla la llamada.
+         *
+         * - No cambies conComunidad: déjalo en false para que la pantalla
+         *   "sin comunidad" (con el botón Crear comunidad) siga funcionando.
+         * - No bloquees la app por un fallo de red.
+         * - ApiVecindex ya cierra la sesión cuando el API responde 401;
+         *   si el mensaje es el de sesión vencida, manda al usuario a
+         *   Acceso con irAActivityIzquierda(this, Acceso.class, true).
+         *
+         * TODO: implementar el manejo del error.
+         */
+
+        /*
+         * NOTA — Cuando se cree la comunidad desde CrearComunidad, NO hay
+         * que volver a llamar a este método: CrearComunidad ya hace
+         * vm.setConComunidad(true) usando el mismo ViewModel de la Activity.
+         */
     }
 
     // Se ejecuta cada vez que la pantalla vuelve al frente, por ejemplo al salir de "Mi perfil".

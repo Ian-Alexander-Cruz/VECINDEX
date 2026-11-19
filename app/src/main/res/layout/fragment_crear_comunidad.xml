@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragmentos.representante.CrearComunidad">
+
+    <LinearLayout
+        style="@style/Contenedor.Dialogo"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_titulo_dialog"
+            style="@style/Texto.Titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/crear_comunidad"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/crear_comunidad_subtitulo"
+            android:textColor="#B3FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/nombre_comunidad" />
+
+        <EditText
+            android:id="@+id/et_nombre_comunidad"
+            style="@style/Campo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/placeholder_nombre_comunidad"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:textColor="@color/blanco"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/descripcion_mayus" />
+
+        <EditText
+            android:id="@+id/et_descripcion_comunidad"
+            style="@style/Campo.Multilinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/descripcion_comunidad_hint"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minHeight="90dp"
+            android:textColor="@color/blanco"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/ubicacion_comunidad" />
+
+        <EditText
+            android:id="@+id/et_ubicacion_comunidad"
+            style="@style/Campo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/ubicacion_comunidad_hint"
+            android:inputType="textCapSentences"
+            android:maxLines="1"
+            android:textColor="@color/blanco"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/maximo_habitantes" />
+
+        <EditText
+            android:id="@+id/et_maximo_habitantes"
+            style="@style/Campo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/maximo_habitantes_hint"
+            android:inputType="number"
+            android:maxLength="3"
+            android:maxLines="1"
+            android:textColor="@color/blanco"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="15sp" />
+
+        <!--
+            La foto de la comunidad NO se incluye hoy: POST /api/comunidad
+            recibirá JSON. Cuando el backend acepte multipart se agrega aquí
+            un selector de imagen, igual que en el registro de representante.
+        -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_crear_comunidad"
+            style="@style/Boton.Icono.Grande"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/crear_comunidad"
+            app:icon="@drawable/ic_agregar" />
+
+        <Button
+            android:id="@+id/btn_cerrar_dialog"
+            style="@style/Boton.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="@string/cerrar" />
+    </LinearLayout>
+</ScrollView>

@@ -123,6 +123,101 @@ public class HabitanteActivity extends AppCompatActivity {
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
             return false;
         });
+
+        // Comunidad real: se pregunta al servidor al abrir la pantalla.
+        cargarComunidad(vm);
+    }
+
+    /**
+     * INSTRUCCIONES (miércoles 18) — CON COMUNIDAD REAL (HABITANTE)
+     * ==================================================================
+     * Hoy conComunidad arranca siempre en false y solo cambiaba con el
+     * botón falso de "unirse con código". Eso ya se quitó.
+     *
+     * Este método debe averiguar, al abrir la Activity, si el habitante
+     * ya pertenece a una comunidad. Así el valor sobrevive a cerrar y
+     * abrir la app (Sesion no guarda la comunidad en SQLite).
+     *
+     * El endpoint YA EXISTE y responde 401 sin token:
+     *   GET /api/habitante/perfil
+     * Devuelve, entre otras cosas:
+     *   "membresias": [ { "id_comunidad", "nombre", "estado", ... } ]
+     *
+     * Lo que ya está resuelto:
+     *   - El observador de vm.getConComunidad() cambia las páginas y la
+     *     barra inferior. No hay que tocar nada de eso.
+     *
+     * Lo que falta: los PASOS 1 a 4.
+     * ==================================================================
+     */
+    private void cargarComunidad(HabitanteViewModel vm) {
+        /*
+         * PASO 1 — Dependencia del compañero.
+         *
+         * El compañero va a agregar a ApiVecindex:
+         *   Call<?> obtenerPerfilHabitante(CallbackPerfil cb)
+         * con un DTO anidado que incluya:
+         *   List<Membresia> membresias;
+         *   class Membresia { int id_comunidad; String nombre; String estado; }
+         *
+         * TODO: confirmar con el compañero el nombre exacto del callback
+         * y de los getters antes de escribir el PASO 2.
+         */
+
+        /*
+         * PASO 2 — Pedir el perfil.
+         *
+         * Ejemplo (NO descomentar hasta que el método exista):
+         *
+         * ApiVecindex.obtenerPerfilHabitante(new ApiVecindex.CallbackPerfil() {
+         *     @Override public void onExito(ApiVecindex.RespuestaPerfilHabitante datos) {
+         *         boolean pertenece = false;
+         *         if (datos != null && datos.getMembresias() != null) {
+         *             for (ApiVecindex.Membresia m : datos.getMembresias()) {
+         *                 if ("NORMAL".equalsIgnoreCase(m.getEstado())) {
+         *                     pertenece = true;
+         *                     break;
+         *                 }
+         *             }
+         *         }
+         *         vm.setConComunidad(pertenece);
+         *     }
+         *     @Override public void onError(String mensaje) {
+         *         // PASO 4
+         *     }
+         * });
+         *
+         * TODO: implementar cuando exista obtenerPerfilHabitante().
+         */
+
+        /*
+         * PASO 3 — Llenar también el modelo Usuario.
+         *
+         * Usuario ya tiene comunidad y getComunidad()/setComunidad(),
+         * pero hoy nadie los llena. Cuando llegue la comunidad del perfil,
+         * guárdala en el usuario de la sesión:
+         *
+         *   Usuario actual = Sesion.getUsuario();
+         *   if (actual != null) actual.setComunidad(comunidad);
+         *
+         * (El campo no se guarda en SQLite, por eso se vuelve a pedir cada
+         * vez que se abre la Activity. Es correcto.)
+         *
+         * TODO: implementar junto con el PASO 2.
+         */
+
+        /*
+         * PASO 4 — Si falla la llamada.
+         *
+         * - No cambies conComunidad: déjalo en false para que la pantalla
+         *   "sin comunidad" siga funcionando.
+         * - No muestres un diálogo que bloquee la app por un fallo de red.
+         * - ApiVecindex ya cierra la sesión cuando el API responde 401;
+         *   si el mensaje es el de sesión vencida, manda al usuario a
+         *   Acceso con irAActivityIzquierda(this, Acceso.class, true).
+         *
+         * TODO: implementar el manejo del error.
+         */
     }
 
     // Se ejecuta cada vez que la pantalla vuelve al frente, por ejemplo al salir de "Mi perfil".

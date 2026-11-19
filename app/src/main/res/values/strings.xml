@@ -320,4 +320,16 @@
     <string name="editar_informacion">Edit information</string>
     <string name="apoyar_formato">Support · %1$d</string>
     <string name="cargando_datos_progreso">Loading data... %1$d%%</string>
+
+    <!-- Community screens (Wednesday 18) -->
+    <string name="crear">Create</string>
+    <string name="crear_comunidad">Create community</string>
+    <string name="crear_comunidad_subtitulo">Register your housing unit to get started</string>
+    <string name="descripcion_comunidad_hint">Briefly describe your housing unit</string>
+    <string name="ubicacion_comunidad">LOCATION</string>
+    <string name="ubicacion_comunidad_hint">E.g. 123 Reforma St., between Juárez Ave. and 5 de Mayo</string>
+    <string name="maximo_habitantes">MAXIMUM RESIDENTS</string>
+    <string name="maximo_habitantes_hint">E.g. 50</string>
+    <string name="integrante_formato">%1$d/%2$d members</string>
+    <string name="solicitud_para_unirse">Request to join</string>
 </resources>
