@@ -4,16 +4,20 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.utilidades.ItemLista;
@@ -25,50 +29,30 @@ import java.util.List;
 import retrofit2.Call;
 
 /**
- * INSTRUCCIONES (miércoles 18) — BUSCAR COMUNIDAD
- * ==================================================================
- * Diálogo donde el habitante escribe el nombre de una comunidad, ve los
- * resultados y puede pedir unirse.
+ * Diálogo donde el habitante busca una comunidad, ve los resultados y puede
+ * pedir unirse.
  *
- * EL XML YA TRAE (fragment_buscar_comunidad.xml):
- *   et_buscar_comunidad    -> campo de texto
- *   btn_buscar_confirmar   -> botón "Buscar"
- *   rv_comunidades         -> RecyclerView (SIN layoutManager en el XML)
- *   txt_sin_resultados     -> texto "No se encontraron comunidades"
- *   btn_cerrar_buscar      -> botón "Cerrar"
+ * Reutiliza tres cosas que ya existen, sin crear clases nuevas:
+ *   Comunidad    -> cada tarjeta de la lista
+ *   ItemsAdapter -> el adaptador genérico
+ *   ItemLista    -> la interfaz que las une
  *
- * CLASES QUE YA EXISTEN Y SE REUTILIZAN (no crear nuevas):
- *   Comunidad    -> implementa ItemLista y Parcelable. Su layout es
- *                   item_comunidad.xml (nombre, descripción, integrantes).
- *   ItemsAdapter -> adapter genérico. Con getItemViewType() elige el
- *                   layout de cada elemento, así sirve para comunidades
- *                   y después para peticiones, eventos y publicaciones.
- *   ItemLista    -> interfaz que pide layout() y enlazar(View).
- *
- * Lo que YA está resuelto en este archivo:
- *   - El RecyclerView, su LayoutManager y el adapter vacío.
- *   - El botón "Cerrar".
- *   - Cancelar la llamada en onDestroyView (regla del proyecto).
- *
- * Lo que falta: los PASOS 2, 3, 4 y 5.
- * ==================================================================
+ * PENDIENTE: el PASO 2 (buscar de verdad contra el API) y el PASO 6 (el botón
+ * de solicitud), que esperan a las rutas del compañero.
  */
 public class BuscarComunidad extends DialogFragment {
 
-    // Lista que ve el adapter. Se llena en onExito() del PASO 2.
+    // Lista que ve el adaptador. Se vacía y se vuelve a llenar en cada búsqueda.
     private final List<ItemLista> comunidades = new ArrayList<>();
 
     private RecyclerView lista;
     private ItemsAdapter adapter;
     private TextView sinResultados;
+    private EditText etBuscar;
+    private MaterialButton btnBuscar;
 
     // Llamada en curso, para cancelarla si el diálogo se cierra antes.
     private Call<?> llamada;
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -81,112 +65,123 @@ public class BuscarComunidad extends DialogFragment {
 
         lista = view.findViewById(R.id.rv_comunidades);
         sinResultados = view.findViewById(R.id.txt_sin_resultados);
+        etBuscar = view.findViewById(R.id.et_buscar_comunidad);
+        btnBuscar = view.findViewById(R.id.btn_buscar_confirmar);
 
-        /*
-         * PASO 1 — Adapter y LayoutManager (YA RESUELTO).
-         *
-         * El XML no trae app:layoutManager, así que se pone en código.
-         * El mismo ItemsAdapter recibirá Comunidad, Peticion, Evento, etc.
-         */
+        // PASO 1 — El XML no trae app:layoutManager, así que se pone aquí.
         lista.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new ItemsAdapter(comunidades);
         lista.setAdapter(adapter);
 
-        // Cerrar: ya resuelto.
         view.findViewById(R.id.btn_cerrar_buscar).setOnClickListener(v -> dismiss());
+        btnBuscar.setOnClickListener(v -> buscar());
 
-        /*
-         * PASO 2 — Buscar contra el API.
-         *
-         * El compañero va a agregar a ApiVecindex:
-         *   Call<?> listarComunidades(String nombre, CallbackComunidades cb)
-         * y el DTO anidado:
-         *   class ComunidadDto { id_comunidad; nombre; descripcion;
-         *                        ubicacion; integrantes; maximo_habitantes; }
-         *
-         * Aquí solo se llama y se llena la lista. Ejemplo de cómo debe
-         * quedar (NO descomentar hasta que el método exista):
-         *
-         * view.findViewById(R.id.btn_buscar_confirmar).setOnClickListener(v -> {
-         *     String nombre = ((EditText) view.findViewById(R.id.et_buscar_comunidad))
-         *             .getText().toString().trim();
-         *     if (nombre.isEmpty()) {
-         *         Toast.makeText(requireContext(), R.string.buscar_comunidad_hint,
-         *                 Toast.LENGTH_SHORT).show();
-         *         return;
-         *     }
-         *     llamada = ApiVecindex.listarComunidades(nombre, new ApiVecindex.CallbackComunidades() {
-         *         @Override public void onExito(List<ApiVecindex.ComunidadDto> datos) {
-         *             comunidades.clear();
-         *             for (ApiVecindex.ComunidadDto d : datos) {
-         *                 String integrantes = getString(R.string.integrante_formato,
-         *                         d.getIntegrantes(), d.getMaximoHabitantes());
-         *                 comunidades.add(new Comunidad(d.getNombre(), d.getDescripcion(), integrantes));
-         *             }
-         *             adapter.notifyDataSetChanged();
-         *             mostrarResultados();
-         *         }
-         *         @Override public void onError(String mensaje) {
-         *             Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
-         *         }
-         *     });
-         * });
-         *
-         * TODO: implementar este listener cuando exista listarComunidades()
-         * en ApiVecindex (archivo del compañero).
-         */
+        // El XML pide imeOptions="actionSearch": esto hace que la lupa del
+        // teclado también busque, en lugar de no hacer nada.
+        etBuscar.setOnEditorActionListener((v, accion, evento) -> {
+            if (accion == EditorInfo.IME_ACTION_SEARCH) {
+                buscar();
+                return true;
+            }
+            return false;
+        });
 
-        /*
-         * PASO 3 — Estado vacío.
-         *
-         * Ya existe mostrarResultados(): si la lista quedó vacía muestra
-         * txt_sin_resultados y esconde el RecyclerView; si hay datos hace
-         * lo contrario. Solo hay que llamarlo después de adapter.notifyDataSetChanged().
-         *
-         * TODO: si quieres que el estado vacío aparezca desde el inicio,
-         * llama a mostrarResultados() al final de onViewCreated().
-         */
+        // PASO 3 — Al abrir todavía no hay nada, así que se muestra el aviso
+        // de "no se encontraron comunidades" en lugar de una lista en blanco.
+        mostrarResultados();
+    }
 
-        /*
-         * PASO 4 — Cancelar la llamada (YA RESUELTO en onDestroyView).
-         *
-         * Regla del proyecto: una vista ya no existe después de
-         * onDestroyView. Por eso la llamada se cancela y se pone en null.
-         */
+    /** Se ejecuta al tocar "Buscar" o la lupa del teclado. */
+    private void buscar() {
+        String nombre = etBuscar.getText().toString().trim();
+        if (nombre.isEmpty()) {
+            Toast.makeText(requireContext(), R.string.buscar_comunidad_hint, Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        /*
-         * PASO 5 — Ver detalle de una comunidad.
-         *
-         * Aquí NO se crea una pantalla nueva. Se usa MaterialAlertDialogBuilder
-         * (librería Material ya incluida) con nombre, descripción, integrantes
-         * y aforo. Para eso, cada Comunidad debe avisar cuál se tocó:
-         *   - Opción simple: dentro del onExito del PASO 2, crea el adapter y
-         *     asigna un listener al itemView (el adaptador actual no expone click).
-         *   - Opción recomendada: agregar a Comunidad un Consumer<Comunidad>
-         *     alAbrir y un setOnClickListener en enlazar(View), igual que
-         *     Evento.java. Así el click vive en el modelo y el adapter no cambia.
-         *
-         * TODO: implementar el detalle cuando exista el endpoint.
-         */
-
-        /*
-         * PASO 6 — Botón "Solicitud para unirse" (MAÑANA).
-         *
-         * El diálogo de detalle llevará un botón con el texto
-         * @string/solicitud_para_unirse. Ese botón llama a:
-         *   POST /api/comunidad/solicitud   (aún no existe)
-         * Respuesta esperada: {"mensaje": "..."}
-         * Errores: 409 si ya es integrante o ya hay solicitud pendiente.
-         *
-         * TODO: dejar el botón deshabilitado o comentado hasta que el
-         * compañero entregue la ruta de solicitud.
-         */
+        // PASO 2 — PENDIENTE. Aquí irá:
+        //   llamada = ApiVecindex.listarComunidades(nombre, callback);
+        // y dentro del onExito se convierte cada ComunidadDto en una Comunidad,
+        // exactamente como se hace abajo con los datos de prueba.
+        comunidades.clear();
+        comunidades.addAll(buscarDePrueba(nombre));
+        adapter.notifyDataSetChanged();
+        mostrarResultados();
     }
 
     /**
-     * PASO 3 — Muestra una cosa u otra según haya resultados.
-     * Ya está resuelto: solo llámalo cuando la lista cambie.
+     * TEMPORAL — datos inventados mientras no existe listarComunidades().
+     *
+     * Sirven para comprobar hoy que la lista, el estado vacío y el detalle
+     * funcionan. Filtra por el texto escrito, así también se puede probar el
+     * caso de que no haya resultados: busca "El Rosario" y aparece una; busca
+     * "zzz" y aparece el aviso de que no se encontró nada.
+     *
+     * BORRAR este método completo al conectar el PASO 2.
      */
+    private List<Comunidad> buscarDePrueba(String texto) {
+        List<Comunidad> todas = new ArrayList<>();
+        todas.add(new Comunidad(1, "Unidad El Rosario",
+                "Unidad habitacional con cuatro edificios y área verde",
+                getString(R.string.integrante_formato, 12, 50),
+                "Av. El Rosario 200", this::mostrarDetalle));
+        todas.add(new Comunidad(2, "Conjunto Azcapotzalco",
+                "Conjunto de tres torres cerca del metro",
+                getString(R.string.integrante_formato, 48, 50),
+                "Calle Hidalgo 15", this::mostrarDetalle));
+
+        List<Comunidad> encontradas = new ArrayList<>();
+        for (Comunidad comunidad : todas) {
+            if (comunidad.getNombre().toLowerCase().contains(texto.toLowerCase())) {
+                encontradas.add(comunidad);
+            }
+        }
+        return encontradas;
+    }
+
+    /**
+     * PASO 5 — Detalle de una comunidad.
+     *
+     * No es una pantalla nueva: es un diálogo de Material con los datos que
+     * ya traía la tarjeta. Se abre porque cada Comunidad recibe este método
+     * como su "alAbrir", igual que hace Evento.
+     */
+    private void mostrarDetalle(Comunidad comunidad) {
+        // Si el diálogo se cerró mientras tanto, no hay dónde mostrar nada.
+        if (lista == null) {
+            return;
+        }
+
+        StringBuilder mensaje = new StringBuilder();
+        if (comunidad.getDescripcion() != null) {
+            mensaje.append(comunidad.getDescripcion());
+        }
+        if (comunidad.getUbicacion() != null) {
+            mensaje.append("\n\n")
+                    .append(getString(R.string.ubicacion_comunidad))
+                    .append("\n")
+                    .append(comunidad.getUbicacion());
+        }
+        if (comunidad.getIntegrantes() != null) {
+            mensaje.append("\n\n").append(comunidad.getIntegrantes());
+        }
+
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(comunidad.getNombre())
+                .setMessage(mensaje.toString())
+                .setNegativeButton(R.string.cerrar, null)
+                .setPositiveButton(R.string.solicitud_para_unirse, (d, boton) -> {
+                    // PASO 6 (mañana): POST /api/comunidad/solicitud con
+                    // comunidad.getIdComunidad().
+                })
+                .show();
+
+        // El botón se ve, pero apagado: la ruta de solicitud todavía no existe.
+        // Para encenderlo mañana basta con borrar esta línea.
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+    }
+
+    /** Muestra la lista o el aviso de "sin resultados", según corresponda. */
     private void mostrarResultados() {
         if (comunidades.isEmpty()) {
             lista.setVisibility(View.GONE);
@@ -197,10 +192,6 @@ public class BuscarComunidad extends DialogFragment {
         }
     }
 
-    /**
-     * PASO 4 — Regla del proyecto: nada de callbacks tardíos.
-     * Si el diálogo se cierra, cancela la llamada y suelta las vistas.
-     */
     @Override
     public void onDestroyView() {
         if (llamada != null) {
@@ -210,6 +201,8 @@ public class BuscarComunidad extends DialogFragment {
         lista = null;
         adapter = null;
         sinResultados = null;
+        etBuscar = null;
+        btnBuscar = null;
         super.onDestroyView();
     }
 }
