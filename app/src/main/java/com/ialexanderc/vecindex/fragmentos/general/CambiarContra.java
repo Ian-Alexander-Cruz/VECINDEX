@@ -86,16 +86,16 @@ public class CambiarContra extends DialogFragment {
         String confirmar = etContraConfirmar.getText().toString();
 
         // Devuelve el motivo exacto del problema, o null si la contraseña está bien.
-        String motivoNueva = Validador.motivoContraInvalida(nueva);
+        String motivoNueva = Validador.motivoContraInvalida(requireContext(), nueva);
         boolean nuevaOk = motivoNueva == null;
 
         // Igual que en el registro: se distingue entre "no escribió nada" y
         // "escribió algo distinto".
         String motivoConfirmar;
         if (confirmar.isEmpty()) {
-            motivoConfirmar = "Repite tu contraseña";
+            motivoConfirmar = getString(R.string.error_contra_repetir);
         } else if (!nueva.equals(confirmar)) {
-            motivoConfirmar = "Las contraseñas no coinciden";
+            motivoConfirmar = getString(R.string.error_contra_no_coincide);
         } else {
             motivoConfirmar = null;
         }
@@ -119,7 +119,7 @@ public class CambiarContra extends DialogFragment {
         // ya están guardados desde que el usuario inició sesión.
         Usuario usuario = Sesion.getUsuario();
         if (usuario == null) {
-            avisar("Tu sesión venció. Inicia sesión de nuevo.");
+            avisar(getString(R.string.error_sesion_vencida));
             volverAlLogin();
             return;
         }
@@ -135,7 +135,7 @@ public class CambiarContra extends DialogFragment {
                             return;
                         }
                         mostrarCargando(false);
-                        Toast.makeText(requireContext(), "Contraseña actualizada", Toast.LENGTH_LONG).show();
+                        Toast.makeText(requireContext(), getString(R.string.aviso_contra_actualizada), Toast.LENGTH_LONG).show();
                         dismiss();
                     }
 
@@ -164,7 +164,7 @@ public class CambiarContra extends DialogFragment {
     // Muestra un mensaje corto que desaparece solo.
     private void avisar(String mensaje) {
         Toast.makeText(requireContext(),
-                mensaje != null ? mensaje : "Ocurrió un error, intenta de nuevo",
+                mensaje != null ? mensaje : getString(R.string.error_generico),
                 Toast.LENGTH_LONG).show();
     }
 
@@ -172,7 +172,7 @@ public class CambiarContra extends DialogFragment {
     private void mostrarCargando(boolean cargando) {
         btnGuardar.setEnabled(!cargando);
         btnCerrar.setEnabled(!cargando);
-        btnGuardar.setText(cargando ? "Guardando..." : "Guardar contraseña");
+        btnGuardar.setText(cargando ? getString(R.string.estado_guardando) : getString(R.string.guardar_contrasena));
         // Mientras carga no se puede cerrar tocando fuera ni con el botón de atrás,
         // para que la petición no quede a medias.
         setCancelable(!cargando);

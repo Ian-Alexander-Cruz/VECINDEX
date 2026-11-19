@@ -1,5 +1,9 @@
 package com.ialexanderc.vecindex.modelo.utilidades;
 
+import android.content.Context;
+
+import com.ialexanderc.vecindex.R;
+
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
@@ -14,7 +18,12 @@ public final class Validador {
             Pattern.compile("^(?=.{1,30}$)[A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+( [A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+)*$");
 
     private static final int NOMBRE_MAX = 30;
-    private static final int CONTRA_MAX_BYTES = 72;
+
+    /** Tope de bytes de la contraseña (límite de bcrypt en el API). */
+    public static final int CONTRA_MAX_BYTES = 72;
+
+    /** Valor que devuelve motivoContraInvalidaRes() cuando la contraseña sí sirve. */
+    public static final int CONTRA_VALIDA = 0;
 
     private Validador() {
 
@@ -34,27 +43,41 @@ public final class Validador {
     }
 
     /**
-     * Devuelve el motivo por el que la contrasena no es valida, o {@code null} si lo es.
-     * Asi la pantalla puede mostrar el mensaje exacto y no uno generico.
+     * Motivo por el que la contraseña no es válida, como recurso de texto.
+     * Devuelve {@link #CONTRA_VALIDA} si sí es válida.
+     *
+     * No usa Android a propósito: así se puede probar en la JVM.
      */
-    public static String motivoContraInvalida(String contra) {
+    public static int motivoContraInvalidaRes(String contra) {
         if (contra == null || contra.trim().isEmpty()) {
-            return "La contraseña es obligatoria";
+            return R.string.error_contra_obligatoria;
         }
-        // Se valida el valor tal cual se envia: un espacio de mas no debe pasar en silencio.
+        // Se valida el valor tal cual se envía: un espacio de más no debe pasar en silencio.
         if (!contra.equals(contra.trim())) {
-            return "La contraseña no puede empezar ni terminar con espacios";
+            return R.string.error_contra_espacios;
         }
         if (contra.getBytes(StandardCharsets.UTF_8).length > CONTRA_MAX_BYTES) {
-            return "La contraseña no puede exceder " + CONTRA_MAX_BYTES + " caracteres";
+            return R.string.error_contra_larga;
         }
         if (!PATRON_CONTRA.matcher(contra).matches()) {
-            return "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo";
+            return R.string.error_contra_regla;
         }
-        return null;
+        return CONTRA_VALIDA;
+    }
+
+    /**
+     * Igual que {@link #motivoContraInvalidaRes(String)}, pero ya traducido al
+     * idioma que está viendo el usuario, o {@code null} si la contraseña sirve.
+     */
+    public static String motivoContraInvalida(Context contexto, String contra) {
+        int motivo = motivoContraInvalidaRes(contra);
+        if (motivo == CONTRA_VALIDA) {
+            return null;
+        }
+        return contexto.getString(motivo, CONTRA_MAX_BYTES);
     }
 
     public static boolean contraValida(String contra) {
-        return motivoContraInvalida(contra) == null;
+        return motivoContraInvalidaRes(contra) == CONTRA_VALIDA;
     }
 }

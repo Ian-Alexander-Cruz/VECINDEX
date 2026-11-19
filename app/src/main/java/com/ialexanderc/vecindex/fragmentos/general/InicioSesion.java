@@ -74,13 +74,13 @@ public class InicioSesion extends Fragment {
         String contra = etContra.getText().toString();
 
         boolean correoOk = Validador.correoValido(correo);
-        String motivoContra = Validador.motivoContraInvalida(contra);
+        String motivoContra = Validador.motivoContraInvalida(requireContext(), contra);
         boolean contraOk = motivoContra == null;
 
         if (correoOk) {
             limpiarError(etCorreo, txtErrCorreo);
         } else {
-            mostrarError(etCorreo, txtErrCorreo, "Ingresa un correo válido");
+            mostrarError(etCorreo, txtErrCorreo, getString(R.string.error_correo));
         }
 
         if (contraOk) {
@@ -116,7 +116,7 @@ public class InicioSesion extends Fragment {
                 modelo.consumirResultado();
                 String mensaje = resultado.getMensaje() != null
                         ? resultado.getMensaje()
-                        : "Ocurrió un error, intenta de nuevo";
+                        : getString(R.string.error_generico);
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
                 break;
 
@@ -136,7 +136,7 @@ public class InicioSesion extends Fragment {
         } else if (usuario instanceof Representante) {
             irAActivityDerecha(requireActivity(), RepresentanteActivity.class, true);
         } else {
-            Toast.makeText(requireContext(), "No se pudo iniciar la sesión", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireContext(), getString(R.string.aviso_sesion_no_iniciada), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -155,7 +155,7 @@ public class InicioSesion extends Fragment {
 
     private void mostrarCargando(boolean cargando) {
         btnIniciarSesion.setEnabled(!cargando);
-        btnIniciarSesion.setText(cargando ? "Iniciando sesión..." : "Iniciar sesión");
+        btnIniciarSesion.setText(cargando ? getString(R.string.estado_iniciando_sesion) : getString(R.string.iniciar_sesion));
     }
 
     @Override

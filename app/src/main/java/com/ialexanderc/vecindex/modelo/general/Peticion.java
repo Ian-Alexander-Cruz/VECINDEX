@@ -41,6 +41,6 @@ public class Peticion implements ItemLista {
         ((TextView) v.findViewById(R.id.txt_pet_titulo)).setText(titulo);
         ((TextView) v.findViewById(R.id.txt_pet_tipo)).setText(tipo);
         ((TextView) v.findViewById(R.id.txt_pet_estatus)).setText(estatus);
-        ((MaterialButton) v.findViewById(R.id.btn_apoyar)).setText("Apoyar · " + apoyos);
+        ((MaterialButton) v.findViewById(R.id.btn_apoyar)).setText(v.getContext().getString(R.string.apoyar_formato, apoyos));
     }
 }

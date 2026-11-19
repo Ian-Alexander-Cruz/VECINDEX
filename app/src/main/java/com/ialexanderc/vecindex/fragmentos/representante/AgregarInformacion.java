@@ -35,8 +35,8 @@ public class AgregarInformacion extends DialogFragment {
 
         boolean editar = getArguments() != null && getArguments().getBoolean(ARG_EDITAR);
         if (editar) {
-            ((TextView) view.findViewById(R.id.tv_titulo_dialog)).setText("Editar información");
-            ((MaterialButton) view.findViewById(R.id.btn_publicar_informacion)).setText("Guardar cambios");
+            ((TextView) view.findViewById(R.id.tv_titulo_dialog)).setText(getString(R.string.editar_informacion));
+            ((MaterialButton) view.findViewById(R.id.btn_publicar_informacion)).setText(getString(R.string.guardar_cambios));
             view.findViewById(R.id.btn_eliminar_informacion).setVisibility(View.VISIBLE);
         }
 

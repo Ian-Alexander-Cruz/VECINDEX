@@ -1,13 +1,17 @@
 package com.ialexanderc.vecindex.modelo.api;
 
+import android.content.Context;
+
 import com.google.gson.Gson;
 import com.google.gson.annotations.SerializedName;
+import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Configuracion;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Constantes;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
+import com.ialexanderc.vecindex.modelo.utilidades.VecindexApp;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
@@ -142,15 +146,15 @@ public final class ApiVecindex {
     private static String mensajeDeErrorLogin(Response<RespuestaLogin> respuesta) {
         switch (respuesta.code()) {
             case 400:
-                return mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo");
+                return mensajeDelApi(respuesta, texto(R.string.error_revisa_datos));
             case 401:
-                return "Credenciales incorrectas";
+                return texto(R.string.error_credenciales);
             case 403:
-                return mensajeDelApi(respuesta, "No tienes permiso para entrar");
+                return mensajeDelApi(respuesta, texto(R.string.error_sin_permiso_entrar));
             case 503:
-                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+                return texto(R.string.error_servidor_iniciando);
             default:
-                return "Ocurrió un error, intenta de nuevo";
+                return texto(R.string.error_generico);
         }
     }
 
@@ -168,6 +172,24 @@ public final class ApiVecindex {
             // Si el cuerpo del error no es el JSON esperado, se usa el mensaje por defecto.
         }
         return porDefecto;
+    }
+
+    /**
+     * Texto traducido de un recurso de strings.
+     * ApiVecindex no tiene pantalla, así que usa el contexto de la aplicación.
+     */
+    private static String texto(int recurso) {
+        Context contexto = VecindexApp.contexto();
+        return contexto == null ? "" : contexto.getString(recurso);
+    }
+
+    /**
+     * Indica si el mensaje es el de "correo ya registrado".
+     * Las pantallas comparan con esto y no con un texto fijo, para que siga
+     * funcionando en los dos idiomas.
+     */
+    public static boolean esCorreoRegistrado(String mensaje) {
+        return mensaje != null && mensaje.equals(texto(R.string.error_correo_registrado));
     }
 
     /**
@@ -190,7 +212,7 @@ public final class ApiVecindex {
                 RespuestaLogin datos = respuesta.body();
                 if (datos == null || datos.getUsuario() == null
                         || datos.getToken() == null || datos.getToken().trim().isEmpty()) {
-                    callback.onError("El servidor no devolvió una sesión válida");
+                    callback.onError(texto(R.string.error_sesion_invalida));
                     return;
                 }
 
@@ -198,18 +220,18 @@ public final class ApiVecindex {
                 String rol = info.getRol() == null ? "" : info.getRol().trim().toLowerCase();
 
                 if ("administrador".equals(rol)) {
-                    callback.onError("Esta cuenta es de administrador; usa la versión web");
+                    callback.onError(texto(R.string.error_admin_web));
                     return;
                 }
                 if (info.getIdEstado() == null) {
-                    callback.onError("El servidor no devolvió una sesión válida");
+                    callback.onError(texto(R.string.error_sesion_invalida));
                     return;
                 }
 
                 Usuario usuario;
                 if ("habitante".equals(rol)) {
                     if (info.getIdHabitante() == null) {
-                        callback.onError("El servidor no devolvió una sesión válida");
+                        callback.onError(texto(R.string.error_sesion_invalida));
                         return;
                     }
                     Habitante habitante = new Habitante(info.getNombre(), info.getCorreo(),
@@ -222,7 +244,7 @@ public final class ApiVecindex {
                     usuario = habitante;
                 } else if ("representante".equals(rol)) {
                     if (info.getIdRepresentante() == null) {
-                        callback.onError("El servidor no devolvió una sesión válida");
+                        callback.onError(texto(R.string.error_sesion_invalida));
                         return;
                     }
                     Representante representante = new Representante(info.getNombre(), info.getCorreo(),
@@ -234,7 +256,7 @@ public final class ApiVecindex {
                     representante.setRol(rol);
                     usuario = representante;
                 } else {
-                    callback.onError("No se pudo identificar el tipo de cuenta");
+                    callback.onError(texto(R.string.error_tipo_cuenta));
                     return;
                 }
 
@@ -243,7 +265,7 @@ public final class ApiVecindex {
             }
             @Override
             public void onFailure(Call<RespuestaLogin> llamada, Throwable error){
-                callback.onError("No se pudo conectar con el servidor");
+                callback.onError(texto(R.string.error_sin_conexion));
             }
 
         });
@@ -269,19 +291,19 @@ public final class ApiVecindex {
                     return;
                 }
                 if (respuesta.code() == 409) {
-                    callback.onError("El correo ya está registrado");
+                    callback.onError(texto(R.string.error_correo_registrado));
                     return;
                 }
                 if (respuesta.code() == 400) {
-                    callback.onError(mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo"));
+                    callback.onError(mensajeDelApi(respuesta, texto(R.string.error_revisa_datos)));
                     return;
                 }
-                callback.onError("Ocurrió un error, intenta de nuevo");
+                callback.onError(texto(R.string.error_generico));
             }
 
             @Override
             public void onFailure(Call<RespuestaRegistro> call, Throwable error) {
-                callback.onError("No se pudo conectar con el servidor");
+                callback.onError(texto(R.string.error_sin_conexion));
             }
         });
         return llamada;
@@ -291,15 +313,15 @@ public final class ApiVecindex {
     private static String mensajeDeErrorPerfil(Response<?> respuesta) {
         switch (respuesta.code()) {
             case 400:
-                return mensajeDelApi(respuesta, "Revisa los datos e intenta de nuevo");
+                return mensajeDelApi(respuesta, texto(R.string.error_revisa_datos));
             case 403:
-                return mensajeDelApi(respuesta, "No tienes permiso para hacer esta acción");
+                return mensajeDelApi(respuesta, texto(R.string.error_sin_permiso_accion));
             case 404:
-                return mensajeDelApi(respuesta, "El usuario no existe");
+                return mensajeDelApi(respuesta, texto(R.string.error_usuario_no_existe));
             case 503:
-                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+                return texto(R.string.error_servidor_iniciando);
             default:
-                return "Ocurrió un error, intenta de nuevo";
+                return texto(R.string.error_generico);
         }
     }
 
@@ -307,15 +329,15 @@ public final class ApiVecindex {
     private static String mensajeDeErrorEliminarCuenta(Response<?> respuesta) {
         switch (respuesta.code()) {
             case 403:
-                return mensajeDelApi(respuesta, "No tienes permiso para esta acción");
+                return mensajeDelApi(respuesta, texto(R.string.error_sin_permiso_baja));
             case 404:
-                return mensajeDelApi(respuesta, "La cuenta ya no existe");
+                return mensajeDelApi(respuesta, texto(R.string.error_cuenta_no_existe));
             case 409:
-                return mensajeDelApi(respuesta, "No se puede eliminar la cuenta porque tiene información asociada");
+                return mensajeDelApi(respuesta, texto(R.string.error_cuenta_con_datos));
             case 503:
-                return "El servidor está iniciando, intenta de nuevo en unos segundos";
+                return texto(R.string.error_servidor_iniciando);
             default:
-                return "Ocurrió un error, intenta de nuevo";
+                return texto(R.string.error_generico);
         }
     }
 
@@ -331,7 +353,7 @@ public final class ApiVecindex {
             public void onResponse(Call<RespuestaPerfil> call, Response<RespuestaPerfil> respuesta) {
                 if (respuesta.code() == 401) {
                     Sesion.cerrar();
-                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    callback.onError(texto(R.string.error_sesion_vencida));
                     return;
                 }
                 if (!respuesta.isSuccessful()) {
@@ -342,13 +364,13 @@ public final class ApiVecindex {
                 Usuario actual = Sesion.getUsuario();
                 if (actual == null) {
                     Sesion.cerrar();
-                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    callback.onError(texto(R.string.error_sesion_vencida));
                     return;
                 }
 
                 RespuestaPerfil datos = respuesta.body();
                 if (datos == null) {
-                    callback.onError("Ocurrió un error, intenta de nuevo");
+                    callback.onError(texto(R.string.error_generico));
                     return;
                 }
 
@@ -361,7 +383,7 @@ public final class ApiVecindex {
 
             @Override
             public void onFailure(Call<RespuestaPerfil> call, Throwable error) {
-                callback.onError("No se pudo conectar con el servidor");
+                callback.onError(texto(R.string.error_sin_conexion));
             }
         });
         return llamada;
@@ -383,11 +405,11 @@ public final class ApiVecindex {
             public void onResponse(Call<RespuestaPerfil> call, Response<RespuestaPerfil> respuesta) {
                 if (respuesta.code() == 401) {
                     Sesion.cerrar();
-                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    callback.onError(texto(R.string.error_sesion_vencida));
                     return;
                 }
                 if (respuesta.code() == 409) {
-                    callback.onError("El correo ya está registrado");
+                    callback.onError(texto(R.string.error_correo_registrado));
                     return;
                 }
                 if (!respuesta.isSuccessful()) {
@@ -398,7 +420,7 @@ public final class ApiVecindex {
                 Usuario actual = Sesion.getUsuario();
                 if (actual == null) {
                     Sesion.cerrar();
-                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    callback.onError(texto(R.string.error_sesion_vencida));
                     return;
                 }
 
@@ -421,7 +443,7 @@ public final class ApiVecindex {
 
             @Override
             public void onFailure(Call<RespuestaPerfil> call, Throwable error) {
-                callback.onError("No se pudo conectar con el servidor");
+                callback.onError(texto(R.string.error_sin_conexion));
             }
         });
         return llamada;
@@ -456,7 +478,7 @@ public final class ApiVecindex {
             public void onResponse(Call<Void> call, Response<Void> respuesta) {
                 if(respuesta.code() == 401){
                     Sesion.cerrar();
-                    callback.onError("Tu sesión venció. Inicia sesión de nuevo.");
+                    callback.onError(texto(R.string.error_sesion_vencida));
                     return;
                 }
                 //como el isSuccessful solo entra en 200 a 299 cualquier otro error como 400, 403, 404,etc, entraran aqui
@@ -469,7 +491,7 @@ public final class ApiVecindex {
 
             @Override
             public void onFailure(Call<Void> call, Throwable error) {
-                callback.onError("No se pudo conectar con el servidor");
+                callback.onError(texto(R.string.error_sin_conexion));
             }
         });
         return llamada;

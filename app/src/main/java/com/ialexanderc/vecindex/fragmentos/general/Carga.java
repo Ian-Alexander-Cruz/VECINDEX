@@ -30,7 +30,7 @@ public class Carga extends Fragment {
         @Override public void run() {
             progreso = Math.min(100, progreso + 5 + random.nextInt(15));
             barra.setProgress(progreso);
-            texto.setText("Cargando datos... " + progreso + "%");
+            texto.setText(getString(R.string.cargando_datos_progreso, progreso));
             if (progreso < 100) {
                 handler.postDelayed(this, 150 + random.nextInt(250));
             } else {

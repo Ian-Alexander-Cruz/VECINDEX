@@ -279,4 +279,45 @@
     <string name="menu_cuenta">Account</string>
     <string name="menu_cerrar_sesion">Sign out</string>
 
+    <!-- Textos que salen desde el codigo Java -->
+    <string name="error_generico">Something went wrong, please try again</string>
+    <string name="error_sin_conexion">Could not connect to the server</string>
+    <string name="error_servidor_iniciando">The server is starting, please try again in a few seconds</string>
+    <string name="error_sesion_vencida">Your session expired. Please sign in again.</string>
+    <string name="error_tipo_cuenta">Could not identify the account type</string>
+    <string name="error_credenciales">Incorrect credentials</string>
+    <string name="error_sin_permiso_entrar">You do not have permission to sign in</string>
+    <string name="error_sesion_invalida">The server did not return a valid session</string>
+    <string name="error_admin_web">This is an administrator account; use the web version</string>
+    <string name="error_revisa_datos">Check your data and try again</string>
+    <string name="error_correo_registrado">That email is already registered</string>
+    <string name="error_sin_permiso_accion">You do not have permission to do this</string>
+    <string name="error_usuario_no_existe">The user does not exist</string>
+    <string name="error_sin_permiso_baja">You do not have permission for this action</string>
+    <string name="error_cuenta_no_existe">The account no longer exists</string>
+    <string name="error_cuenta_con_datos">The account cannot be deleted because it has associated information</string>
+    <string name="error_nombre">Use letters and spaces only (max. 30)</string>
+    <string name="error_correo">Enter a valid email</string>
+    <string name="error_contra_obligatoria">The password is required</string>
+    <string name="error_contra_espacios">The password cannot start or end with spaces</string>
+    <string name="error_contra_larga">The password cannot exceed %1$d characters</string>
+    <string name="error_contra_regla">The password must have at least 8 characters, one uppercase letter, one lowercase letter, one number and one symbol</string>
+    <string name="error_contra_repetir">Repeat your password</string>
+    <string name="error_contra_no_coincide">Passwords do not match</string>
+    <string name="estado_cargando">Loading...</string>
+    <string name="estado_guardando">Saving...</string>
+    <string name="estado_eliminando">Deleting...</string>
+    <string name="estado_registrando">Signing up...</string>
+    <string name="estado_iniciando_sesion">Signing in...</string>
+    <string name="rol_formato">Role: %1$s</string>
+    <string name="aviso_sin_cambios">There are no changes to save</string>
+    <string name="aviso_datos_actualizados">Data updated</string>
+    <string name="aviso_contra_actualizada">Password updated</string>
+    <string name="aviso_cuenta_creada">Account created. Please sign in.</string>
+    <string name="aviso_sesion_no_iniciada">Could not sign in</string>
+    <string name="eliminar_cuenta_mensaje">Your account will be deactivated and you will not be able to sign in with it again. This action cannot be undone.</string>
+    <string name="cancelar">Cancel</string>
+    <string name="editar_informacion">Edit information</string>
+    <string name="apoyar_formato">Support · %1$d</string>
+    <string name="cargando_datos_progreso">Loading data... %1$d%%</string>
 </resources>

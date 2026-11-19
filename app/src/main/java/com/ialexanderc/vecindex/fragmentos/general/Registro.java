@@ -17,6 +17,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 /**
@@ -34,7 +35,6 @@ import com.ialexanderc.vecindex.modelo.utilidades.Validador;
  *   - Las reglas de nombre, correo y contraseña: modelo/utilidades/Validador.java
  */
 public class Registro extends Fragment {
-    private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
     private RegistroViewModel modelo;
     private EditText etNombre;
     private EditText etCorreo;
@@ -92,16 +92,16 @@ public class Registro extends Fragment {
         boolean correoOk = Validador.correoValido(correo);
 
         // Devuelve el motivo exacto del problema, o null si la contraseña está bien.
-        String motivoContra = Validador.motivoContraInvalida(contra);
+        String motivoContra = Validador.motivoContraInvalida(requireContext(), contra);
         boolean contraOk = motivoContra == null;
 
         // Mismo estilo que arriba: guarda el motivo exacto, o null si está bien.
         // Se distingue entre "no escribió nada" y "escribió algo distinto".
         String motivoContraRepetida;
         if (contraRepetida.isEmpty()) {
-            motivoContraRepetida = "Repite tu contraseña";
+            motivoContraRepetida = getString(R.string.error_contra_repetir);
         } else if (!contra.equals(contraRepetida)) {
-            motivoContraRepetida = "Las contraseñas no coinciden";
+            motivoContraRepetida = getString(R.string.error_contra_no_coincide);
         } else {
             motivoContraRepetida = null;
         }
@@ -112,13 +112,13 @@ public class Registro extends Fragment {
         if (nombreOk) {
             limpiarError(etNombre, txtErrNombre);
         } else {
-            mostrarError(etNombre, txtErrNombre, "Usa solo letras y espacios (máx. 30)");
+            mostrarError(etNombre, txtErrNombre, getString(R.string.error_nombre));
         }
 
         if (correoOk) {
             limpiarError(etCorreo, txtErrCorreo);
         } else {
-            mostrarError(etCorreo, txtErrCorreo, "Ingresa un correo válido");
+            mostrarError(etCorreo, txtErrCorreo, getString(R.string.error_correo));
         }
 
         if (contraOk) {
@@ -161,7 +161,7 @@ public class Registro extends Fragment {
                 // si la pantalla se recrea.
                 modelo.consumirResultado();
                 // El registro no devuelve sesión: hay que iniciarla aparte.
-                Toast.makeText(requireContext(), "Cuenta creada. Inicia sesión.", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), getString(R.string.aviso_cuenta_creada), Toast.LENGTH_LONG).show();
                 NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
                 break;
 
@@ -186,7 +186,7 @@ public class Registro extends Fragment {
      * un Toast, para no culpar al correo de algo que no es su culpa.
      */
     private void mostrarErrorDelServidor(String mensaje) {
-        if (ERROR_CORREO_REGISTRADO.equals(mensaje)) {
+        if (ApiVecindex.esCorreoRegistrado(mensaje)) {
             mostrarError(etCorreo, txtErrCorreo, mensaje);
         } else {
             Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
@@ -210,7 +210,7 @@ public class Registro extends Fragment {
     // Bloquea el botón y cambia su texto mientras se espera al servidor.
     private void mostrarCargando(boolean cargando) {
         btnRegistro.setEnabled(!cargando);
-        btnRegistro.setText(cargando ? "Registrando..." : "Registrarse");
+        btnRegistro.setText(cargando ? getString(R.string.estado_registrando) : getString(R.string.registrarse));
     }
 
     // La vista se destruye antes que el fragmento. Soltar las referencias evita

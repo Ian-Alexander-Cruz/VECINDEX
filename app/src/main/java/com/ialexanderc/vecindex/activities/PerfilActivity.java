@@ -28,13 +28,6 @@ import retrofit2.Call;
 
 public class PerfilActivity extends AppCompatActivity {
 
-    // Mensajes de validación, en un solo lugar para no repetirlos.
-    private static final String ERROR_NOMBRE = "Usa solo letras y espacios (máx. 30)";
-    private static final String ERROR_CORREO = "Ingresa un correo válido";
-
-    // Texto exacto que manda ApiVecindex cuando el servidor responde 409.
-    private static final String ERROR_CORREO_REGISTRADO = "El correo ya está registrado";
-
     // Campos y textos del layout activity_perfil.xml.
     private EditText etNombre;
     private EditText etCorreo;
@@ -102,7 +95,7 @@ public class PerfilActivity extends AppCompatActivity {
 
         mostrarCargando(true);
         // Al abrir la pantalla no se está guardando nada, se está leyendo.
-        btnGuardar.setText("Cargando...");
+        btnGuardar.setText(getString(R.string.estado_cargando));
 
         llamada = ApiVecindex.obtenerPerfil(new ApiVecindex.Callback() {
 
@@ -115,7 +108,7 @@ public class PerfilActivity extends AppCompatActivity {
 
                 etNombre.setText(usuario.getNombre());
                 etCorreo.setText(usuario.getCorreo());
-                txtRol.setText("Rol: " + (usuario.getRol() != null ? usuario.getRol() : "—"));
+                txtRol.setText(getString(R.string.rol_formato, usuario.getRol() != null ? usuario.getRol() : "—"));
 
                 // Son datos recién traídos del servidor: nada que marcar como error.
                 marcar(etNombre, txtErrorNombre, true, null);
@@ -156,16 +149,16 @@ public class PerfilActivity extends AppCompatActivity {
 
         // Los dos campos se marcan o se limpian de una vez, para que el usuario
         // vea todo lo que tiene que corregir.
-        marcar(etNombre, txtErrorNombre, nombreOk, ERROR_NOMBRE);
-        marcar(etCorreo, txtErrorCorreo, correoOk, ERROR_CORREO);
+        marcar(etNombre, txtErrorNombre, nombreOk, getString(R.string.error_nombre));
+        marcar(etCorreo, txtErrorCorreo, correoOk, getString(R.string.error_correo));
 
         // Pero solo se avisa del primer problema, para no encimar dos Toast.
         if (!nombreOk) {
-            avisar(ERROR_NOMBRE);
+            avisar(getString(R.string.error_nombre));
             return;
         }
         if (!correoOk) {
-            avisar(ERROR_CORREO);
+            avisar(getString(R.string.error_correo));
             return;
         }
 
@@ -177,7 +170,7 @@ public class PerfilActivity extends AppCompatActivity {
 
         // Si no cambió nada, no tiene sentido molestar al servidor.
         if (nombre.equals(usuario.getNombre()) && correo.equals(usuario.getCorreo())) {
-            avisar("No hay cambios que guardar");
+            avisar(getString(R.string.aviso_sin_cambios));
             return;
         }
 
@@ -196,7 +189,7 @@ public class PerfilActivity extends AppCompatActivity {
                 // así se ve exactamente lo que quedó guardado.
                 etNombre.setText(actualizado.getNombre());
                 etCorreo.setText(actualizado.getCorreo());
-                avisar("Datos actualizados");
+                avisar(getString(R.string.aviso_datos_actualizados));
             }
 
             @Override
@@ -208,7 +201,7 @@ public class PerfilActivity extends AppCompatActivity {
                 avisar(mensaje);
 
                 // Este error sí es culpa de un campo concreto, así que también se marca.
-                if (ERROR_CORREO_REGISTRADO.equals(mensaje)) {
+                if (ApiVecindex.esCorreoRegistrado(mensaje)) {
                     marcar(etCorreo, txtErrorCorreo, false, mensaje);
                 }
 
@@ -228,11 +221,10 @@ public class PerfilActivity extends AppCompatActivity {
      */
     private void confirmarEliminar() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Eliminar cuenta")
-                .setMessage("Tu cuenta quedará dada de baja y no podrás volver a iniciar "
-                        + "sesión con ella. Esta acción no se puede deshacer.")
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Eliminar", (dialogo, opcion) -> eliminarCuenta())
+                .setTitle(getString(R.string.eliminar_cuenta))
+                .setMessage(getString(R.string.eliminar_cuenta_mensaje))
+                .setNegativeButton(getString(R.string.cancelar), null)
+                .setPositiveButton(getString(R.string.eliminar), (dialogo, opcion) -> eliminarCuenta())
                 .show();
     }
 
@@ -264,7 +256,7 @@ public class PerfilActivity extends AppCompatActivity {
             return;
         }
         mostrarCargando(true);
-        btnGuardar.setText("Eliminando...");
+        btnGuardar.setText(getString(R.string.estado_eliminando));
         ApiVecindex.Callback callback = new ApiVecindex.Callback() {
             @Override
             public void onExito(Usuario sinUsuario) {
@@ -293,7 +285,7 @@ public class PerfilActivity extends AppCompatActivity {
             llamada = ApiVecindex.eliminarCuentaRepresentante(callback);
         }else{
             mostrarCargando(false);
-            avisar("No se pudo identificar el tipo de cuenta");
+            avisar(getString(R.string.error_tipo_cuenta));
         }
     }
 
@@ -341,13 +333,13 @@ public class PerfilActivity extends AppCompatActivity {
         btnGuardar.setEnabled(!cargando);
         btnCambiarContra.setEnabled(!cargando);
         btnEliminar.setEnabled(!cargando);
-        btnGuardar.setText(cargando ? "Guardando..." : "Guardar cambios");
+        btnGuardar.setText(cargando ? getString(R.string.estado_guardando) : getString(R.string.guardar_cambios));
     }
 
     /** Muestra un mensaje corto en pantalla. */
     private void avisar(String mensaje) {
         Toast.makeText(this,
-                mensaje != null ? mensaje : "Ocurrió un error, intenta de nuevo",
+                mensaje != null ? mensaje : getString(R.string.error_generico),
                 Toast.LENGTH_LONG).show();
     }
 

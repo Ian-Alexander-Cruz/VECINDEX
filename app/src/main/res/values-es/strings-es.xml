@@ -280,4 +280,45 @@
     <string name="menu_cuenta">Cuenta</string>
     <string name="menu_cerrar_sesion">Cerrar Sesión</string>
 
+    <!-- Textos que salen desde el codigo Java -->
+    <string name="error_generico">Ocurrió un error, intenta de nuevo</string>
+    <string name="error_sin_conexion">No se pudo conectar con el servidor</string>
+    <string name="error_servidor_iniciando">El servidor está iniciando, intenta de nuevo en unos segundos</string>
+    <string name="error_sesion_vencida">Tu sesión venció. Inicia sesión de nuevo.</string>
+    <string name="error_tipo_cuenta">No se pudo identificar el tipo de cuenta</string>
+    <string name="error_credenciales">Credenciales incorrectas</string>
+    <string name="error_sin_permiso_entrar">No tienes permiso para entrar</string>
+    <string name="error_sesion_invalida">El servidor no devolvió una sesión válida</string>
+    <string name="error_admin_web">Esta cuenta es de administrador; usa la versión web</string>
+    <string name="error_revisa_datos">Revisa los datos e intenta de nuevo</string>
+    <string name="error_correo_registrado">El correo ya está registrado</string>
+    <string name="error_sin_permiso_accion">No tienes permiso para hacer esta acción</string>
+    <string name="error_usuario_no_existe">El usuario no existe</string>
+    <string name="error_sin_permiso_baja">No tienes permiso para esta acción</string>
+    <string name="error_cuenta_no_existe">La cuenta ya no existe</string>
+    <string name="error_cuenta_con_datos">No se puede eliminar la cuenta porque tiene información asociada</string>
+    <string name="error_nombre">Usa solo letras y espacios (máx. 30)</string>
+    <string name="error_correo">Ingresa un correo válido</string>
+    <string name="error_contra_obligatoria">La contraseña es obligatoria</string>
+    <string name="error_contra_espacios">La contraseña no puede empezar ni terminar con espacios</string>
+    <string name="error_contra_larga">La contraseña no puede exceder %1$d caracteres</string>
+    <string name="error_contra_regla">La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un símbolo</string>
+    <string name="error_contra_repetir">Repite tu contraseña</string>
+    <string name="error_contra_no_coincide">Las contraseñas no coinciden</string>
+    <string name="estado_cargando">Cargando...</string>
+    <string name="estado_guardando">Guardando...</string>
+    <string name="estado_eliminando">Eliminando...</string>
+    <string name="estado_registrando">Registrando...</string>
+    <string name="estado_iniciando_sesion">Iniciando sesión...</string>
+    <string name="rol_formato">Rol: %1$s</string>
+    <string name="aviso_sin_cambios">No hay cambios que guardar</string>
+    <string name="aviso_datos_actualizados">Datos actualizados</string>
+    <string name="aviso_contra_actualizada">Contraseña actualizada</string>
+    <string name="aviso_cuenta_creada">Cuenta creada. Inicia sesión.</string>
+    <string name="aviso_sesion_no_iniciada">No se pudo iniciar la sesión</string>
+    <string name="eliminar_cuenta_mensaje">Tu cuenta quedará dada de baja y no podrás volver a iniciar sesión con ella. Esta acción no se puede deshacer.</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="editar_informacion">Editar información</string>
+    <string name="apoyar_formato">Apoyar · %1$d</string>
+    <string name="cargando_datos_progreso">Cargando datos... %1$d%%</string>
 </resources>
