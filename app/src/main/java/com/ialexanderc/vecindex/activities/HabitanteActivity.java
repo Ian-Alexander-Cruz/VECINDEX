@@ -24,6 +24,8 @@ import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
@@ -32,10 +34,15 @@ import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import java.util.Arrays;
 
+import retrofit2.Call;
+
 public class HabitanteActivity extends AppCompatActivity {
 
     // Menú lateral: se guarda para poder refrescar su encabezado al volver de "Mi perfil".
     private NavigationView navegacion;
+
+    // La petición del perfil, para cancelarla si se cierra la pantalla.
+    private Call<?> llamadaPerfil;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -129,95 +136,64 @@ public class HabitanteActivity extends AppCompatActivity {
     }
 
     /**
-     * INSTRUCCIONES (miércoles 18) — CON COMUNIDAD REAL (HABITANTE)
-     * ==================================================================
-     * Hoy conComunidad arranca siempre en false y solo cambiaba con el
-     * botón falso de "unirse con código". Eso ya se quitó.
+     * Pregunta al servidor si el habitante ya pertenece a alguna comunidad.
      *
-     * Este método debe averiguar, al abrir la Activity, si el habitante
-     * ya pertenece a una comunidad. Así el valor sobrevive a cerrar y
-     * abrir la app (Sesion no guarda la comunidad en SQLite).
-     *
-     * El endpoint YA EXISTE y responde 401 sin token:
-     *   GET /api/habitante/perfil
-     * Devuelve, entre otras cosas:
-     *   "membresias": [ { "id_comunidad", "nombre", "estado", ... } ]
-     *
-     * Lo que ya está resuelto:
-     *   - El observador de vm.getConComunidad() cambia las páginas y la
-     *     barra inferior. No hay que tocar nada de eso.
-     *
-     * Lo que falta: los PASOS 1 a 4.
-     * ==================================================================
+     * Se hace al abrir la Activity porque Sesion no guarda la comunidad en
+     * SQLite: solo guarda el usuario y el token. Así el dato siempre está
+     * actualizado aunque lo hayan aceptado desde otro lado.
      */
     private void cargarComunidad(HabitanteViewModel vm) {
-        /*
-         * PASO 1 — Dependencia del compañero.
-         *
-         * El compañero va a agregar a ApiVecindex:
-         *   Call<?> obtenerPerfilHabitante(CallbackPerfil cb)
-         * con un DTO anidado que incluya:
-         *   List<Membresia> membresias;
-         *   class Membresia { int id_comunidad; String nombre; String estado; }
-         *
-         * TODO: confirmar con el compañero el nombre exacto del callback
-         * y de los getters antes de escribir el PASO 2.
-         */
+        llamadaPerfil = ApiVecindex.obtenerPerfilHabitante(new ApiVecindex.CallbackPerfilHabitante() {
 
-        /*
-         * PASO 2 — Pedir el perfil.
-         *
-         * Ejemplo (NO descomentar hasta que el método exista):
-         *
-         * ApiVecindex.obtenerPerfilHabitante(new ApiVecindex.CallbackPerfil() {
-         *     @Override public void onExito(ApiVecindex.RespuestaPerfilHabitante datos) {
-         *         boolean pertenece = false;
-         *         if (datos != null && datos.getMembresias() != null) {
-         *             for (ApiVecindex.Membresia m : datos.getMembresias()) {
-         *                 if ("NORMAL".equalsIgnoreCase(m.getEstado())) {
-         *                     pertenece = true;
-         *                     break;
-         *                 }
-         *             }
-         *         }
-         *         vm.setConComunidad(pertenece);
-         *     }
-         *     @Override public void onError(String mensaje) {
-         *         // PASO 4
-         *     }
-         * });
-         *
-         * TODO: implementar cuando exista obtenerPerfilHabitante().
-         */
+            @Override
+            public void onExito(ApiVecindex.RespuestaPerfilHabitante datos) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
 
-        /*
-         * PASO 3 — Llenar también el modelo Usuario.
-         *
-         * Usuario ya tiene comunidad y getComunidad()/setComunidad(),
-         * pero hoy nadie los llena. Cuando llegue la comunidad del perfil,
-         * guárdala en el usuario de la sesión:
-         *
-         *   Usuario actual = Sesion.getUsuario();
-         *   if (actual != null) actual.setComunidad(comunidad);
-         *
-         * (El campo no se guarda en SQLite, por eso se vuelve a pedir cada
-         * vez que se abre la Activity. Es correcto.)
-         *
-         * TODO: implementar junto con el PASO 2.
-         */
+                // Un habitante puede tener solicitudes en otros estados, así que
+                // solo cuenta la membresía que ya está aceptada.
+                ApiVecindex.Membresia aceptada = null;
+                if (datos.getMembresias() != null) {
+                    for (ApiVecindex.Membresia membresia : datos.getMembresias()) {
+                        if ("NORMAL".equalsIgnoreCase(membresia.getEstado())) {
+                            aceptada = membresia;
+                            break;
+                        }
+                    }
+                }
 
-        /*
-         * PASO 4 — Si falla la llamada.
-         *
-         * - No cambies conComunidad: déjalo en false para que la pantalla
-         *   "sin comunidad" siga funcionando.
-         * - No muestres un diálogo que bloquee la app por un fallo de red.
-         * - ApiVecindex ya cierra la sesión cuando el API responde 401;
-         *   si el mensaje es el de sesión vencida, manda al usuario a
-         *   Acceso con irAActivityIzquierda(this, Acceso.class, true).
-         *
-         * TODO: implementar el manejo del error.
-         */
+                // Se guarda también en el usuario de la sesión, para que las demás
+                // pantallas sepan en qué comunidad está sin volver a preguntar.
+                Usuario actual = Sesion.getUsuario();
+                if (actual != null) {
+                    actual.setComunidad(aceptada == null
+                            ? null
+                            : new Comunidad(aceptada.getIdComunidad(), aceptada.getNombre(),
+                            null, null, null, null));
+                }
+
+                // Esto es lo que cambia las páginas y la barra inferior.
+                vm.setConComunidad(aceptada != null);
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
+                // ApiVecindex cierra la sesión cuando el servidor responde 401.
+                if (!Sesion.haySesion()) {
+                    irAActivityIzquierda(HabitanteActivity.this, Acceso.class, true);
+                    return;
+                }
+
+                // Cualquier otro fallo, por ejemplo quedarse sin internet, no
+                // bloquea la app: se queda la pantalla "sin comunidad", que es
+                // la que ya estaba puesta.
+            }
+        });
     }
 
     // Se ejecuta cada vez que la pantalla vuelve al frente, por ejemplo al salir de "Mi perfil".
@@ -247,6 +223,18 @@ public class HabitanteActivity extends AppCompatActivity {
         }
         if (correo != null) {
             correo.setText(usuario.getCorreo());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        // Si se cierra la pantalla con la petición en camino, se cancela para
+        // que la respuesta no intente tocar una Activity que ya no existe.
+        if (llamadaPerfil != null) {
+            llamadaPerfil.cancel();
+            llamadaPerfil = null;
         }
     }
 }

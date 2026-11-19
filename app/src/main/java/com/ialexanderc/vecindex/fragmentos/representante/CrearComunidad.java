@@ -1,5 +1,7 @@
 package com.ialexanderc.vecindex.fragmentos.representante;
 
+import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
+
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -13,24 +15,28 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.activities.Acceso;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
+import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
+
+import retrofit2.Call;
 
 /**
  * Diálogo para crear una comunidad. Lo ve el representante mientras todavía
  * no tiene una.
  *
- * Reglas (InIA/validaciones.md y docs/db.md):
+ * Reglas:
  *   - Un representante tiene UNA sola comunidad. Si ya tiene, el API responde
  *     409 y el mensaje se muestra sin cerrar el diálogo.
  *   - nombre: obligatorio, máximo 50 caracteres.
  *   - descripcion y ubicacion: obligatorias.
  *   - maximo_habitantes: entero entre 1 y 200.
  *   - La foto no va hoy: POST /api/comunidad es JSON.
- *
- * PENDIENTE: los PASOS 3, 4 y 5 (llamar al API, mostrar sus errores y avisar
- * a la Activity), que esperan a que exista crearComunidad() en ApiVecindex.
  */
 public class CrearComunidad extends DialogFragment {
 
@@ -47,6 +53,9 @@ public class CrearComunidad extends DialogFragment {
     private EditText etMaximo;
     private MaterialButton btnCrear;
     private Button btnCerrar;
+
+    // La petición en curso, para cancelarla si se cierra el diálogo.
+    private Call<?> llamada;
 
     public CrearComunidad() {
     }
@@ -71,8 +80,6 @@ public class CrearComunidad extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Se buscan una sola vez y se guardan: más adelante hacen falta también
-        // dentro de la respuesta del servidor.
         etNombre = view.findViewById(R.id.et_nombre_comunidad);
         etDescripcion = view.findViewById(R.id.et_descripcion_comunidad);
         etUbicacion = view.findViewById(R.id.et_ubicacion_comunidad);
@@ -103,15 +110,11 @@ public class CrearComunidad extends DialogFragment {
         }
 
         // PASO 2 — Validar antes de molestar al servidor.
-        // El XML ya limita el nombre a 50 caracteres, pero se comprueba igual:
-        // la regla vive aquí, no en el diseño de la pantalla.
         boolean nombreOk = !nombre.isEmpty() && nombre.length() <= NOMBRE_MAX;
         boolean descripcionOk = !descripcion.isEmpty();
         boolean ubicacionOk = !ubicacion.isEmpty();
         boolean maximoOk = maximo >= HABITANTES_MIN && maximo <= HABITANTES_MAX;
 
-        // Los cuatro se marcan de una vez, para que el usuario vea todo lo que
-        // tiene que corregir en lugar de ir descubriéndolo de uno en uno.
         marcar(etNombre, nombreOk, getString(R.string.error_comunidad_nombre));
         marcar(etDescripcion, descripcionOk, getString(R.string.error_comunidad_descripcion));
         marcar(etUbicacion, ubicacionOk, getString(R.string.error_comunidad_ubicacion));
@@ -119,8 +122,7 @@ public class CrearComunidad extends DialogFragment {
                 getString(R.string.error_comunidad_maximo, HABITANTES_MIN, HABITANTES_MAX));
 
         if (!nombreOk || !descripcionOk || !ubicacionOk || !maximoOk) {
-            // El primer campo con problema se lleva el cursor, así el usuario no
-            // tiene que buscar dónde está el error en un diálogo con scroll.
+            // El primer campo con problema se lleva el cursor.
             if (!nombreOk) {
                 etNombre.requestFocus();
             } else if (!descripcionOk) {
@@ -133,20 +135,54 @@ public class CrearComunidad extends DialogFragment {
             return;
         }
 
-        // PASO 3, 4 y 5 — pendientes hasta que exista ApiVecindex.crearComunidad().
-        // Este aviso es temporal y se borra al conectar el servidor; sirve para
-        // comprobar que la validación deja pasar los datos correctos.
-        Toast.makeText(requireContext(), "Pendiente: conectar con el servidor",
-                Toast.LENGTH_SHORT).show();
+        // PASO 3 — Mandar la comunidad al servidor.
+        mostrarCargando(true);
+        llamada = ApiVecindex.crearComunidad(nombre, descripcion, ubicacion, maximo,
+                new ApiVecindex.CallbackSimple() {
+
+                    // Esta ruta devuelve solo un mensaje, no un usuario, por eso
+                    // usa CallbackSimple en lugar del Callback de siempre.
+                    @Override
+                    public void onExito(String mensajeDelServidor) {
+                        if (btnCrear == null) {
+                            return;
+                        }
+                        // PASO 5 — Avisar a la Activity. Ella sola cambia las
+                        // páginas y la barra inferior porque observa este valor.
+                        new ViewModelProvider(requireActivity())
+                                .get(RepresentanteViewModel.class)
+                                .setConComunidad(true);
+
+                        Toast.makeText(requireContext(), R.string.aviso_comunidad_creada,
+                                Toast.LENGTH_LONG).show();
+                        dismiss();
+                    }
+
+                    // PASO 4 — Errores. El diálogo NO se cierra: así el usuario
+                    // puede corregir y reintentar sin volver a escribirlo todo.
+                    @Override
+                    public void onError(String mensaje) {
+                        if (btnCrear == null) {
+                            return;
+                        }
+                        mostrarCargando(false);
+                        Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
+
+                        // ApiVecindex cierra la sesión cuando el servidor da 401.
+                        if (!Sesion.haySesion()) {
+                            dismiss();
+                            irAActivityIzquierda(requireActivity(), Acceso.class, true);
+                        }
+                    }
+                });
     }
 
     /**
      * Marca un campo como correcto o como erróneo.
      *
-     * setError muestra el globito con el mensaje, que es lo que piden las
-     * instrucciones porque este diálogo no tiene TextView de error. El fondo
-     * rojo se cambia además para que se vea igual que en el login, el registro
-     * y el perfil.
+     * setError muestra el globito con el mensaje, porque este diálogo no tiene
+     * TextView de error. El fondo rojo se cambia además para que se vea igual
+     * que en el login, el registro y el perfil.
      */
     private void marcar(EditText campo, boolean correcto, String mensaje) {
         if (correcto) {
@@ -158,14 +194,29 @@ public class CrearComunidad extends DialogFragment {
         }
     }
 
+    /** Bloquea el diálogo mientras se espera al servidor. */
+    private void mostrarCargando(boolean cargando) {
+        btnCrear.setEnabled(!cargando);
+        btnCerrar.setEnabled(!cargando);
+        btnCrear.setText(cargando
+                ? getString(R.string.estado_creando)
+                : getString(R.string.crear_comunidad));
+        // Mientras carga no se puede cerrar tocando fuera ni con el botón atrás.
+        setCancelable(!cargando);
+    }
+
     @Override
     public void onDestroyView() {
-        super.onDestroyView();
+        if (llamada != null) {
+            llamada.cancel();
+            llamada = null;
+        }
         etNombre = null;
         etDescripcion = null;
         etUbicacion = null;
         etMaximo = null;
         btnCrear = null;
         btnCerrar = null;
+        super.onDestroyView();
     }
 }

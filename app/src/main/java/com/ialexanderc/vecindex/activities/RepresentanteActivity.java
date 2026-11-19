@@ -24,6 +24,8 @@ import com.ialexanderc.vecindex.fragmentos.representante.InicioRep;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
@@ -32,10 +34,15 @@ import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.Arrays;
 
+import retrofit2.Call;
+
 public class RepresentanteActivity extends AppCompatActivity {
 
     // Menú lateral: se guarda para poder refrescar su encabezado al volver de "Mi perfil".
     private NavigationView navegacion;
+
+    // La petición del perfil, para cancelarla si se cierra la pantalla.
+    private Call<?> llamadaPerfil;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,15 +80,15 @@ public class RepresentanteActivity extends AppCompatActivity {
                         this,
                         con
                                 ? Arrays.asList(
-                                        InicioRep::new,
-                                        Chat::new,
-                                        Mapa::new,
-                                        Eventos::new
+                                InicioRep::new,
+                                Chat::new,
+                                Mapa::new,
+                                Eventos::new
 
                         )
                                 : Arrays.asList(
-                                        InicioRepNC::new,
-                                        Ayuda::new
+                                InicioRepNC::new,
+                                Ayuda::new
                         )
                 ));
 
@@ -136,88 +143,51 @@ public class RepresentanteActivity extends AppCompatActivity {
     }
 
     /**
-     * INSTRUCCIONES (miércoles 18) — CON COMUNIDAD REAL (REPRESENTANTE)
-     * ==================================================================
-     * Hoy conComunidad arranca siempre en false y solo cambiaba con el
-     * botón falso de "unirse con código". Eso ya se quitó.
+     * Pregunta al servidor si el representante ya creó su comunidad.
      *
-     * Este método debe averiguar, al abrir la Activity, si el
-     * representante ya creó su comunidad. Así el valor sobrevive a
-     * cerrar y abrir la app (Sesion no guarda la comunidad en SQLite).
-     *
-     * El endpoint YA EXISTE y responde 401 sin token:
-     *   GET /api/representante/perfil
-     * Devuelve, entre otras cosas:
-     *   "comunidad": null   o   { "id_comunidad", "nombre", ... }
-     *
-     * Lo que ya está resuelto:
-     *   - El observador de vm.getConComunidad() cambia las páginas y la
-     *     barra inferior. No hay que tocar nada de eso.
-     *
-     * Lo que falta: los PASOS 1 a 4.
-     * ==================================================================
+     * Se hace al abrir la Activity porque Sesion no guarda la comunidad en
+     * SQLite. Cuando la comunidad se crea desde el diálogo CrearComunidad no
+     * hace falta volver a llamar aquí: ese diálogo avisa al mismo ViewModel.
      */
     private void cargarComunidad(RepresentanteViewModel vm) {
-        /*
-         * PASO 1 — Dependencia del compañero.
-         *
-         * El compañero va a agregar a ApiVecindex:
-         *   Call<?> obtenerPerfilRepresentante(CallbackPerfil cb)
-         * con un DTO anidado que incluya:
-         *   ComunidadDto comunidad;
-         *
-         * TODO: confirmar con el compañero el nombre exacto del callback
-         * y de los getters antes de escribir el PASO 2.
-         */
+        llamadaPerfil = ApiVecindex.obtenerPerfilRepresentante(new ApiVecindex.CallbackPerfilRepresentante() {
 
-        /*
-         * PASO 2 — Pedir el perfil.
-         *
-         * Ejemplo (NO descomentar hasta que el método exista):
-         *
-         * ApiVecindex.obtenerPerfilRepresentante(new ApiVecindex.CallbackPerfil() {
-         *     @Override public void onExito(ApiVecindex.RespuestaPerfilRepresentante datos) {
-         *         boolean tiene = datos != null && datos.getComunidad() != null;
-         *         vm.setConComunidad(tiene);
-         *     }
-         *     @Override public void onError(String mensaje) {
-         *         // PASO 4
-         *     }
-         * });
-         *
-         * TODO: implementar cuando exista obtenerPerfilRepresentante().
-         */
+            @Override
+            public void onExito(ApiVecindex.RespuestaPerfilRepresentante datos) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
 
-        /*
-         * PASO 3 — Llenar también el modelo Usuario.
-         *
-         * Usuario ya tiene comunidad y getComunidad()/setComunidad(),
-         * pero hoy nadie los llena:
-         *
-         *   Usuario actual = Sesion.getUsuario();
-         *   if (actual != null) actual.setComunidad(comunidad);
-         *
-         * TODO: implementar junto con el PASO 2.
-         */
+                // El API manda la comunidad en null cuando todavía no tiene una.
+                ApiVecindex.ComunidadDto dto = datos.getComunidad();
 
-        /*
-         * PASO 4 — Si falla la llamada.
-         *
-         * - No cambies conComunidad: déjalo en false para que la pantalla
-         *   "sin comunidad" (con el botón Crear comunidad) siga funcionando.
-         * - No bloquees la app por un fallo de red.
-         * - ApiVecindex ya cierra la sesión cuando el API responde 401;
-         *   si el mensaje es el de sesión vencida, manda al usuario a
-         *   Acceso con irAActivityIzquierda(this, Acceso.class, true).
-         *
-         * TODO: implementar el manejo del error.
-         */
+                Usuario actual = Sesion.getUsuario();
+                if (actual != null) {
+                    actual.setComunidad(dto == null
+                            ? null
+                            : new Comunidad(dto.getIdComunidad(), dto.getNombre(),
+                            dto.getDescripcion(), null, dto.getUbicacion(), null));
+                }
 
-        /*
-         * NOTA — Cuando se cree la comunidad desde CrearComunidad, NO hay
-         * que volver a llamar a este método: CrearComunidad ya hace
-         * vm.setConComunidad(true) usando el mismo ViewModel de la Activity.
-         */
+                vm.setConComunidad(dto != null);
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
+                // ApiVecindex cierra la sesión cuando el servidor responde 401.
+                if (!Sesion.haySesion()) {
+                    irAActivityIzquierda(RepresentanteActivity.this, Acceso.class, true);
+                    return;
+                }
+
+                // Sin internet se queda la pantalla "sin comunidad", que es la
+                // que trae el botón de crear. La app sigue usable.
+            }
+        });
     }
 
     // Se ejecuta cada vez que la pantalla vuelve al frente, por ejemplo al salir de "Mi perfil".
@@ -247,6 +217,18 @@ public class RepresentanteActivity extends AppCompatActivity {
         }
         if (correo != null) {
             correo.setText(usuario.getCorreo());
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        // Si se cierra la pantalla con la petición en camino, se cancela para
+        // que la respuesta no intente tocar una Activity que ya no existe.
+        if (llamadaPerfil != null) {
+            llamadaPerfil.cancel();
+            llamadaPerfil = null;
         }
     }
 }

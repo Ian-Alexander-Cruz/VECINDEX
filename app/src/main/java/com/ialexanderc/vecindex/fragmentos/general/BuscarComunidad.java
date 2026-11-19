@@ -1,5 +1,7 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
+import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,9 +21,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.activities.Acceso;
+import com.ialexanderc.vecindex.modelo.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.utilidades.ItemLista;
 import com.ialexanderc.vecindex.modelo.utilidades.ItemsAdapter;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +42,8 @@ import retrofit2.Call;
  *   ItemsAdapter -> el adaptador genérico
  *   ItemLista    -> la interfaz que las une
  *
- * PENDIENTE: el PASO 2 (buscar de verdad contra el API) y el PASO 6 (el botón
- * de solicitud), que esperan a las rutas del compañero.
+ * PENDIENTE: el botón "Solicitud para unirse", que espera la ruta
+ * POST /api/comunidad/solicitud.
  */
 public class BuscarComunidad extends DialogFragment {
 
@@ -68,7 +73,7 @@ public class BuscarComunidad extends DialogFragment {
         etBuscar = view.findViewById(R.id.et_buscar_comunidad);
         btnBuscar = view.findViewById(R.id.btn_buscar_confirmar);
 
-        // PASO 1 — El XML no trae app:layoutManager, así que se pone aquí.
+        // El XML no trae app:layoutManager, así que se pone aquí.
         lista.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new ItemsAdapter(comunidades);
         lista.setAdapter(adapter);
@@ -86,8 +91,8 @@ public class BuscarComunidad extends DialogFragment {
             return false;
         });
 
-        // PASO 3 — Al abrir todavía no hay nada, así que se muestra el aviso
-        // de "no se encontraron comunidades" en lugar de una lista en blanco.
+        // Al abrir todavía no hay nada, así que se muestra el aviso en lugar
+        // de una lista en blanco.
         mostrarResultados();
     }
 
@@ -99,55 +104,67 @@ public class BuscarComunidad extends DialogFragment {
             return;
         }
 
-        // PASO 2 — PENDIENTE. Aquí irá:
-        //   llamada = ApiVecindex.listarComunidades(nombre, callback);
-        // y dentro del onExito se convierte cada ComunidadDto en una Comunidad,
-        // exactamente como se hace abajo con los datos de prueba.
-        comunidades.clear();
-        comunidades.addAll(buscarDePrueba(nombre));
-        adapter.notifyDataSetChanged();
-        mostrarResultados();
-    }
+        mostrarCargando(true);
+        llamada = ApiVecindex.listarComunidades(nombre, new ApiVecindex.CallbackComunidades() {
 
-    /**
-     * TEMPORAL — datos inventados mientras no existe listarComunidades().
-     *
-     * Sirven para comprobar hoy que la lista, el estado vacío y el detalle
-     * funcionan. Filtra por el texto escrito, así también se puede probar el
-     * caso de que no haya resultados: busca "El Rosario" y aparece una; busca
-     * "zzz" y aparece el aviso de que no se encontró nada.
-     *
-     * BORRAR este método completo al conectar el PASO 2.
-     */
-    private List<Comunidad> buscarDePrueba(String texto) {
-        List<Comunidad> todas = new ArrayList<>();
-        todas.add(new Comunidad(1, "Unidad El Rosario",
-                "Unidad habitacional con cuatro edificios y área verde",
-                getString(R.string.integrante_formato, 12, 50),
-                "Av. El Rosario 200", this::mostrarDetalle));
-        todas.add(new Comunidad(2, "Conjunto Azcapotzalco",
-                "Conjunto de tres torres cerca del metro",
-                getString(R.string.integrante_formato, 48, 50),
-                "Calle Hidalgo 15", this::mostrarDetalle));
+            @Override
+            public void onExito(List<ApiVecindex.ComunidadDto> datos) {
+                // Si el diálogo ya se cerró, no hay dónde pintar nada.
+                if (lista == null) {
+                    return;
+                }
+                mostrarCargando(false);
 
-        List<Comunidad> encontradas = new ArrayList<>();
-        for (Comunidad comunidad : todas) {
-            if (comunidad.getNombre().toLowerCase().contains(texto.toLowerCase())) {
-                encontradas.add(comunidad);
+                comunidades.clear();
+                for (ApiVecindex.ComunidadDto dto : datos) {
+                    comunidades.add(convertir(dto));
+                }
+                adapter.notifyDataSetChanged();
+
+                // Una lista vacía es una respuesta válida: significa que no
+                // hay ninguna comunidad con ese nombre.
+                mostrarResultados();
             }
-        }
-        return encontradas;
+
+            @Override
+            public void onError(String mensaje) {
+                if (lista == null) {
+                    return;
+                }
+                mostrarCargando(false);
+                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
+
+                if (!Sesion.haySesion()) {
+                    dismiss();
+                    irAActivityIzquierda(requireActivity(), Acceso.class, true);
+                }
+            }
+        });
     }
 
     /**
-     * PASO 5 — Detalle de una comunidad.
+     * Convierte lo que manda el servidor en una tarjeta de la lista.
+     *
+     * El "alAbrir" que recibe es lo que hace que al tocar la tarjeta se abra
+     * el detalle, igual que en Evento.
+     */
+    private Comunidad convertir(ApiVecindex.ComunidadDto dto) {
+        // integrantes es Integer y puede venir nulo: el API no lo manda en
+        // todas las rutas. Si falta, se muestra 0 en lugar de reventar.
+        int cuantos = dto.getIntegrantes() != null ? dto.getIntegrantes() : 0;
+        String integrantes = getString(R.string.integrante_formato, cuantos, dto.getMaximoHabitantes());
+
+        return new Comunidad(dto.getIdComunidad(), dto.getNombre(), dto.getDescripcion(),
+                integrantes, dto.getUbicacion(), this::mostrarDetalle);
+    }
+
+    /**
+     * Detalle de una comunidad.
      *
      * No es una pantalla nueva: es un diálogo de Material con los datos que
-     * ya traía la tarjeta. Se abre porque cada Comunidad recibe este método
-     * como su "alAbrir", igual que hace Evento.
+     * ya traía la tarjeta.
      */
     private void mostrarDetalle(Comunidad comunidad) {
-        // Si el diálogo se cerró mientras tanto, no hay dónde mostrar nada.
         if (lista == null) {
             return;
         }
@@ -171,7 +188,7 @@ public class BuscarComunidad extends DialogFragment {
                 .setMessage(mensaje.toString())
                 .setNegativeButton(R.string.cerrar, null)
                 .setPositiveButton(R.string.solicitud_para_unirse, (d, boton) -> {
-                    // PASO 6 (mañana): POST /api/comunidad/solicitud con
+                    // MAÑANA: POST /api/comunidad/solicitud con
                     // comunidad.getIdComunidad().
                 })
                 .show();
@@ -190,6 +207,14 @@ public class BuscarComunidad extends DialogFragment {
             lista.setVisibility(View.VISIBLE);
             sinResultados.setVisibility(View.GONE);
         }
+    }
+
+    /** Bloquea el botón mientras se espera al servidor. */
+    private void mostrarCargando(boolean cargando) {
+        btnBuscar.setEnabled(!cargando);
+        btnBuscar.setText(cargando
+                ? getString(R.string.estado_cargando)
+                : getString(R.string.buscar));
     }
 
     @Override
