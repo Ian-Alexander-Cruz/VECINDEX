@@ -39,6 +39,14 @@ public class Evento implements ItemLista {
         ((TextView) v.findViewById(R.id.txt_evt_fecha)).setText(fecha);
         ((TextView) v.findViewById(R.id.txt_evt_desc)).setText(descripcion);
         v.findViewById(R.id.txt_evt_chat).setVisibility(tieneChat ? View.VISIBLE : View.GONE);
-        v.setOnClickListener(x -> alAbrir.accept(this));
+
+        // El RecyclerView reutiliza las tarjetas, así que si este evento no
+        // tiene nada que hacer al tocarlo hay que quitar el clic que le quedó
+        // de la tarjeta anterior. Si no, se abriría el detalle equivocado.
+        if (alAbrir != null) {
+            v.setOnClickListener(x -> alAbrir.accept(this));
+        } else {
+            v.setOnClickListener(null);
+        }
     }
 }
