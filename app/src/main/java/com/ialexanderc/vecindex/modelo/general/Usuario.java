@@ -1,63 +1,27 @@
 package com.ialexanderc.vecindex.modelo.general;
 
+import java.util.Date;
+
 public abstract class Usuario {
-    String nombre;
+    int id_usuario;
+    int id_rol;
     String correo;
-    String contra;
-    Configuracion config;
+    String nombre;
+    Date fecha_registro;
+    String contrasena;
 
-    Comunidad comunidad;
-
-    public Usuario() {
-
-    }
-
-    public Usuario(String nombre, String correo, String contra, Configuracion config, Comunidad comunidad) {
-        this.nombre = nombre;
+    public Usuario(int id_usuario, int id_rol, String correo, String nombre, Date fecha_registro, String contrasena) {
+        this.id_usuario = id_usuario;
+        this.id_rol = id_rol;
         this.correo = correo;
-        this.contra = contra;
-        this.config = config;
-        this.comunidad = comunidad;
-    }
-
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
         this.nombre = nombre;
+        this.fecha_registro = fecha_registro;
+        this.contrasena = contrasena;
     }
 
-    public String getCorreo() {
-        return correo;
-    }
-
-    public void setCorreo(String correo) {
+    public Usuario(String correo, String nombre, String contrasena) {
         this.correo = correo;
-    }
-
-    public String getContra() {
-        return contra;
-    }
-
-    public void setContra(String contra) {
-        this.contra = contra;
-    }
-
-    public Configuracion getConfig() {
-        return config;
-    }
-
-    public void setConfig(Configuracion config) {
-        this.config = config;
-    }
-
-    public Comunidad getComunidad() {
-        return comunidad;
-    }
-
-    public void setComunidad(Comunidad comunidad) {
-        this.comunidad = comunidad;
+        this.nombre = nombre;
+        this.contrasena = contrasena;
     }
 }
