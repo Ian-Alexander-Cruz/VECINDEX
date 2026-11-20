@@ -4,6 +4,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -43,7 +45,7 @@ public class Habitante extends Usuario {
         api.registrar(habitante).enqueue(new Callback<>() {
 
             @Override
-            public void onResponse(Call<Habitante> call, Response<Habitante> response) {
+            public void onResponse(@NonNull Call<Habitante> call, @NonNull Response<Habitante> response) {
                 Gson gson = new Gson();
                 if(response.isSuccessful() && response.body() != null){
                     Log.d("VECINDEX", "Respuesta: " + gson.toJson(response.body()));
@@ -64,7 +66,7 @@ public class Habitante extends Usuario {
             }
 
             @Override
-            public void onFailure(Call<Habitante> call, Throwable throwable) {
+            public void onFailure(@NonNull Call<Habitante> call, @NonNull Throwable throwable) {
                 Log.e("VECINDEX", "Error de red", throwable);
                 Toast.makeText(view.getContext(), "Error de red", Toast.LENGTH_LONG).show();
             }
