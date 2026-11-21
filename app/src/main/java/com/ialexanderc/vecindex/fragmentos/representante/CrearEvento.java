@@ -39,13 +39,18 @@ import retrofit2.Call;
  *
  * <pre>
  * GET  /api/evento/tipos  -> 200 [ { "id_tipo_evento": 1, "nombre": "Evento de caridad" }, ... ]
- * POST /api/evento        -> 201 { "mensaje": "Evento creado" }
- *                           400/409 -> { "error": "..." }
+ * POST /api/evento        -> 201 { "id_evento": 12, "titulo": "...", ... }   (el evento creado)
+ *                           400/404/409 -> { "error": "..." }
  * </pre>
  *
  * <p>Reglas del servidor ({@code InIA/validaciones.md}): título obligatorio de
  * hasta <b>150</b> caracteres, {@code idTipoEvento} obligatorio, fecha válida y
  * descripción opcional de hasta <b>1000</b>.</p>
+ *
+ * <p>Dos cosas que hace el servidor y conviene saber: el evento se guarda en la
+ * comunidad del representante, así que esa comunidad tiene que estar aprobada
+ * (si no, responde 404 o 409); y {@code tiene_chat} todavía no se guarda en el
+ * {@code POST}, por eso el switch de chat aún no tiene efecto.</p>
  *
  * <p>Y en {@code ApiVecindex}, copiando el patrón de {@code crearComunidad}:</p>
  * <ul>
@@ -230,6 +235,7 @@ public class CrearEvento extends DialogFragment {
      * <p>PASO 5 — Si todo pasa, mandar el evento:</p>
      *
      * <pre>
+     * botonCrear.setEnabled(false);   // doble toque = dos eventos
      * llamada = ApiVecindex.crearEvento(idsTipo.get(posicion), titulo, descripcion,
      *         fechaIso, switchChat.isChecked(), new ApiVecindex.CallbackSimple() {
      *

@@ -228,27 +228,6 @@ public class PerfilActivity extends AppCompatActivity {
                 .show();
     }
 
-    // TODO (paso 1): mostrarCargando(true).
-    //
-    // TODO (paso 2): elige el endpoint según el tipo de usuario:
-    //   Usuario usuario = Sesion.getUsuario();
-    //   if (usuario == null) { volverAlLogin(); return; }
-    //   if (usuario instanceof Habitante) {
-    //       llamada = ApiVecindex.eliminarCuentaHabitante(callback);
-    //   } else {
-    //       llamada = ApiVecindex.eliminarCuentaRepresentante(callback);
-    //   }
-    //
-    // TODO (paso 3) en onExito(Usuario usuario):
-    //   - Sesion.cerrar();       (borra la fila de la base local)
-    //   - volverAlLogin();       (va a Acceso y limpia las pantallas de atrás)
-    //
-    // TODO (paso 4) en onError(String mensaje):
-    //   - mostrarCargando(false) y avisar(mensaje).
-    //   - El API responde 409 con "No se puede eliminar la cuenta porque tiene
-    //     información asociada": ese mensaje ya llega traducido, solo muéstralo.
-    //   - Si !Sesion.haySesion(), volverAlLogin().
-
     private void eliminarCuenta() {
         Usuario usuario = Sesion.getUsuario();
         if (usuario == null) {
