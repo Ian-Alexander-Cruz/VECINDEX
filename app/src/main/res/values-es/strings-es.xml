@@ -111,9 +111,9 @@
     <string name="subir_contenido">Subir contenido</string>
     <string name="ayuda_subir_texto">La pestaña Subir tiene dos opciones: Crear evento y Agregar información.</string>
     <string name="crear_un_evento">Crear un evento</string>
-    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 60 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Activa Chat del evento si quieres que los habitantes tengan un chat exclusivo para organizarse.\n5. Toca Crear evento.</string>
+    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 150 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Activa Chat del evento si quieres que los habitantes tengan un chat exclusivo para organizarse.\n5. Toca Crear evento.</string>
     <string name="compartir_logros">Compartir lo que haces por la comunidad</string>
-    <string name="ayuda_compartir_texto">Con Agregar información publicas un título (máximo 60 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar.</string>
+    <string name="ayuda_compartir_texto">Con Agregar información publicas un título (máximo 150 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar.</string>
     <string name="mapa_chat_eventos">Mapa, chat y eventos</string>
     <string name="ayuda_mapa_chat_eventos_texto">Tienes las mismas pestañas de Mapa, Chat y Eventos que los habitantes para dar seguimiento a las peticiones y platicar con tu comunidad.</string>
     <string name="administradores">ADMINISTRADORES (SOLO WEB)</string>
@@ -146,7 +146,7 @@
     <string name="tipo_evento_mayus">TIPO DE EVENTO</string>
     <string name="descripcion_evento_hint">¿De qué trata el evento?</string>
     <string name="fecha_evento_mayus">FECHA DEL EVENTO</string>
-    <string name="fecha_hora_hint">Escribe la fecha y hora</string>
+    <string name="fecha_hora_hint">Toca para elegir la fecha y hora</string>
     <string name="chat_evento">Chat del evento</string>
     <string name="chat_evento_ayuda">Chat exclusivo para organizarse</string>
     <string name="crear_peticion">Crear petición</string>
@@ -303,4 +303,13 @@
     <string name="error_comunidad_maximo">Escribe un número entre %1$d y %2$d</string>
     <string name="estado_creando">Creando...</string>
     <string name="aviso_comunidad_creada">Comunidad creada</string>
+
+    <!-- Eventos (viernes 20) -->
+    <string name="sin_eventos">No hay eventos por ahora</string>
+    <string name="error_eventos">No se pudieron cargar los eventos</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="aviso_evento_creado">Evento creado</string>
+    <string name="error_evento_titulo">Escribe un título de hasta %1$d caracteres</string>
+    <string name="error_evento_tipo">Elige un tipo de evento</string>
+    <string name="error_evento_fecha">Elige la fecha y la hora</string>
 </resources>

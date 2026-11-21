@@ -111,9 +111,9 @@
     <string name="subir_contenido">Upload content</string>
     <string name="ayuda_subir_texto">The Upload tab has two options: Create event and Add information.</string>
     <string name="crear_un_evento">Create an event</string>
-    <string name="ayuda_crear_evento_texto">1. Write the event title (60 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date and time.\n4. Turn on Event chat if you want residents to have an exclusive chat to get organized.\n5. Tap Create event.</string>
+    <string name="ayuda_crear_evento_texto">1. Write the event title (150 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date and time.\n4. Turn on Event chat if you want residents to have an exclusive chat to get organized.\n5. Tap Create event.</string>
     <string name="compartir_logros">Share what you do for the community</string>
-    <string name="ayuda_compartir_texto">With Add information you publish a title (60 characters maximum), a description (500 characters maximum) and an image so all residents can see what you have done for your community. Tap Publish information when you finish.</string>
+    <string name="ayuda_compartir_texto">With Add information you publish a title (150 characters maximum), a description (500 characters maximum) and an image so all residents can see what you have done for your community. Tap Publish information when you finish.</string>
     <string name="mapa_chat_eventos">Map, chat and events</string>
     <string name="ayuda_mapa_chat_eventos_texto">You have the same Map, Chat and Events tabs as residents to follow up on requests and talk with your community.</string>
     <string name="administradores">ADMINISTRATORS (WEB ONLY)</string>
@@ -146,7 +146,7 @@
     <string name="tipo_evento_mayus">EVENT TYPE</string>
     <string name="descripcion_evento_hint">What is the event about?</string>
     <string name="fecha_evento_mayus">EVENT DATE</string>
-    <string name="fecha_hora_hint">Write the date and time</string>
+    <string name="fecha_hora_hint">Tap to choose the date and time</string>
     <string name="chat_evento">Event chat</string>
     <string name="chat_evento_ayuda">Exclusive chat to get organized</string>
     <string name="crear_peticion">Create request</string>
@@ -303,4 +303,13 @@
     <string name="error_comunidad_maximo">Enter a number between %1$d and %2$d</string>
     <string name="estado_creando">Creating...</string>
     <string name="aviso_comunidad_creada">Community created</string>
+
+    <!-- Events (Friday 20) -->
+    <string name="sin_eventos">There are no events yet</string>
+    <string name="error_eventos">Could not load the events</string>
+    <string name="reintentar">Retry</string>
+    <string name="aviso_evento_creado">Event created</string>
+    <string name="error_evento_titulo">Write a title of up to %1$d characters</string>
+    <string name="error_evento_tipo">Choose an event type</string>
+    <string name="error_evento_fecha">Choose the date and time</string>
 </resources>
