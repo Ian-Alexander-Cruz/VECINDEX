@@ -80,7 +80,7 @@ public final class ApiVecindex {
                                 public okhttp3.Response intercept(Interceptor.Chain cadena) throws IOException {
                                     okhttp3.Request peticion = cadena.request();
                                     String ruta = peticion.url().encodedPath();
-                                    boolean rutaPublica = "/api/usuario/login".equals(ruta)
+                                    boolean rutaPublica = "/api/usuario/login/movil".equals(ruta)
                                             || "/api/habitante".equals(ruta);
                                     String token = Sesion.getToken();
                                     if (!rutaPublica && token != null && !token.isEmpty()) {
@@ -110,9 +110,13 @@ public final class ApiVecindex {
      */
     public interface Servicio {
 
-        /** POST /api/usuario/login — habitante o representante. */
-        @POST("usuario/login")
+        /** POST /api/usuario/login/movil — habitante o representante (móvil). */
+        @POST("usuario/login/movil")
         Call<RespuestaLogin> iniciarSesion(@Body LoginRequest cuerpo);
+
+        /** POST /api/usuario/cerrarSesion — revoca la sesión actual (204). */
+        @POST("usuario/cerrarSesion")
+        Call<Void> cerrarSesion();
 
         /** POST /api/habitante — registro público de habitante. */
         @POST("habitante")
@@ -286,7 +290,7 @@ public final class ApiVecindex {
                         return;
                     }
                     Habitante habitante = new Habitante(info.getNombre(), info.getCorreo(),
-                            null, true, new Configuracion(), null);
+                            new Configuracion(), null);
                     habitante.setIdUsuario(info.getIdUsuario());
                     habitante.setIdRol(info.getIdRol());
                     habitante.setIdEstado(info.getIdEstado());
@@ -299,7 +303,7 @@ public final class ApiVecindex {
                         return;
                     }
                     Representante representante = new Representante(info.getNombre(), info.getCorreo(),
-                            null, new Configuracion(), null);
+                            new Configuracion(), null);
                     representante.setIdUsuario(info.getIdUsuario());
                     representante.setIdRol(info.getIdRol());
                     representante.setIdEstado(info.getIdEstado());
@@ -319,6 +323,39 @@ public final class ApiVecindex {
                 callback.onError(texto(R.string.error_sin_conexion));
             }
 
+        });
+        return llamada;
+    }
+
+    /**
+     * Cierra la sesión en el servidor y borra la copia local.
+     *
+     * El API responde 204 sin cuerpo. Si el token ya venció (401), la sesión
+     * local también se borra: no tiene caso conservarla.
+     *
+     * @return la llamada en curso para que la pantalla pueda cancelarla.
+     */
+    public static Call<Void> cerrarSesion(CallbackSimple cb) {
+        Call<Void> llamada = servicio().cerrarSesion();
+        llamada.enqueue(new retrofit2.Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> respuesta) {
+                if (respuesta.isSuccessful() || respuesta.code() == 401) {
+                    Sesion.cerrar();
+                    cb.onExito(null);
+                    return;
+                }
+                if (respuesta.code() == 503) {
+                    cb.onError(texto(R.string.error_servidor_iniciando));
+                    return;
+                }
+                cb.onError(texto(R.string.error_generico));
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable error) {
+                cb.onError(texto(R.string.error_sin_conexion));
+            }
         });
         return llamada;
     }

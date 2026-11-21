@@ -78,7 +78,7 @@ public final class Sesion {
         valores.put(C_ROL, usuario.getRol());
         valores.put(C_ID_USUARIO, usuario.getIdUsuario());
         valores.put(C_ID_ROL, usuario.getIdRol());
-        valores.put(C_ID_ESTADO, usuario.getIdEstado());
+        valores.put(C_ID_ESTADO, usuario.getIdEstado() == null ? 0 : usuario.getIdEstado());
         valores.put(C_NOMBRE, usuario.getNombre());
         valores.put(C_CORREO, usuario.getCorreo());
 
@@ -165,20 +165,19 @@ public final class Sesion {
 
             Usuario usuario;
             if ("habitante".equals(rol)) {
-                Habitante habitante = new Habitante(nombre, correo, null, true,
-                        new Configuracion(), null);
+                Habitante habitante = new Habitante(nombre, correo, new Configuracion(), null);
                 habitante.setIdUsuario(idUsuario);
                 habitante.setIdRol(idRol);
-                habitante.setIdEstado(idEstado);
+                habitante.setIdEstado(idEstado == 0 ? null : idEstado);
                 habitante.setIdHabitante(idHabitante);
                 habitante.setRol(rol);
                 usuario = habitante;
             } else if ("representante".equals(rol)) {
-                Representante representante = new Representante(nombre, correo, null,
+                Representante representante = new Representante(nombre, correo,
                         new Configuracion(), null);
                 representante.setIdUsuario(idUsuario);
                 representante.setIdRol(idRol);
-                representante.setIdEstado(idEstado);
+                representante.setIdEstado(idEstado == 0 ? null : idEstado);
                 representante.setIdRepresentante(idRepresentante);
                 representante.setRol(rol);
                 usuario = representante;

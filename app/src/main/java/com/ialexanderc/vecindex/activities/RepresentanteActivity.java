@@ -125,8 +125,7 @@ public class RepresentanteActivity extends AppCompatActivity {
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) {
-                Sesion.cerrar();
-                irAActivityIzquierda(this, Acceso.class, true);
+                cerrarSesion();
                 return true;
             } else if (id == R.id.nav_perfil) {
                 irAActivityDerecha(this, PerfilActivity.class, false);
@@ -140,6 +139,34 @@ public class RepresentanteActivity extends AppCompatActivity {
 
         // Comunidad real: se pregunta al servidor al abrir la pantalla.
         cargarComunidad(vm);
+    }
+
+    /**
+     * Revoca la sesión en el servidor y regresa al acceso.
+     *
+     * Si no hay internet, la copia local se borra de todas formas: el usuario
+     * pidió salir y no debe quedarse dentro de la app.
+     */
+    private void cerrarSesion() {
+        ApiVecindex.cerrarSesion(new ApiVecindex.CallbackSimple() {
+            @Override
+            public void onExito(String mensaje) {
+                irAlAcceso();
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                Sesion.cerrar();
+                irAlAcceso();
+            }
+        });
+    }
+
+    private void irAlAcceso() {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        irAActivityIzquierda(this, Acceso.class, true);
     }
 
     /**
