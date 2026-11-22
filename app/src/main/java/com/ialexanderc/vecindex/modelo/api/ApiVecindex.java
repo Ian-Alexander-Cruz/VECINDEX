@@ -144,8 +144,8 @@ public final class ApiVecindex {
         @GET("representante/perfil")
         Call<RespuestaPerfilRepresentante> obtenerPerfilRepresentante();
 
-        /** GET /api/comunidad?nombre=texto — busca comunidades aprobadas. */
-        @GET("comunidad")
+        /** GET /api/comunidad/buscar?nombre=texto — busca comunidades aprobadas. */
+        @GET("comunidad/buscar")
         Call<List<ComunidadDto>> listarComunidades(@Query("nombre") String nombre);
 
         /** POST /api/comunidad — crea la comunidad del representante. */
@@ -675,7 +675,8 @@ public final class ApiVecindex {
     }
 
     /**
-     * Pide GET /api/comunidad. Si nombre es null o está vacío, el filtro no se envía.
+     * Pide GET /api/comunidad/buscar. Si nombre es null o está vacío, el filtro no se envía
+     * y el API devuelve todas las comunidades aprobadas.
      *
      * @return la llamada en curso para que la pantalla pueda cancelarla.
      */

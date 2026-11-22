@@ -144,7 +144,6 @@ public class BuscarComunidad extends DialogFragment {
 
     /**
      * Convierte lo que manda el servidor en una tarjeta de la lista.
-     *
      * El "alAbrir" que recibe es lo que hace que al tocar la tarjeta se abra
      * el detalle, igual que en Evento.
      */
@@ -160,7 +159,6 @@ public class BuscarComunidad extends DialogFragment {
 
     /**
      * Detalle de una comunidad.
-     *
      * No es una pantalla nueva: es un diálogo de Material con los datos que
      * ya traía la tarjeta.
      */
