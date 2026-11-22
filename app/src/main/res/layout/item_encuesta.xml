@@ -2,15 +2,11 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tarjeta"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
-    app:cardBackgroundColor="#14FFFFFF"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp"
-    app:strokeColor="#26FFFFFF"
-    app:strokeWidth="1dp">
+    android:layout_marginVertical="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,7 +20,7 @@
             android:background="@drawable/bg_pill"
             android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"
-            android:text="ENCUESTA"
+            android:text="@string/encuesta_mayus"
             android:textColor="@color/terciario"
             android:textSize="10sp"
             android:textStyle="bold"
@@ -32,12 +28,11 @@
 
         <TextView
             android:id="@+id/txt_enc_pregunta"
+            style="@style/Texto.Subtitulo"
+            android:text="@string/placeholder_subtitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:textColor="@color/blanco"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="10dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -45,12 +40,11 @@
             android:layout_marginTop="14dp"
             android:orientation="horizontal">
             <TextView
+                style="@style/Texto.Normal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Calle Principal"
-                android:textColor="@color/blanco"
-                android:textSize="14sp" />
+                android:text="@string/calle_principal" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -75,12 +69,11 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
             <TextView
+                style="@style/Texto.Normal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Parque central"
-                android:textColor="@color/blanco"
-                android:textSize="14sp" />
+                android:text="@string/parque_central" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -105,12 +98,11 @@
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
             <TextView
+                style="@style/Texto.Normal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Entrada norte"
-                android:textColor="@color/blanco"
-                android:textSize="14sp" />
+                android:text="@string/entrada_norte" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

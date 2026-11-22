@@ -12,12 +12,12 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Menú lateral"
+        android:contentDescription="@string/desc_menu_lateral"
         android:src="@drawable/ic_menu"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/terciario" />
+        app:tint="?colorTertiary" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -36,7 +36,7 @@
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/blanco"
             app:strokeWidth="1.5dp"
-            app:strokeColor="@color/terciario">
+            app:strokeColor="?colorTertiary">
 
             <ImageView
                 android:id="@+id/img_logo_cabecera"
@@ -48,13 +48,11 @@
 
         <TextView
             android:id="@+id/txt_nombre_app"
+            style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:text="VECINDEX"
-            android:textColor="@color/blanco"
-            android:textSize="20sp"
-            android:textStyle="bold"
+            android:text="@string/vecindex"
             android:letterSpacing="0.08"
             android:fontFamily="sans-serif-black" />
     </LinearLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tipos_evento">
+        <item>Charity event</item>
+        <item>City hall event</item>
+        <item>Neighborhood meeting or assembly</item>
+        <item>Cleanup or work day</item>
+        <item>Common areas maintenance</item>
+        <item>Health or vaccination day</item>
+        <item>Civil protection drill</item>
+        <item>City hall services brigade</item>
+        <item>Safety campaign</item>
+        <item>Workshop or training</item>
+        <item>Reforestation</item>
+        <item>Recycling or collection day</item>
+        <item>Cultural event</item>
+        <item>Sports event</item>
+        <item>Gathering or celebration</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="idiomas">
+        <item>Español</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="tipo_peticion">
+        <item>Sidewalks</item>
+        <item>Gardens</item>
+        <item>Ground</item>
+        <item>Aesthetics</item>
+        <item>Buildings</item>
+        <item>Streets</item>
+        <item>Deterioration</item>
+    </string-array>
+</resources>

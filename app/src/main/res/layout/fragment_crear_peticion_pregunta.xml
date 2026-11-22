@@ -7,20 +7,17 @@
     tools:context=".fragmentos.habitante.CrearPeticionPregunta">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Contenedor.Dialogo"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:background="@drawable/bg_dialog_unirse"
-        android:padding="24dp">
+        android:layout_gravity="center">
 
         <TextView
             android:id="@+id/txt_titulo_dialog"
+            style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Crear petición"
-            android:textColor="@color/blanco"
-            android:textSize="20sp"
-            android:textStyle="bold"
+            android:text="@string/crear_peticion"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -31,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:gravity="center"
-            android:text="¿Cómo deseas crear la petición?"
+            android:text="@string/pregunta_crear_peticion"
             android:textColor="@color/blanco"
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -40,58 +37,42 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_peticion_con_mapa"
-            style="@style/Widget.MaterialComponents.Button.Icon"
+            style="@style/Boton.Icono"
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/azul"
-            android:text="Con mapa"
-            android:textAllCaps="false"
-            android:textColor="@color/blanco"
-            app:cornerRadius="12dp"
+            android:backgroundTint="?colorTertiaryContainer"
+            android:text="@string/con_mapa"
             app:icon="@drawable/ic_mapa"
-            app:iconGravity="textStart"
-            app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
+            app:iconTint="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_pregunta_mapa"
-            app:strokeColor="@color/terciario"
-            app:strokeWidth="1dp" />
+            app:strokeColor="?colorTertiary" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_peticion_sin_mapa"
-            style="@style/Widget.MaterialComponents.Button.Icon"
+            style="@style/Boton.Icono"
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/azul"
-            android:text="Sin mapa"
-            android:textAllCaps="false"
-            android:textColor="@color/blanco"
-            app:cornerRadius="12dp"
+            android:backgroundTint="?colorTertiaryContainer"
+            android:text="@string/sin_mapa"
             app:icon="@drawable/ic_no_mapa"
-            app:iconGravity="textStart"
-            app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
+            app:iconTint="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_peticion_con_mapa"
-            app:strokeColor="@color/terciario"
-            app:strokeWidth="1dp" />
+            app:strokeColor="?colorTertiary" />
 
-        <TextView
+        <Button
             android:id="@+id/btn_cerrar_dialog"
+            style="@style/Boton.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="8dp"
-            android:text="Cerrar"
-            android:textColor="@color/terciario"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:text="@string/cerrar"
+            android:textColor="?colorTertiary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_peticion_sin_mapa" />

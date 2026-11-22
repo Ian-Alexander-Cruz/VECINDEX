@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Texto.Titulo" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Subtitulo" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Seccion" parent="Widget.AppCompat.TextView">
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:textColor">@color/terciario</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Cuerpo" parent="Widget.AppCompat.TextView">
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Texto.Normal" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Texto.Etiqueta" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/terciario</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Campo" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/circulo</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textColor">?colorTertiary</item>
+        <item name="android:textColorHint">?colorTertiary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Campo.Compacto">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Campo.Multilinea">
+        <item name="android:gravity">top|start</item>
+        <item name="android:paddingVertical">16dp</item>
+    </style>
+
+    <style name="Campo.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/circulo</item>
+        <item name="android:paddingHorizontal">12dp</item>
+    </style>
+
+    <style name="Boton.Icono" parent="Widget.MaterialComponents.Button.Icon">
+        <item name="android:backgroundTint">@color/azul</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">12dp</item>
+        <item name="iconTint">@color/terciario</item>
+        <item name="strokeColor">@color/terciario</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Boton.Icono.Grande">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="Boton.Redondo" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/button_press_animator</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">32dp</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+
+    <style name="Boton.Texto" parent="Widget.Material3.Button">
+        <item name="android:padding">8dp</item>
+        <item name="android:textColor">@color/terciario</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Contenedor.Dialogo" parent="">
+        <item name="android:background">@drawable/bg_dialog_unirse</item>
+        <item name="android:padding">24dp</item>
+    </style>
+
+    <style name="Tarjeta" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">#14FFFFFF</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">#26FFFFFF</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Tarjeta.Nav">
+        <item name="cardBackgroundColor">?colorTertiary</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="cardElevation">8dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Nav.Item" parent="">
+        <item name="android:background">@drawable/bg_nav_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">6dp</item>
+    </style>
+
+    <style name="Nav.Icono" parent="">
+        <item name="tint">@color/nav_item_color</item>
+    </style>
+
+    <style name="Nav.Texto" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/nav_item_color</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+</resources>

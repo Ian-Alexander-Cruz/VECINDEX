@@ -48,35 +48,37 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TU COMUNIDAD"
+                    android:text="@string/tu_comunidad"
                     android:textColor="@color/principal"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.1" />
 
                 <TextView
                     android:id="@+id/txt_com_nombre"
+                    android:text="@string/placeholder_nombre_comunidad"
+                    style="@style/Texto.Titulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/principal"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/principal" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
             android:id="@+id/txt_com_desc"
+            style="@style/Texto.Normal"
+            android:text="@string/placeholder_descripcion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:textColor="@color/principal"
-            android:textSize="14sp" />
+            android:textColor="@color/principal" />
 
         <TextView
             android:id="@+id/txt_com_integrantes"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:text="@string/integrantes_ejemplo"
             android:background="@drawable/bg_pill"
             android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"

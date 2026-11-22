@@ -2,13 +2,11 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Tarjeta"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="@color/secundario"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="4dp"
-    app:strokeColor="#26FFFFFF"
-    app:strokeWidth="1dp">
+    app:cardBackgroundColor="?colorSecondary"
+    app:cardElevation="4dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,12 +22,11 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/Texto.Subtitulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mapa de peticiones"
-                android:textColor="@color/blanco"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:text="@string/mapa_peticiones"
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/txt_map_conteo"
@@ -47,15 +44,15 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pendiente"
-                    android:textColor="@color/rosa"
+                    android:text="@string/pendiente"
+                    android:textColor="?colorPrimaryVariant"
                     android:textSize="11sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="En revisión"
+                    android:text="@string/en_revision"
                     android:textColor="#FFB300"
                     android:textSize="11sp" />
 
@@ -63,8 +60,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Resuelta"
-                    android:textColor="@color/terciario"
+                    android:text="@string/resuelta"
+                    android:textColor="?colorTertiary"
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
@@ -73,9 +70,9 @@
             android:id="@+id/btn_map_centrar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Centrar"
-            android:textColor="@color/principal"
-            app:backgroundTint="@color/terciario"
+            android:text="@string/centrar"
+            android:textColor="?colorPrimary"
+            app:backgroundTint="?colorTertiary"
             app:cornerRadius="20dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

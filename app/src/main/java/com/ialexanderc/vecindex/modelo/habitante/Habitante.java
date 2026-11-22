@@ -1,75 +1,89 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
-import android.util.Log;
-import android.view.View;
-import android.widget.Toast;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-import androidx.annotation.NonNull;
-
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.general.Configuracion;
+import com.ialexanderc.vecindex.modelo.general.Membresia;
 import com.ialexanderc.vecindex.modelo.general.Usuario;
-import com.ialexanderc.vecindex.modelo.utilidades.ApiVecindex;
 
-import java.io.Serializable;
-import java.util.Date;
+import java.util.List;
 
-import okhttp3.OkHttpClient;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-import retrofit2.Retrofit;
-import retrofit2.converter.gson.GsonConverterFactory;
-
+/**
+ * Habitante: usuario con id_habitante y sus membresías.
+ *
+ * El API devuelve "membresias" como arreglo. La app trabaja con una sola
+ * comunidad, así que membresiaNormal() devuelve la que está en estado NORMAL.
+ */
 public class Habitante extends Usuario {
-    int id_estado;
 
-    public Habitante(int id_usuario, int id_rol, String correo, String nombre, Date fecha_registro, String contrasena, int id_estado) {
-        super(id_usuario, id_rol, correo, nombre, fecha_registro, contrasena);
-        this.id_estado = id_estado;
+    private Integer idHabitante;
+    private List<Membresia> membresias;
+
+    public Habitante() {
     }
 
-    public Habitante(String correo, String nombre, String contrasena) {
-        super(correo, nombre, contrasena);
+    public Habitante(String nombre, String correo, Configuracion config, Comunidad comunidad) {
+        super(nombre, correo, config, comunidad);
     }
 
-    public void registrar(Habitante habitante, View view){
-        Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl("https://vecindex-web.onrender.com/")
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-        ApiVecindex api = retrofit.create(ApiVecindex.class);
-        api.registrar(habitante).enqueue(new Callback<>() {
+    protected Habitante(Parcel in) {
+        super(in);
+        idHabitante = leerEntero(in);
+        membresias = in.createTypedArrayList(Membresia.CREATOR);
+    }
 
-            @Override
-            public void onResponse(@NonNull Call<Habitante> call, @NonNull Response<Habitante> response) {
-                Gson gson = new Gson();
-                if(response.isSuccessful() && response.body() != null){
-                    Log.d("VECINDEX", "Respuesta: " + gson.toJson(response.body()));
-                    Toast.makeText(view.getContext(), "Registrado Correctamente", Toast.LENGTH_SHORT).show();
-                }else {
-                    try {
-                        String crudo = response.errorBody() != null ? response.errorBody().string() : "";
-                        Log.d("VECINDEX", "HTTP" + response.code() + " -> " + crudo);
-                        JsonObject error = JsonParser.parseString(crudo).getAsJsonObject();
-                        String mensaje = error.has("error")
-                                ? error.get("error").getAsString() : "Error " + response.code();
-                        Toast.makeText(view.getContext(), mensaje, Toast.LENGTH_LONG).show();
-                    }catch (Exception e){
-                        Log.e("VECINDEX", "No se pudo leer el error", e);
-                        Toast.makeText(view.getContext(), "Error HTTP " + response.code(), Toast.LENGTH_LONG).show();
-                    }
-                }
+    public Integer getIdHabitante() {
+        return idHabitante;
+    }
+
+    public void setIdHabitante(Integer idHabitante) {
+        this.idHabitante = idHabitante;
+    }
+
+    public List<Membresia> getMembresias() {
+        return membresias;
+    }
+
+    public void setMembresias(List<Membresia> membresias) {
+        this.membresias = membresias;
+    }
+
+    /** La cuenta puede operar solo si está en estado 1 (NORMAL). */
+    public boolean estaActiva() {
+        return cuentaNormal();
+    }
+
+    /** La membresía aceptada, o null si todavía no pertenece a ninguna comunidad. */
+    public Membresia membresiaNormal() {
+        if (membresias == null) {
+            return null;
+        }
+        for (Membresia membresia : membresias) {
+            if ("NORMAL".equalsIgnoreCase(membresia.getEstado())) {
+                return membresia;
             }
-
-            @Override
-            public void onFailure(@NonNull Call<Habitante> call, @NonNull Throwable throwable) {
-                Log.e("VECINDEX", "Error de red", throwable);
-                Toast.makeText(view.getContext(), "Error de red", Toast.LENGTH_LONG).show();
-            }
-        });
+        }
+        return null;
     }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        super.writeToParcel(dest, flags);
+        escribirEntero(dest, idHabitante);
+        dest.writeTypedList(membresias);
+    }
+
+    public static final Parcelable.Creator<Habitante> CREATOR = new Parcelable.Creator<Habitante>() {
+        @Override
+        public Habitante createFromParcel(Parcel in) {
+            return new Habitante(in);
+        }
+
+        @Override
+        public Habitante[] newArray(int size) {
+            return new Habitante[size];
+        }
+    };
 }

@@ -4,40 +4,35 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Mapa interno con pliegues -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M6,8L9.6,6.2L14.4,8L18,6.2V15.8L14.4,17.6L9.6,15.8L6,17.6V8Z" />
 
-    <!-- Líneas internas de plegado -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M9.6,6.2V15.8M14.4,8V17.6" />
 
-    <!-- Marcador / Pin de ubicación central -->
     <path
-        android:fillColor="#03DAC5"
+        android:fillColor="@color/terciario"
         android:pathData="M12,9.2c-0.66,0 -1.2,0.54 -1.2,1.2 0,0.9 1.2,2.4 1.2,2.4s1.2,-1.5 1.2,-2.4c0,-0.66 -0.54,-1.2 -1.2,-1.2z" />
 
-    <!-- Círculo de prohibición más pequeño (Radio reducido a 8.5dp) -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1.8"
         android:pathData="M12,3.5c-4.69,0 -8.5,3.81 -8.5,8.5s3.81,8.5 8.5,8.5 8.5,-3.81 8.5,-8.5S16.69,3.5 12,3.5z" />
 
-    <!-- Barra diagonal ajustada al tamaño del nuevo círculo -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1.8"
         android:strokeLineCap="round"
         android:pathData="M18,6L6,18" />

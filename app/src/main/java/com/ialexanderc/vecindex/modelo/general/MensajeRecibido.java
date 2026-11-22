@@ -15,6 +15,7 @@ public class MensajeRecibido implements ItemLista {
         this.hora = hora;
     }
 
+
     @Override
     public int layout() { return R.layout.item_mensaje_recibido; }
 

@@ -6,11 +6,11 @@
     android:viewportHeight="640">
 
     <path
-        android:fillColor="#212352"
+        android:fillColor="@color/principal"
         android:pathData="M0,0 h360 v640 h-360 z" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="0.3"
         android:strokeAlpha="0.04"
         android:pathData="M40,0 v640 M80,0 v640 M120,0 v640 M160,0 v640 M200,0 v640 M240,0 v640 M280,0 v640 M320,0 v640
@@ -18,54 +18,54 @@
                           M0,360 h360 M0,400 h360 M0,440 h360 M0,480 h360 M0,520 h360 M0,560 h360 M0,600 h360" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="0.8"
         android:strokeAlpha="0.1"
         android:pathData="M-20,120 C 80,220 280,40 380,140" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="0.6"
         android:strokeAlpha="0.06"
         android:pathData="M-20,300 C 100,240 260,360 380,300" />
 
     <path
-        android:strokeColor="#DA0372"
+        android:strokeColor="@color/rosa"
         android:strokeWidth="0.8"
         android:strokeAlpha="0.07"
         android:pathData="M-20,480 C 120,580 240,380 380,520" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1"
         android:strokeAlpha="0.15"
         android:pathData="M20,60 h10 M25,55 v10" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="0.5"
         android:strokeAlpha="0.1"
         android:pathData="M310,80 m -6,0 a 6,6 0 1,0 12,0 a 6,6 0 1,0 -12,0" />
 
     <path
-        android:fillColor="#03DAC5"
+        android:fillColor="@color/terciario"
         android:fillAlpha="0.05"
         android:pathData="M40,350 l 15,0 l -7.5,13 z" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1"
         android:strokeAlpha="0.1"
         android:pathData="M330,220 h20 M330,226 h20" />
 
     <path
-        android:strokeColor="#DA0372"
+        android:strokeColor="@color/rosa"
         android:strokeWidth="0.8"
         android:strokeAlpha="0.12"
         android:pathData="M50,560 h10 v10 h-10 z" />
 
     <path
-        android:strokeColor="#03DAC5"
+        android:strokeColor="@color/terciario"
         android:strokeWidth="1"
         android:strokeAlpha="0.15"
         android:pathData="M300,580 h10 M305,575 v10" />

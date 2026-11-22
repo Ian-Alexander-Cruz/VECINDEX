@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragmentos.representante.AgregarInformacion">
+
+    <LinearLayout
+        style="@style/Contenedor.Dialogo"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_titulo_dialog"
+            style="@style/Texto.Titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/agregar_informacion"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/Texto.Normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/agregar_info_subtitulo"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/titulo_mayus" />
+
+        <EditText
+            android:id="@+id/et_titulo_informacion"
+            style="@style/Campo"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/ejemplo_titulo_publicacion"
+            android:inputType="textCapSentences"
+            android:maxLength="60"
+            android:textColor="@color/blanco"
+            android:textColorHint="@color/terciario"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/descripcion_mayus" />
+
+        <EditText
+            android:id="@+id/et_descripcion_informacion"
+            style="@style/Campo.Multilinea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/descripcion_ayuda"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="500"
+            android:minHeight="110dp"
+            android:textColor="@color/blanco"
+            android:textColorHint="@color/terciario"
+            android:textSize="15sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/imagen" />
+
+        <ImageView
+            android:id="@+id/img_informacion"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/circulo"
+            android:clickable="true"
+            android:contentDescription="@string/desc_imagen_informacion"
+            android:focusable="true"
+            android:padding="48dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_agregar"
+            app:tint="@color/terciario" />
+
+        <TextView
+            style="@style/Texto.Normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/imagen_ayuda"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_publicar_informacion"
+            style="@style/Boton.Icono.Grande"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/publicar_informacion"
+            app:icon="@drawable/ic_agregar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_eliminar_informacion"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/eliminar"
+            android:textAllCaps="false"
+            android:textColor="@color/rosa"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/rosa"
+            app:strokeWidth="1dp" />
+
+        <Button
+            android:id="@+id/btn_cerrar_dialog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:padding="8dp"
+            android:text="@string/cerrar"
+            android:textColor="@color/terciario"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

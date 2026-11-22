@@ -1,74 +1,343 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:padding="20dp"
+    android:scrollbars="none"
     tools:context=".fragmentos.general.Ayuda">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="¿Necesitas ayuda?"
-        android:textColor="@color/terciario"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Aquí encontrarás información para utilizar la aplicación."
-        android:textColor="@color/terciario"
-        android:textSize="16sp" />
+        <TextView
+            style="@style/Texto.Titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_titulo"
+            android:textSize="28sp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Cómo crear una comunidad?"
-        android:textColor="@color/terciario"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:text="@string/ayuda_intro" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Los representantes crearan una comunidad con el botón inferior que dice crear comunidad, luego ingresarán los datos que se solicitan para poder finalizar el proceso de creación. Posteriormente, podrán aceptar o rechazar las solicitudes para poder entrar a la comunidad."
-        android:textColor="@color/terciario"
-        android:textSize="16sp" />
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_crear_cuenta" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Cómo unirse a una comunidad?"
-        android:textColor="@color/terciario"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_crear_cuenta_texto" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Los habitantes podrán entrar a una comunidad con el botón inferior que dice unirse, luego buscarán la comunidad a la que se quieran ingresar o en su defecto ingresarán el código para ingresar a la comunidad."
-        android:textColor="@color/terciario"
-        android:textSize="16sp" />
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/iniciar_sesion" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="¿Qué son las peticiones?"
-        android:textColor="@color/terciario"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_iniciar_sesion_texto" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Las peticiones son información que le dan al representante sobre los problemas de infraestrucutra para poder destinar el presupuesto a esos problemas."
-        android:textColor="@color/terciario"
-        android:textSize="16sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_pill"
+            android:letterSpacing="0.1"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="@string/para_habitantes"
+            android:textColor="@color/terciario"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-</LinearLayout>
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/unirse_a_comunidad" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_unirse_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/inicio_comunidad" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_inicio_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/crear_una_peticion" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_crear_peticion_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/apoyar_peticiones" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_apoyar_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/mapa_peticiones" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_mapa_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/encuestas" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_encuestas_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/eventos" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_eventos_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/chat" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_chat_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_lateral" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_menu_lateral_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_pill"
+            android:letterSpacing="0.1"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="@string/para_representantes"
+            android:textColor="@color/terciario"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_principal" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_menu_principal_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/solicitudes_ingreso" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_solicitudes_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/subir_contenido" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_subir_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/crear_un_evento" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_crear_evento_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/compartir_logros" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_compartir_texto" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/mapa_chat_eventos" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ayuda_mapa_chat_eventos_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_pill"
+            android:letterSpacing="0.1"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="@string/administradores"
+            android:textColor="@color/terciario"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="@string/ayuda_administradores_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_pill"
+            android:letterSpacing="0.1"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="@string/preguntas_frecuentes"
+            android:textColor="@color/terciario"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_formulario" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_formulario_respuesta" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_solicitud" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_solicitud_respuesta" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_mapa" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_mapa_respuesta" />
+
+        <TextView
+            style="@style/Texto.Seccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/faq_tema" />
+
+        <TextView
+            style="@style/Texto.Cuerpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp"
+            android:text="@string/faq_tema_respuesta" />
+
+    </LinearLayout>
+</ScrollView>

@@ -12,6 +12,7 @@
         android:background="@drawable/bg_pill"
         android:paddingHorizontal="14dp"
         android:paddingVertical="4dp"
+        android:text="@string/fecha"
         android:textColor="#CCFFFFFF"
         android:textSize="12sp" />
 </FrameLayout>

@@ -6,74 +6,101 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Evento;
-import com.ialexanderc.vecindex.modelo.utilidades.ItemsAdapter;
 
-import java.util.Arrays;
+/**
+ * Detalle de un evento: la hoja que se abre al tocar una tarjeta de la
+ * pestaña Eventos.
+ *
+ * <p>No es una pantalla nueva: es el mismo {@code Evento} que ya trajo la
+ * lista, mostrado completo. Por eso no se vuelve a pedir nada al servidor.</p>
+ *
+ * <p>Antes esta clase era un duplicado vacío de {@code Eventos}; ahora es el
+ * detalle y usa {@code fragment_detalle_evento.xml}, que hasta hoy no inflaba
+ * ninguna clase.</p>
+ *
+ * <h3>PASO 1 — De dónde sale el evento</h3>
+ *
+ * <p>{@link #newInstance(Evento)} guarda los textos en un {@code Bundle}:
+ * un {@code Evento} no se puede pasar tal cual porque lleva un
+ * {@code Consumer} (una función no viaja entre pantallas). Se copian solo
+ * los datos que el detalle pinta.</p>
+ *
+ * <h3>PASO 2 — El chat del evento</h3>
+ *
+ * <p>La tabla {@code echat} todavía no tiene ruta ni pantalla, así que el
+ * botón "Ir al chat" se ve apagado (ver {@code TODO} en {@link #onViewCreated}).
+ * El día que exista, basta con quitar las dos líneas marcadas y abrir la
+ * pantalla del chat con {@code idEvento}.</p>
+ */
+public class ListaEventos extends BottomSheetDialogFragment {
 
-public class ListaEventos extends Fragment {
+    private static final String ARG_TIPO = "tipo";
+    private static final String ARG_TITULO = "titulo";
+    private static final String ARG_FECHA = "fecha";
+    private static final String ARG_DESCRIPCION = "descripcion";
+    private static final String ARG_TIENE_CHAT = "tiene_chat";
 
-    public ListaEventos() { super(R.layout.fragment_eventos); }
+    public ListaEventos() {
+        super(R.layout.fragment_detalle_evento);
+    }
+
+    /**
+     * Crea el detalle de un evento.
+     *
+     * <p>Se llama desde {@code Eventos} al tocar una tarjeta:
+     * {@code ListaEventos.newInstance(evento).show(getParentFragmentManager(), "detalle_evento");}</p>
+     */
+    public static ListaEventos newInstance(Evento evento) {
+        ListaEventos hoja = new ListaEventos();
+        Bundle args = new Bundle();
+        args.putString(ARG_TIPO, evento.getTipo());
+        args.putString(ARG_TITULO, evento.getTitulo());
+        args.putString(ARG_FECHA, evento.getFecha());
+        args.putString(ARG_DESCRIPCION, evento.getDescripcion());
+        args.putBoolean(ARG_TIENE_CHAT, evento.isTieneChat());
+        hoja.setArguments(args);
+        return hoja;
+    }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        ((RecyclerView) view.findViewById(R.id.recycler_eventos)).setAdapter(new ItemsAdapter(Arrays.asList(
-                evento("Junta vecinal", "JUNTA",
-                        "Revisaremos el avance de las peticiones y las prioridades del mes.",
-                        "Sáb 17 oct · 10:00", true),
-                evento("Jornada de limpieza", "FAENA",
-                        "Limpieza del parque y los andadores. Lleven guantes y bolsas.",
-                        "Dom 18 oct · 09:00", true),
-                evento("Plática de protección civil", "PLÁTICA",
-                        "Recomendaciones para casos de sismo y simulacro con los vecinos.",
-                        "Mié 21 oct · 17:00", false),
-                evento("Posada de la comunidad", "CONVIVENCIA",
-                        "Cena y convivencia entre vecinos en el salón de usos múltiples.",
-                        "Sáb 12 dic · 18:00", false))));
+        Bundle args = getArguments();
+        if (args == null) {
+            // No debería pasar: el detalle siempre se crea con newInstance.
+            dismiss();
+            return;
+        }
+
+        ((TextView) view.findViewById(R.id.txt_det_tipo))
+                .setText(texto(args.getString(ARG_TIPO)));
+        ((TextView) view.findViewById(R.id.txt_det_titulo))
+                .setText(texto(args.getString(ARG_TITULO)));
+        ((TextView) view.findViewById(R.id.txt_det_fecha))
+                .setText(texto(args.getString(ARG_FECHA)));
+        ((TextView) view.findViewById(R.id.txt_det_desc))
+                .setText(texto(args.getString(ARG_DESCRIPCION)));
+
+        View btnChat = view.findViewById(R.id.btn_ir_chat);
+        // Un evento sin chat no muestra el botón: no tendría a dónde llevar.
+        btnChat.setVisibility(args.getBoolean(ARG_TIENE_CHAT) ? View.VISIBLE : View.GONE);
+
+        // TODO (PASO 2): el chat del evento (tabla echat) todavía no existe
+        // del lado del servidor ni en la app. Mientras tanto el botón se ve,
+        // pero apagado, para no prometer algo que no hace nada.
+        // Cuando exista, borrar esta línea y poner aquí el click que abre el chat.
+        btnChat.setEnabled(false);
+
+        view.findViewById(R.id.btn_cerrar_detalle).setOnClickListener(v -> dismiss());
     }
 
-    private Evento evento(String titulo, String tipo, String descripcion, String fecha, boolean tieneChat) {
-        return new Evento(titulo, tipo, descripcion, fecha, tieneChat, this::mostrarDetalle);
-    }
-
-    private void mostrarDetalle(Evento e) {
-        BottomSheetDialog hoja = new BottomSheetDialog(requireContext());
-        hoja.setContentView(R.layout.fragment_detalle_evento);
-
-        ((TextView) hoja.findViewById(R.id.txt_det_tipo)).setText(e.getTipo());
-        ((TextView) hoja.findViewById(R.id.txt_det_titulo)).setText(e.getTitulo());
-        ((TextView) hoja.findViewById(R.id.txt_det_fecha)).setText(e.getFecha());
-        ((TextView) hoja.findViewById(R.id.txt_det_desc)).setText(e.getDescripcion());
-
-        View boton = hoja.findViewById(R.id.btn_ir_chat);
-        boton.setVisibility(e.isTieneChat() ? View.VISIBLE : View.GONE);
-        boton.setOnClickListener(v -> {
-            hoja.dismiss();
-            abrirChat(e);
-        });
-        hoja.show();
-    }
-
-    private void abrirChat(Evento e) {
-        Bundle datos = new Bundle();
-        datos.putString("titulo", e.getTitulo());
-        datos.putString("detalle", "Chat del evento · " + e.getFecha());
-        Chat chat = new Chat();
-        chat.setArguments(datos);
-
-        getParentFragmentManager().beginTransaction()
-                .setReorderingAllowed(true)
-                .setCustomAnimations(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida,
-                        R.anim.deslizar_izquierda_entrada, R.anim.deslizar_derecha_salida)
-                .replace(R.id.contenedor_eventos, chat)
-                .addToBackStack(null)
-                .commit();
+    /** Un texto nunca debe quedar en "null" en pantalla. */
+    private String texto(String valor) {
+        return valor != null ? valor : "";
     }
 }

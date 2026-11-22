@@ -1,23 +1,15 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import android.app.ActivityManager;
-import android.content.Context;
-import android.content.pm.ConfigurationInfo;
-import android.os.Build;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.modelo.general.Peticion;
-import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
-import com.ialexanderc.vecindex.viewmodels.MapaViewModel;
-
-import java.util.Arrays;
 
 public class Mapa extends Fragment {
 
@@ -26,15 +18,12 @@ public class Mapa extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        new ViewModelProvider(this).get(MapaViewModel.class).setCompatible(esCompatible());
     }
 
-    private boolean esCompatible() {
-        ActivityManager am = (ActivityManager) requireContext().getSystemService(Context.ACTIVITY_SERVICE);
-        ConfigurationInfo info = am.getDeviceConfigurationInfo();
-        boolean opengl3 = info.reqGlEsVersion >= 0x30000;
-        boolean x86De32Bits = Build.SUPPORTED_64_BIT_ABIS.length == 0 && Build.SUPPORTED_ABIS[0].startsWith("x86");
-        return opengl3 && !x86De32Bits;
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_mapa, container, false);
     }
 
     @Override

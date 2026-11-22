@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tipos_evento">
+        <item>Evento de caridad</item>
+        <item>Evento de la alcaldía</item>
+        <item>Junta o asamblea vecinal</item>
+        <item>Faena o jornada de limpieza</item>
+        <item>Mantenimiento de áreas comunes</item>
+        <item>Jornada de salud o vacunación</item>
+        <item>Simulacro de protección civil</item>
+        <item>Brigada de servicios de la alcaldía</item>
+        <item>Campaña de seguridad</item>
+        <item>Taller o capacitación</item>
+        <item>Reforestación</item>
+        <item>Jornada de reciclaje o acopio</item>
+        <item>Evento cultural</item>
+        <item>Evento deportivo</item>
+        <item>Convivencia o festejo</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="idiomas">
+        <item>Español</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="tipo_peticion">
+        <item>Banquetas</item>
+        <item>Jardines</item>
+        <item>Suelo</item>
+        <item>Estetica</item>
+        <item>Edificios</item>
+        <item>Calles</item>
+        <item>Deterioro</item>
+    </string-array>
+</resources>

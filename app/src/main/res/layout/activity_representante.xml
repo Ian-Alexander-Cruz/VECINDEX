@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerRep"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fondo_decorativo_interior"
+    tools:context=".activities.RepresentanteActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contenido"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/header"
+            android:name="com.ialexanderc.vecindex.fragmentos.general.Cabecera"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:layout="@layout/fragment_cabecera" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/pagerR"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toBottomOf="@id/header"
+            app:layout_constraintBottom_toTopOf="@id/navegacion_inferior"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/navegacion_inferior"
+            android:name="com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:layout="@layout/fragment_navegacion_inferior_habitante_sin_comunidad" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navegacion_view"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="?colorPrimary"
+        app:headerLayout="@layout/fragment_nav_header_lateral"
+        app:itemBackground="@drawable/nav_item_selector"
+        app:itemIconTint="?colorTertiary"
+        app:itemTextColor="@color/blanco"
+        app:menu="@menu/menu_lateral_habitante" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

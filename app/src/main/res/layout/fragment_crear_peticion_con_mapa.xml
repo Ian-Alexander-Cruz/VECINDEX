@@ -7,64 +7,53 @@
     tools:context=".fragmentos.habitante.CrearPeticionConMapa">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Contenedor.Dialogo"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:background="@drawable/bg_dialog_unirse"
-        android:padding="24dp">
+        android:layout_gravity="center">
 
         <TextView
             android:id="@+id/txt_titulo_dialog"
+            style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Crear petición"
-            android:textColor="@color/blanco"
-            android:textSize="20sp"
-            android:textStyle="bold"
+            android:text="@string/crear_peticion"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <Spinner
             android:id="@+id/spinner_tipo_problema"
+            style="@style/Campo.Spinner"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginTop="24dp"
-            android:background="@drawable/circulo"
-            android:paddingHorizontal="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog" />
+            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog"
+            android:entries="@array/tipo_peticion"
+            />
 
         <EditText
             android:id="@+id/et_titulo_peticion"
+            style="@style/Campo"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:hint="Título de la petición"
-            android:paddingHorizontal="16dp"
+            android:hint="@string/titulo_peticion"
             android:textAlignment="center"
-            android:textColor="?colorTertiary"
-            android:textColorHint="?colorTertiary"
-            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/spinner_tipo_problema" />
 
         <EditText
             android:id="@+id/et_descripcion_peticion"
+            style="@style/Campo.Multilinea"
             android:layout_width="0dp"
             android:layout_height="120dp"
             android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:gravity="top|start"
-            android:hint="Descripción del problema"
+            android:hint="@string/descripcion_problema"
             android:inputType="textMultiLine"
-            android:padding="16dp"
-            android:textColor="?colorTertiary"
-            android:textColorHint="?colorTertiary"
-            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_titulo_peticion" />
@@ -93,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Colocar ubicación"
+                android:text="@string/colocar_ubicacion"
                 android:textColor="@color/terciario"
                 android:textSize="16sp" />
 
@@ -101,33 +90,24 @@
 
         <EditText
             android:id="@+id/et_direccion_problema"
+            style="@style/Campo"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:hint="Dirección del problema"
+            android:hint="@string/direccion_problema"
             android:inputType="textPostalAddress"
-            android:paddingHorizontal="16dp"
-            android:textColor="?colorTertiary"
-            android:textColorHint="?colorTertiary"
-            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_mapa_peticion" />
 
         <EditText
             android:id="@+id/et_detalles_ubicacion"
+            style="@style/Campo.Multilinea"
             android:layout_width="0dp"
             android:layout_height="100dp"
             android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:gravity="top|start"
-            android:hint="Detalles para identificar el lugar"
+            android:hint="@string/detalles_lugar"
             android:inputType="textMultiLine"
-            android:padding="16dp"
-            android:textColor="?colorTertiary"
-            android:textColorHint="?colorTertiary"
-            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_direccion_problema" />
@@ -138,7 +118,7 @@
             android:layout_height="120dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/circulo"
-            android:contentDescription="Agregar fotografías como evidencia"
+            android:contentDescription="@string/desc_agregar_fotos"
             android:scaleType="centerInside"
             android:src="@drawable/ic_agregar"
             app:layout_constraintEnd_toEndOf="parent"
@@ -150,7 +130,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Agregar fotografías de evidencia"
+            android:text="@string/agregar_fotos"
             android:textColor="@color/terciario"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -159,37 +139,25 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_enviar_peticion"
-            style="@style/Widget.MaterialComponents.Button.Icon"
+            style="@style/Boton.Icono"
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/azul"
-            android:text="Enviar petición"
-            android:textAllCaps="false"
-            android:textColor="@color/blanco"
-            app:cornerRadius="12dp"
+            android:text="@string/enviar_peticion"
             app:icon="@drawable/ic_agregar"
-            app:iconGravity="textStart"
-            app:iconPadding="12dp"
-            app:iconTint="@color/terciario"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_fotos_evidencia"
-            app:strokeColor="@color/terciario"
-            app:strokeWidth="1dp" />
+            app:layout_constraintTop_toBottomOf="@id/txt_fotos_evidencia" />
 
-        <TextView
+        <Button
             android:id="@+id/btn_cerrar_dialog"
+            style="@style/Boton.Texto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
-            android:padding="8dp"
-            android:text="Cerrar"
-            android:textColor="@color/terciario"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:text="@string/cerrar"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btn_enviar_peticion" />

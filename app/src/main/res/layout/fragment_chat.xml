@@ -9,23 +9,12 @@
         android:id="@+id/chat_header"
         android:layout_width="0dp"
         android:layout_height="64dp"
-        android:background="@color/secundario"
+        android:background="?colorSecondary"
         android:paddingHorizontal="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageButton
-            android:id="@+id/btn_chat_volver"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Volver"
-            android:src="@drawable/outline_arrow_back_24"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/terciario" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_avatar"
@@ -36,9 +25,9 @@
             app:cardCornerRadius="21dp"
             app:cardElevation="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/btn_chat_volver"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:strokeColor="@color/terciario"
+            app:strokeColor="?colorTertiary"
             app:strokeWidth="1.5dp">
 
             <ImageView
@@ -60,17 +49,16 @@
 
             <TextView
                 android:id="@+id/txt_chat_nombre"
+                style="@style/Texto.Subtitulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/blanco"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/txt_chat_estado"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/terciario"
+                android:textColor="?colorTertiary"
                 android:textSize="12sp" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -106,7 +94,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_input_chat"
-            android:hint="Escribe un mensaje"
+            android:hint="@string/escribir_mensaje"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLines="4"
             android:minHeight="48dp"
@@ -122,7 +110,7 @@
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_boton_enviar"
-            android:contentDescription="Enviar"
+            android:contentDescription="@string/desc_enviar"
             android:src="@drawable/outline_send_24"
             app:tint="@color/principal"
             android:stateListAnimator="@animator/button_press_animator"/>
