@@ -52,7 +52,7 @@ import retrofit2.Call;
  * (si no, responde 404 o 409); y {@code tiene_chat} todavía no se guarda en el
  * {@code POST}, por eso el switch de chat aún no tiene efecto.</p>
  *
- * <p>Y en {@code ApiVecindex}, copiando el patrón de {@code crearComunidad}:</p>
+ * <p>Y en {@code ApiVecindex}, copiando el patrón de {@code listarComunidades}:</p>
  * <ul>
  *   <li>{@code interface CallbackTiposEvento { void onExito(List<TipoEventoDto> tipos); void onError(String mensaje); }}</li>
  *   <li>{@code static Call<?> obtenerTiposEvento(CallbackTiposEvento cb)}</li>

@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -38,13 +37,6 @@ public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
         vm.getPagina().observe(getViewLifecycleOwner(), p -> {
             home.setSelected(p == 0);
             ayuda.setSelected(p == 1);
-        });
-
-        LinearLayout unirse = view.findViewById(R.id.nav_agregar);
-        unirse.setOnClickListener(v -> {
-            // El representante no "se une": crea su comunidad.
-            CrearComunidad fragmentCrear = new CrearComunidad();
-            fragmentCrear.show(getParentFragmentManager(), "CrearComunidad");
         });
     }
 }

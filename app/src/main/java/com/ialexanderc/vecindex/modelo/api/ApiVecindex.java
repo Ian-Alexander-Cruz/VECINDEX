@@ -147,10 +147,6 @@ public final class ApiVecindex {
         /** GET /api/comunidad/buscar?nombre=texto — busca comunidades aprobadas. */
         @GET("comunidad/buscar")
         Call<List<ComunidadDto>> listarComunidades(@Query("nombre") String nombre);
-
-        /** POST /api/comunidad — crea la comunidad del representante. */
-        @POST("comunidad")
-        Call<RespuestaMensaje> crearComunidad(@Body ComunidadRequest cuerpo);
     }
 
     /**
@@ -710,45 +706,6 @@ public final class ApiVecindex {
         return llamada;
     }
 
-    /**
-     * Pide POST /api/comunidad: crea la comunidad del representante autenticado.
-     *
-     * @return la llamada en curso para que la pantalla pueda cancelarla.
-     */
-    public static Call<RespuestaMensaje> crearComunidad(String nombre, String descripcion,
-                                                        String ubicacion, int maximo,
-                                                        CallbackSimple cb) {
-        ComunidadRequest cuerpo = new ComunidadRequest(nombre, descripcion, ubicacion, maximo);
-        Call<RespuestaMensaje> llamada = servicio().crearComunidad(cuerpo);
-        llamada.enqueue(new retrofit2.Callback<RespuestaMensaje>() {
-            @Override
-            public void onResponse(Call<RespuestaMensaje> call, Response<RespuestaMensaje> respuesta) {
-                if (respuesta.code() == 401) {
-                    Sesion.cerrar();
-                    cb.onError(texto(R.string.error_sesion_vencida));
-                    return;
-                }
-                if (respuesta.code() == 409) {
-                    cb.onError(mensajeDelApi(respuesta, texto(R.string.error_generico)));
-                    return;
-                }
-                if (!respuesta.isSuccessful()) {
-                    cb.onError(mensajeDeErrorComunidad(respuesta));
-                    return;
-                }
-
-                RespuestaMensaje datos = respuesta.body();
-                cb.onExito(datos != null ? datos.getMensaje() : null);
-            }
-
-            @Override
-            public void onFailure(Call<RespuestaMensaje> call, Throwable error) {
-                cb.onError(texto(R.string.error_sin_conexion));
-            }
-        });
-        return llamada;
-    }
-
     // ------------------------------------------------------------------
     // DTO: forma exacta del JSON. No cambiar los @SerializedName.
     // ------------------------------------------------------------------
@@ -1165,25 +1122,6 @@ public final class ApiVecindex {
 
         public Integer getIntegrantes() {
             return integrantes;
-        }
-    }
-
-    /** Cuerpo de POST /api/comunidad. */
-    public static class ComunidadRequest {
-
-        private final String nombre;
-        private final String descripcion;
-        private final String ubicacion;
-
-        @SerializedName("maximo_habitantes")
-        private final int maximoHabitantes;
-
-        public ComunidadRequest(String nombre, String descripcion, String ubicacion,
-                                int maximoHabitantes) {
-            this.nombre = nombre;
-            this.descripcion = descripcion;
-            this.ubicacion = ubicacion;
-            this.maximoHabitantes = maximoHabitantes;
         }
     }
 

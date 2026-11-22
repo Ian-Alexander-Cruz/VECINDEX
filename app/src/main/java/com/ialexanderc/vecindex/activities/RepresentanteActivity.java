@@ -173,8 +173,7 @@ public class RepresentanteActivity extends AppCompatActivity {
      * Pregunta al servidor si el representante ya creó su comunidad.
      *
      * Se hace al abrir la Activity porque Sesion no guarda la comunidad en
-     * SQLite. Cuando la comunidad se crea desde el diálogo CrearComunidad no
-     * hace falta volver a llamar aquí: ese diálogo avisa al mismo ViewModel.
+     * SQLite y porque la comunidad se crea desde la web: aquí solo se consulta.
      */
     private void cargarComunidad(RepresentanteViewModel vm) {
         llamadaPerfil = ApiVecindex.obtenerPerfilRepresentante(new ApiVecindex.CallbackPerfilRepresentante() {
