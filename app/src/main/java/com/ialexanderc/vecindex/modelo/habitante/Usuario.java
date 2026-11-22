@@ -9,7 +9,7 @@ import java.util.Date;
 
 public class Usuario {
     private int id_usuario;
-    private int id_rol;
+    private String rol;
     private String nombre;
     private String correo;
     @SerializedName("contrasena")
@@ -20,9 +20,9 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(int id_usuario, int id_rol, String nombre, String correo, String contra, Date fecha_registro) {
+    public Usuario(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro) {
         this.id_usuario = id_usuario;
-        this.id_rol = id_rol;
+        this.rol = rol;
         this.nombre = nombre;
         this.correo = correo;
         this.contra = contra;
@@ -31,7 +31,7 @@ public class Usuario {
 
     protected Usuario(Parcel in) {
         id_usuario = in.readInt();
-        id_rol = in.readInt();
+        rol = in.readString();
         nombre = in.readString();
         correo = in.readString();
         contra = in.readString();
@@ -41,7 +41,7 @@ public class Usuario {
 
     protected void escribirEn(Parcel dest) {
         dest.writeInt(id_usuario);
-        dest.writeInt(id_rol);
+        dest.writeString(rol);
         dest.writeString(nombre);
         dest.writeString(correo);
         dest.writeString(contra);
@@ -56,12 +56,12 @@ public class Usuario {
         this.id_usuario = id_usuario;
     }
 
-    public int getId_rol() {
-        return id_rol;
+    public String getRol() {
+        return rol;
     }
 
-    public void setId_rol(int id_rol) {
-        this.id_rol = id_rol;
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 
     public String getNombre() {

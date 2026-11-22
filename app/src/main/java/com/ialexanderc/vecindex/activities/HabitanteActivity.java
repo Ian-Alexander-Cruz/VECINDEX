@@ -3,7 +3,9 @@ package com.ialexanderc.vecindex.activities;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
@@ -22,11 +24,14 @@ import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad;
+import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import java.util.Arrays;
+import java.util.Date;
 
 public class HabitanteActivity extends AppCompatActivity {
 
@@ -106,8 +111,18 @@ public class HabitanteActivity extends AppCompatActivity {
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) irAActivityIzquierda(this, Acceso.class, true);
-            else if (id == R.id.nav_configuracion)
+            else if (id == R.id.nav_configuracion){
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
+            } else if(id == R.id.nav_perfil){
+                Intent intent = new Intent(this, PerfilActivity.class);
+
+                Habitante habitante = new Habitante(5, "Habitante", "Juanito", "correo", "contra", null, 5, 1);
+                intent.putExtra("HABITANTE", habitante);
+
+                startActivity(intent);
+                overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
+
+            }
             return false;
         });
     }
