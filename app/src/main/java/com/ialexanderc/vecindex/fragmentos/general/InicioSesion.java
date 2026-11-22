@@ -1,22 +1,23 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
-
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.activities.HabitanteActivity;
-import com.ialexanderc.vecindex.activities.RepresentanteActivity;
+import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
+import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
 
 public class InicioSesion extends Fragment {
@@ -29,16 +30,21 @@ public class InicioSesion extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         EditText etCorreo = view.findViewById(R.id.et_email);
+        EditText etContra = view.findViewById(R.id.et_contraseña);
+        TextView txtCorreo = view.findViewById(R.id.txt_err_correo_is);
+        TextView txtContra = view.findViewById(R.id.txt_err_contra_is);
+
         MaterialButton btnIniciarSesion = view.findViewById(R.id.btn_iniciar_sesion);
-        btnIniciarSesion.setOnClickListener(v -> {
-            if (etCorreo.getText().toString().equals("HABITANTE")) {
-                irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
-            }else if (etCorreo.getText().toString().equals("REPRESENTANTE")) {
-                irAActivityDerecha(requireActivity(), RepresentanteActivity.class, true);
-            }else {
-                Toast.makeText(this.getContext(), "Ingresa Habitante o Representante", Toast.LENGTH_SHORT).show();
-            }
-        });
+
+        Formulario formulario = new Formulario(btnIniciarSesion, Color.parseColor("#201C4E"));
+        formulario.agregar(etCorreo, txtCorreo, Validador::validarCorreo);
+        formulario.agregar(etContra, txtContra, Validador::validarContra);
+
+        if (!formulario.validar()){
+            Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
+        }else{
+            Toast.makeText(view.getContext(), "Inicio de sesion correcto", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
