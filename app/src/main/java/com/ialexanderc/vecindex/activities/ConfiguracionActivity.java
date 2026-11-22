@@ -53,11 +53,8 @@ public class ConfiguracionActivity extends AppCompatActivity {
             cambiarContra.show(getSupportFragmentManager(), "cambiar_contra");
         });
 
-        // Idioma: el spinner usa @array/idiomas, donde 0 = Español y 1 = English.
         Spinner spinnerIdioma = findViewById(R.id.spinner_idioma);
 
-        // Se marca la opción que el usuario está viendo antes de escuchar los cambios,
-        // para que al abrir la pantalla no se dispare un cambio de idioma sin querer.
         boolean enEspanol = VecindexApp.idiomaActual().startsWith(VecindexApp.IDIOMA_ESPANOL);
         spinnerIdioma.setSelection(enEspanol ? 0 : 1);
 

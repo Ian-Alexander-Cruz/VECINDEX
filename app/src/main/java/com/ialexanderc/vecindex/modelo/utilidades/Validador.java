@@ -52,7 +52,7 @@ public final class Validador {
         if (contra == null || contra.trim().isEmpty()) {
             return R.string.error_contra_obligatoria;
         }
-        // Se valida el valor tal cual se envía: un espacio de más no debe pasar en silencio.
+
         if (!contra.equals(contra.trim())) {
             return R.string.error_contra_espacios;
         }

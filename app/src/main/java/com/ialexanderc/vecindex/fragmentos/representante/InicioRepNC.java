@@ -11,14 +11,6 @@ import androidx.fragment.app.Fragment;
 
 import com.ialexanderc.vecindex.R;
 
-/**
- * Pantalla que ve el representante cuando todavía no tiene comunidad.
- *
- * <p>La comunidad no se crea desde la app: se crea en la web y un
- * administrador la aprueba. Cuando eso ocurre, {@link
- * com.ialexanderc.vecindex.activities.RepresentanteActivity} vuelve a consultar
- * el perfil al abrirse y cambia a las pantallas con comunidad.</p>
- */
 public class InicioRepNC extends Fragment {
 
     @Override

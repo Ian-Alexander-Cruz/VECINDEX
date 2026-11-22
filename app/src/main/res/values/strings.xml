@@ -1,29 +1,25 @@
 <resources>
     <string name="app_name">VECINDEX</string>
-    <!-- Preference Titles -->
+
     <string name="messages_header">Messages</string>
     <string name="sync_header">Sync</string>
 
-    <!-- Messages Preferences -->
     <string name="signature_title">Your signature</string>
     <string name="reply_title">Default reply action</string>
 
-    <!-- Sync Preferences -->
     <string name="sync_title">Sync email periodically</string>
     <string name="attachment_title">Download incoming attachments</string>
     <string name="attachment_summary_on">Automatically download attachments for incoming emails
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
-    <!-- TODO: Remove or change this placeholder text -->
+
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- Strings used for fragments for navigation -->
+
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
 
-
-    <!-- Textos de la interfaz -->
     <string name="configuracion">Settings</string>
     <string name="configuracion_subtitulo">Personalize your VECINDEX experience</string>
     <string name="apariencia">APPEARANCE</string>
@@ -233,7 +229,7 @@
     <string name="fecha_solicitud">Request date</string>
     <string name="rechazar">Reject</string>
     <string name="aceptar">Accept</string>
-    <!-- Textos accesibles y menus -->
+
     <string name="desc_imagen_informacion">Information image</string>
     <string name="desc_menu_lateral">Side menu</string>
     <string name="desc_enviar">Send</string>
@@ -244,7 +240,6 @@
     <string name="menu_cuenta">Account</string>
     <string name="menu_cerrar_sesion">Sign out</string>
 
-    <!-- Textos que salen desde el codigo Java -->
     <string name="error_generico">Something went wrong, please try again</string>
     <string name="error_sin_conexion">Could not connect to the server</string>
     <string name="error_servidor_iniciando">The server is starting, please try again in a few seconds</string>
@@ -286,12 +281,10 @@
     <string name="apoyar_formato">Support · %1$d</string>
     <string name="cargando_datos_progreso">Loading data... %1$d%%</string>
 
-    <!-- Community screens (Wednesday 18) -->
     <string name="ubicacion_comunidad">LOCATION</string>
     <string name="integrante_formato">%1$d/%2$d members</string>
     <string name="solicitud_para_unirse">Request to join</string>
 
-    <!-- Events (Friday 20) -->
     <string name="sin_eventos">There are no events yet</string>
     <string name="error_eventos">Could not load the events</string>
     <string name="reintentar">Retry</string>

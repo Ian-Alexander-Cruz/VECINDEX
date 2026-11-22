@@ -15,8 +15,7 @@ import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
 
-    public NavegacionInferioRepresentanteSinComunidad() {
-    }
+
 
     @Nullable
     @Override

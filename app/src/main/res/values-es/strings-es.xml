@@ -1,29 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">VECINDEX</string>
-    <!-- Preference Titles -->
     <string name="messages_header">Messages</string>
     <string name="sync_header">Sync</string>
 
-    <!-- Messages Preferences -->
     <string name="signature_title">Your signature</string>
     <string name="reply_title">Default reply action</string>
 
-    <!-- Sync Preferences -->
     <string name="sync_title">Sync email periodically</string>
     <string name="attachment_title">Download incoming attachments</string>
     <string name="attachment_summary_on">Automatically download attachments for incoming emails
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
 
-    <!-- Textos de la interfaz -->
     <string name="configuracion">Configuración</string>
     <string name="configuracion_subtitulo">Personaliza tu experiencia en VECINDEX</string>
     <string name="apariencia">APARIENCIA</string>
@@ -233,7 +227,6 @@
     <string name="fecha_solicitud">Fecha de solicitud</string>
     <string name="rechazar">Rechazar</string>
     <string name="aceptar">Aceptar</string>
-    <!-- Textos accesibles y menus -->
     <string name="desc_imagen_informacion">Imagen de la información</string>
     <string name="desc_menu_lateral">Menú lateral</string>
     <string name="desc_enviar">Enviar</string>
@@ -244,7 +237,6 @@
     <string name="menu_cuenta">Cuenta</string>
     <string name="menu_cerrar_sesion">Cerrar Sesión</string>
 
-    <!-- Textos que salen desde el codigo Java -->
     <string name="error_generico">Ocurrió un error, intenta de nuevo</string>
     <string name="error_sin_conexion">No se pudo conectar con el servidor</string>
     <string name="error_servidor_iniciando">El servidor está iniciando, intenta de nuevo en unos segundos</string>
@@ -286,12 +278,10 @@
     <string name="apoyar_formato">Apoyar · %1$d</string>
     <string name="cargando_datos_progreso">Cargando datos... %1$d%%</string>
 
-    <!-- Pantallas de comunidad (miercoles 18) -->
     <string name="ubicacion_comunidad">UBICACIÓN</string>
     <string name="integrante_formato">%1$d/%2$d integrantes</string>
     <string name="solicitud_para_unirse">Solicitud para unirse</string>
 
-    <!-- Eventos (viernes 20) -->
     <string name="sin_eventos">No hay eventos por ahora</string>
     <string name="error_eventos">No se pudieron cargar los eventos</string>
     <string name="reintentar">Reintentar</string>
