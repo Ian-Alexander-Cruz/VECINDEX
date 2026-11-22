@@ -2,7 +2,7 @@ package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.view.View;
 
-import com.ialexanderc.vecindex.fragmentos.api.IApiVecindex;
+
 
 import java.util.Date;
 
@@ -24,15 +24,7 @@ public class Habitante extends Usuario{
         this.id_estado = id_estado;
     }
 
-    public void registrar(Callback<Habitante> callback){
-        Retrofit rf = new Retrofit.Builder()
-                .baseUrl("https://vecindex-web.onrender.com")
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-        IApiVecindex api = rf.create(IApiVecindex.class);
-        api.registro(this).enqueue(callback);
 
-    }
 
     public int getId_habitante() {
         return id_habitante;
