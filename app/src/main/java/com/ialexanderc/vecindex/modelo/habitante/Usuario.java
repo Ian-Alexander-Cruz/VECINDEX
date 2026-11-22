@@ -1,5 +1,8 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.annotations.SerializedName;
 
 import java.util.Date;
@@ -24,6 +27,25 @@ public class Usuario {
         this.correo = correo;
         this.contra = contra;
         this.fecha_registro = fecha_registro;
+    }
+
+    protected Usuario(Parcel in) {
+        id_usuario = in.readInt();
+        id_rol = in.readInt();
+        nombre = in.readString();
+        correo = in.readString();
+        contra = in.readString();
+        long f = in.readLong();
+        fecha_registro = f == -1 ? null : new Date(f);
+    }
+
+    protected void escribirEn(Parcel dest) {
+        dest.writeInt(id_usuario);
+        dest.writeInt(id_rol);
+        dest.writeString(nombre);
+        dest.writeString(correo);
+        dest.writeString(contra);
+        dest.writeLong(fecha_registro == null ? -1 : fecha_registro.getTime());
     }
 
     public int getId_usuario() {
