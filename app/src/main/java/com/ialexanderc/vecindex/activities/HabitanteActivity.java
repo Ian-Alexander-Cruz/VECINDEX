@@ -22,18 +22,13 @@ import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad;
-
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
-
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import java.util.Arrays;
 
 public class HabitanteActivity extends AppCompatActivity {
-
-    private NavigationView navegacion;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +53,7 @@ public class HabitanteActivity extends AppCompatActivity {
             }
         });
 
+        // Actualizar las páginas y la barra según la comunidad
         final Boolean[] comunidadAplicada = {null};
 
         vm.getConComunidad().observe(this, con -> {
@@ -105,16 +101,11 @@ public class HabitanteActivity extends AppCompatActivity {
 
         // Menú lateral
         DrawerLayout drawer = findViewById(R.id.drawer);
-        navegacion = findViewById(R.id.navegacion_view);
-        navegacion.setNavigationItemSelectedListener(item -> {
+        ((NavigationView) findViewById(R.id.navegacion_view)).setNavigationItemSelectedListener(item -> {
             drawer.closeDrawer(GravityCompat.START);
             int id = item.getItemId();
 
-            if (id == R.id.nav_cerrar_sesion) {
-
-            }
-            else if (id == R.id.nav_perfil)
-                irAActivityDerecha(this, PerfilActivity.class, false);
+            if (id == R.id.nav_cerrar_sesion) irAActivityIzquierda(this, Acceso.class, true);
             else if (id == R.id.nav_configuracion)
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
             return false;

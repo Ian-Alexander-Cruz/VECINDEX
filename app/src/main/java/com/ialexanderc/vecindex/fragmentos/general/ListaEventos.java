@@ -5,16 +5,13 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.ialexanderc.vecindex.R;
 
-public class ListaEventos extends BottomSheetDialogFragment {
+public class ListaEventos extends Fragment {
 
-
-    public ListaEventos() {
-        super(R.layout.fragment_detalle_evento);
-    }
+    public ListaEventos() { super(R.layout.fragment_eventos); }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {

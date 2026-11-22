@@ -30,9 +30,6 @@ import java.util.Arrays;
 
 public class RepresentanteActivity extends AppCompatActivity {
 
-    private NavigationView navegacion;
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,15 +66,15 @@ public class RepresentanteActivity extends AppCompatActivity {
                         this,
                         con
                                 ? Arrays.asList(
-                                InicioRep::new,
-                                Chat::new,
-                                Mapa::new,
-                                Eventos::new
+                                        InicioRep::new,
+                                        Chat::new,
+                                        Mapa::new,
+                                        Eventos::new
 
                         )
                                 : Arrays.asList(
-                                InicioRepNC::new,
-                                Ayuda::new
+                                        InicioRepNC::new,
+                                        Ayuda::new
                         )
                 ));
 
@@ -107,17 +104,14 @@ public class RepresentanteActivity extends AppCompatActivity {
 
         // Menú Lateral
         DrawerLayout drawer = findViewById(R.id.drawerRep);
-        navegacion = findViewById(R.id.navegacion_view);
+        NavigationView navigationView = findViewById(R.id.navegacion_view);
 
-        navegacion.setNavigationItemSelectedListener(item -> {
+        navigationView.setNavigationItemSelectedListener(item -> {
             drawer.closeDrawer(GravityCompat.START);
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) {
-                cerrarSesion();
-                return true;
-            } else if (id == R.id.nav_perfil) {
-                irAActivityDerecha(this, PerfilActivity.class, false);
+                irAActivityIzquierda(this, Acceso.class, true);
                 return true;
             } else if (id == R.id.nav_configuracion) {
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
@@ -125,40 +119,5 @@ public class RepresentanteActivity extends AppCompatActivity {
             }
             return false;
         });
-
-        cargarComunidad(vm);
-    }
-
-    private void cerrarSesion() {
-
-    }
-
-    private void irAlAcceso() {
-        if (isFinishing() || isDestroyed()) {
-            return;
-        }
-        irAActivityIzquierda(this, Acceso.class, true);
-    }
-
-    private void cargarComunidad(RepresentanteViewModel vm) {
-
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (navegacion != null) {
-            pintarEncabezado(navegacion);
-        }
-    }
-
-    private void pintarEncabezado(NavigationView menu) {
-
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-
     }
 }

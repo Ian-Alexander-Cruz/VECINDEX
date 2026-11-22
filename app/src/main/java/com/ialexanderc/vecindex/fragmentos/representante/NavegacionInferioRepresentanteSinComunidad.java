@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,11 +12,13 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.fragmentos.habitante.Unirse;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
 
-
+    public NavegacionInferioRepresentanteSinComunidad() {
+    }
 
     @Nullable
     @Override
@@ -36,6 +39,12 @@ public class NavegacionInferioRepresentanteSinComunidad extends Fragment {
         vm.getPagina().observe(getViewLifecycleOwner(), p -> {
             home.setSelected(p == 0);
             ayuda.setSelected(p == 1);
+        });
+
+        LinearLayout unirse = view.findViewById(R.id.nav_agregar);
+        unirse.setOnClickListener(v -> {
+            Unirse fragmentUnirse = new Unirse();
+            fragmentUnirse.show(getParentFragmentManager(), "FragmentoUnirse");
         });
     }
 }

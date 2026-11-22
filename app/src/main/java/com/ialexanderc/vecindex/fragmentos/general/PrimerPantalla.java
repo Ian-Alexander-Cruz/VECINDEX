@@ -8,6 +8,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.ialexanderc.vecindex.R;
 
@@ -26,5 +28,8 @@ public class PrimerPantalla extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        NavController nav = NavHostFragment.findNavController(this);
+        view.findViewById(R.id.btn_registro).setOnClickListener(v -> nav.navigate(R.id.action_primer_a_registro));
+        view.findViewById(R.id.btn_inicio_sesion).setOnClickListener(v -> nav.navigate(R.id.action_primer_a_login));
     }
 }

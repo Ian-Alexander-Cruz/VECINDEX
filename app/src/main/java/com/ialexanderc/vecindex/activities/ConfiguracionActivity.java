@@ -1,10 +1,7 @@
 package com.ialexanderc.vecindex.activities;
 
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.RadioGroup;
-import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.fragmentos.general.CambiarContra;
-import com.ialexanderc.vecindex.modelo.utilidades.VecindexApp;
 
 public class ConfiguracionActivity extends AppCompatActivity {
 
@@ -51,23 +47,6 @@ public class ConfiguracionActivity extends AppCompatActivity {
         findViewById(R.id.view_config_cambiar_contra).setOnClickListener(v -> {
             CambiarContra cambiarContra = new CambiarContra();
             cambiarContra.show(getSupportFragmentManager(), "cambiar_contra");
-        });
-
-        Spinner spinnerIdioma = findViewById(R.id.spinner_idioma);
-
-        boolean enEspanol = VecindexApp.idiomaActual().startsWith(VecindexApp.IDIOMA_ESPANOL);
-        spinnerIdioma.setSelection(enEspanol ? 0 : 1);
-
-        spinnerIdioma.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> padre, View vista, int posicion, long id) {
-                VecindexApp.aplicarIdioma(posicion == 1 ? VecindexApp.IDIOMA_INGLES : VecindexApp.IDIOMA_ESPANOL);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> padre) {
-                // El spinner siempre tiene una opción marcada, así que no hay nada que hacer.
-            }
         });
     }
 }
