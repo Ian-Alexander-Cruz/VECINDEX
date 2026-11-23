@@ -279,7 +279,6 @@
     <string name="cancelar">Cancel</string>
     <string name="editar_informacion">Edit information</string>
     <string name="apoyar_formato">Support · %1$d</string>
-    <string name="cargando_datos_progreso">Loading data... %1$d%%</string>
 
     <string name="ubicacion_comunidad">LOCATION</string>
     <string name="integrante_formato">%1$d/%2$d members</string>
@@ -293,4 +292,5 @@
     <string name="error_evento_tipo">Choose an event type</string>
     <string name="error_evento_fecha">Choose the date and time</string>
     <string name="error_evento_descripcion">Write a description of up to %1$d characters</string>
+    <string name="registrandose">Registrandose...</string>
 </resources>

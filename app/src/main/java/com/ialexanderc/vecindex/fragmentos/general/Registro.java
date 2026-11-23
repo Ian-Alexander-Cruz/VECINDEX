@@ -1,9 +1,8 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
-
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,16 +13,24 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
-import com.ialexanderc.vecindex.activities.HabitanteActivity;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
 
-import java.util.function.Predicate;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class Registro extends Fragment {
+    boolean exito = false;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -53,11 +60,18 @@ public class Registro extends Fragment {
 
 
         btnRegistro.setOnClickListener(v -> {
-
             if(!formulario.validar()){
                 Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
+
             } else{
-                irAActivityDerecha(requireActivity(), HabitanteActivity.class, true);
+                btnRegistro.setEnabled(false);
+                btnRegistro.setText(R.string.registrandose);
+                Habitante habitante = new Habitante();
+                habitante.setCorreo(etCorreo.getText().toString());
+                habitante.setContra(etContra.getText().toString());
+                habitante.setNombre(etNombre.getText().toString());
+                exito = false;
+                registrar(habitante, btnRegistro);
             }
 
 
@@ -66,6 +80,42 @@ public class Registro extends Fragment {
 
 
 
+    }
+
+    public void registrar(Habitante habitante, MaterialButton view){
+        habitante.registrar(new Callback<Habitante>() {
+            @Override
+            public void onResponse(Call<Habitante> call, Response<Habitante> response) {
+                Gson gson = new Gson();
+                if(response.isSuccessful() && response.body() != null){
+                    Log.d("VECINDEX", "Respuesta: " + gson.toJson(response.body()));
+                    Toast.makeText(view.getContext(), "Registrado Correctamente", Toast.LENGTH_SHORT).show();
+                    NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
+                }else {
+                    try {
+                        String crudo = response.errorBody() != null ? response.errorBody().string() : "";
+                        Log.d("VECINDEX", "HTTP" + response.code() + " -> " + crudo);
+                        JsonObject error = JsonParser.parseString(crudo).getAsJsonObject();
+                        Toast.makeText(view.getContext(), error.get("error").getAsString(), Toast.LENGTH_LONG).show();
+                    }catch (Exception e){
+                        Log.e("Vecindex", "No se pudo leer el error", e);
+                        Toast.makeText(view.getContext(), "Error HTTP " + response.code(), Toast.LENGTH_LONG).show();
+                    }
+                }
+                view.setEnabled(true);
+                view.setText(R.string.registrarse);
+            }
+
+            @Override
+            public void onFailure(Call<Habitante> call, Throwable t) {
+                if (!isAdded()) return;
+                view.setEnabled(true);
+                Log.e("VECINDEX", "Error de red", t);
+                Toast.makeText(requireContext(), "No se pudo conectar, intenta de nuevo", Toast.LENGTH_LONG).show();
+                view.setEnabled(true);
+                view.setText(R.string.registrarse);
+            }
+        });
     }
 
 
