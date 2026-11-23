@@ -2,17 +2,14 @@ package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 
-import com.ialexanderc.vecindex.fragmentos.api.IApiVecindex;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
 import java.util.Date;
 
 import retrofit2.Callback;
-import retrofit2.Retrofit;
-import retrofit2.converter.gson.GsonConverterFactory;
 
 public class Habitante extends Usuario implements Parcelable {
     private int id_habitante;
@@ -47,13 +44,7 @@ public class Habitante extends Usuario implements Parcelable {
     };
 
     public void registrar(Callback<Habitante> callback){
-        Retrofit rf = new Retrofit.Builder()
-                .baseUrl("https://vecindex-web.onrender.com")
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-        IApiVecindex api = rf.create(IApiVecindex.class);
-        api.registro(this).enqueue(callback);
-
+        ApiVecindex.getApi().registro(this).enqueue(callback);
     }
 
     public int getId_habitante() {
