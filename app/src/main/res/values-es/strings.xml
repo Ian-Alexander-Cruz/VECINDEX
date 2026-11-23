@@ -241,6 +241,7 @@
 
     <string name="error_generico">Ocurrió un error, intenta de nuevo</string>
     <string name="error_sin_conexion">No se pudo conectar con el servidor</string>
+    <string name="aviso_sin_conexion_lectura">Sin conexión: se muestran los datos guardados</string>
     <string name="aviso_ingresa_campos">Ingresa los campos correctamente</string>
     <string name="aviso_registrado">Registrado correctamente</string>
     <string name="error_http">Error HTTP %1$d</string>
