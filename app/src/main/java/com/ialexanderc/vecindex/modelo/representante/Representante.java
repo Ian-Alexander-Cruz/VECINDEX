@@ -1,0 +1,99 @@
+package com.ialexanderc.vecindex.modelo.representante;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
+import com.ialexanderc.vecindex.modelo.habitante.Usuario;
+
+import java.util.Date;
+
+public class Representante extends Usuario implements Parcelable {
+    int id_representante;
+    String constancia;
+    String vigencia;
+    int id_estado;
+
+    protected Representante(Parcel in) {
+        super(in);
+        id_representante = in.readInt();
+        constancia = in.readString();
+        vigencia = in.readString();
+        id_estado = in.readInt();
+    }
+
+    public Representante() {
+
+    }
+
+    public Representante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_representante, String constancia, String vigencia, int id_estado) {
+        super(id_usuario, rol, nombre, correo, contra, fecha_registro);
+        this.id_representante = id_representante;
+        this.constancia = constancia;
+        this.vigencia = vigencia;
+        this.id_estado = id_estado;
+    }
+
+    public Representante(Usuario usuario){
+        super(usuario.getId_usuario(), usuario.getRol(), usuario.getNombre(), usuario.getCorreo(), usuario.getContra(), usuario.getFecha_registro());
+    }
+
+    public static final Creator<Representante> CREATOR = new Creator<Representante>() {
+        @Override
+        public Representante createFromParcel(Parcel in) {
+            return new Representante(in);
+        }
+
+        @Override
+        public Representante[] newArray(int size) {
+            return new Representante[size];
+        }
+    };
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        escribirEn(dest);
+        dest.writeInt(id_representante);
+        dest.writeString(constancia);
+        dest.writeString(vigencia);
+        dest.writeInt(id_estado);
+    }
+
+    public int getId_representante() {
+        return id_representante;
+    }
+
+    public void setId_representante(int id_representante) {
+        this.id_representante = id_representante;
+    }
+
+    public String getConstancia() {
+        return constancia;
+    }
+
+    public void setConstancia(String constancia) {
+        this.constancia = constancia;
+    }
+
+    public String getVigencia() {
+        return vigencia;
+    }
+
+    public void setVigencia(String vigencia) {
+        this.vigencia = vigencia;
+    }
+
+    public int getId_estado() {
+        return id_estado;
+    }
+
+    public void setId_estado(int id_estado) {
+        this.id_estado = id_estado;
+    }
+}
