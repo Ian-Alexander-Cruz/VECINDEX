@@ -240,6 +240,10 @@
 
     <string name="error_generico">Ocurrió un error, intenta de nuevo</string>
     <string name="error_sin_conexion">No se pudo conectar con el servidor</string>
+    <string name="aviso_ingresa_campos">Ingresa los campos correctamente</string>
+    <string name="aviso_registrado">Registrado correctamente</string>
+    <string name="error_http">Error HTTP %1$d</string>
+    <string name="error_conectar_reintentar">No se pudo conectar, intenta de nuevo</string>
     <string name="error_servidor_iniciando">El servidor está iniciando, intenta de nuevo en unos segundos</string>
     <string name="error_sesion_vencida">Tu sesión venció. Inicia sesión de nuevo.</string>
     <string name="error_tipo_cuenta">No se pudo identificar el tipo de cuenta</string>

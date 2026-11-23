@@ -242,6 +242,10 @@
 
     <string name="error_generico">Something went wrong, please try again</string>
     <string name="error_sin_conexion">Could not connect to the server</string>
+    <string name="aviso_ingresa_campos">Fill in the fields correctly</string>
+    <string name="aviso_registrado">Successfully registered</string>
+    <string name="error_http">HTTP error %1$d</string>
+    <string name="error_conectar_reintentar">Could not connect, try again</string>
     <string name="error_servidor_iniciando">The server is starting, please try again in a few seconds</string>
     <string name="error_sesion_vencida">Your session expired. Please sign in again.</string>
     <string name="error_tipo_cuenta">Could not identify the account type</string>
