@@ -3,6 +3,7 @@ package com.ialexanderc.vecindex.fragmentos.api;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
+import retrofit2.Callback;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -26,5 +27,9 @@ public class ApiVecindex {
             api = rf.create(IApiVecindex.class);
         }
         return api;
+    }
+
+    public static void despertar(Callback<Void> callback){
+        getApi().estado().enqueue(callback);
     }
 }
