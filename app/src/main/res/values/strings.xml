@@ -293,4 +293,5 @@
     <string name="error_evento_tipo">Choose an event type</string>
     <string name="error_evento_fecha">Choose the date and time</string>
     <string name="error_evento_descripcion">Write a description of up to %1$d characters</string>
+    <string name="registrandose">Registrandose...</string>
 </resources>

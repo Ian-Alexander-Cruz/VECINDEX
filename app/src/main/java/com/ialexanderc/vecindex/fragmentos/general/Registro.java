@@ -60,12 +60,12 @@ public class Registro extends Fragment {
 
 
         btnRegistro.setOnClickListener(v -> {
-
             if(!formulario.validar()){
-
                 Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
 
             } else{
+                btnRegistro.setEnabled(false);
+                btnRegistro.setText(R.string.registrandose);
                 Habitante habitante = new Habitante();
                 habitante.setCorreo(etCorreo.getText().toString());
                 habitante.setContra(etContra.getText().toString());
@@ -102,6 +102,8 @@ public class Registro extends Fragment {
                         Toast.makeText(view.getContext(), "Error HTTP " + response.code(), Toast.LENGTH_LONG).show();
                     }
                 }
+                view.setEnabled(true);
+                view.setText(R.string.registrarse);
             }
 
             @Override
@@ -110,6 +112,8 @@ public class Registro extends Fragment {
                 view.setEnabled(true);
                 Log.e("VECINDEX", "Error de red", t);
                 Toast.makeText(requireContext(), "No se pudo conectar, intenta de nuevo", Toast.LENGTH_LONG).show();
+                view.setEnabled(true);
+                view.setText(R.string.registrarse);
             }
         });
     }
