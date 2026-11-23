@@ -7,6 +7,7 @@ import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.POST;
 
 public interface IApiVecindex {
@@ -18,4 +19,10 @@ public interface IApiVecindex {
 
     @POST("/api/usuario/login/movil")
     Call<JsonObject> login(@Body Usuario usuario);
+
+    @GET("/api/habitante/perfil")
+    Call<JsonObject> perfilHabitante(@Header("Authorization") String token);
+
+    @GET("/api/representante/perfil")
+    Call<JsonObject> perfilRepresentante(@Header("Authorization") String token);
 }
