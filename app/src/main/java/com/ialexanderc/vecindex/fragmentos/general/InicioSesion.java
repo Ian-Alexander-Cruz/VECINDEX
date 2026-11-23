@@ -39,12 +39,14 @@ public class InicioSesion extends Fragment {
         Formulario formulario = new Formulario(btnIniciarSesion, Color.parseColor("#201C4E"));
         formulario.agregar(etCorreo, txtCorreo, Validador::validarCorreo);
         formulario.agregar(etContra, txtContra, Validador::validarContra);
+        btnIniciarSesion.setOnClickListener(a->{
+            if (!formulario.validar()){
+                Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
+            }else{
+                Toast.makeText(view.getContext(), "Inicio de sesion correcto", Toast.LENGTH_SHORT).show();
+            }
+        });
 
-        if (!formulario.validar()){
-            Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
-        }else{
-            Toast.makeText(view.getContext(), "Inicio de sesion correcto", Toast.LENGTH_SHORT).show();
-        }
     }
 
     @Override
