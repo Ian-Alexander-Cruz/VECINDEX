@@ -22,8 +22,8 @@ public class Habitante extends Usuario implements Parcelable {
         super();
     }
 
-    public Habitante(int id_usuario, int id_rol, String nombre, String correo, String contra, Date fecha_registro, int id_habitante, int id_estado) {
-        super(id_usuario, id_rol, nombre, correo, contra, fecha_registro);
+    public Habitante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_habitante, int id_estado) {
+        super(id_usuario, rol, nombre, correo, contra, fecha_registro);
         this.id_habitante = id_habitante;
         this.id_estado = id_estado;
     }
@@ -34,7 +34,7 @@ public class Habitante extends Usuario implements Parcelable {
         id_estado = in.readInt();
     }
 
-    public static final Creator<Habitante> CREATOR = new Creator<Habitante>() {
+    public static final Creator<Habitante> CREATOR = new Creator<>() {
         @Override
         public Habitante createFromParcel(Parcel in) {
             return new Habitante(in);
