@@ -1,6 +1,8 @@
 package com.ialexanderc.vecindex.fragmentos.api;
 
+import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -9,8 +11,11 @@ import retrofit2.http.POST;
 
 public interface IApiVecindex {
     @GET("/")
-    public Call<Void> estado();
+    Call<Void> estado();
 
     @POST("/api/habitante")
-    public Call<Habitante> registro(@Body Habitante habitante);
+    Call<Habitante> registro(@Body Habitante habitante);
+
+    @POST("/api/usuario/login/movil")
+    Call<JsonObject> login(@Body Usuario usuario);
 }

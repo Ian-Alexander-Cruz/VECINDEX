@@ -80,6 +80,7 @@
     <string name="ayuda_crear_cuenta">Create your account</string>
     <string name="ayuda_crear_cuenta_texto">On the start screen tap Create a Common User account. We will ask for your name, your email and a password you must repeat. If a field does not meet the rules, you will see a red warning below it.\n\n• Name: letters and spaces only, 30 characters maximum.\n• Email: it must be a valid email.\n• Password: it must have an uppercase letter, a special character and a number.</string>
     <string name="iniciar_sesion">Sign in</string>
+    <string name="iniciando_sesion">Signing in…</string>
     <string name="ayuda_iniciar_sesion_texto">Enter your email and your password and tap Sign in. Depending on your user type you will enter the resident or the representative menu.</string>
     <string name="para_habitantes">FOR RESIDENTS</string>
     <string name="unirse_a_comunidad">Join a community</string>
@@ -242,6 +243,10 @@
 
     <string name="error_generico">Something went wrong, please try again</string>
     <string name="error_sin_conexion">Could not connect to the server</string>
+    <string name="aviso_ingresa_campos">Fill in the fields correctly</string>
+    <string name="aviso_registrado">Successfully registered</string>
+    <string name="error_http">HTTP error %1$d</string>
+    <string name="error_conectar_reintentar">Could not connect, try again</string>
     <string name="error_servidor_iniciando">The server is starting, please try again in a few seconds</string>
     <string name="error_sesion_vencida">Your session expired. Please sign in again.</string>
     <string name="error_tipo_cuenta">Could not identify the account type</string>

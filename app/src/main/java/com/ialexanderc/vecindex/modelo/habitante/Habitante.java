@@ -25,6 +25,10 @@ public class Habitante extends Usuario implements Parcelable {
         this.id_estado = id_estado;
     }
 
+    public Habitante(Usuario usuario){
+        super(usuario.getId_usuario(), usuario.getRol(), usuario.getNombre(), usuario.getCorreo(), usuario.getContra(), usuario.getFecha_registro());
+    }
+
     protected Habitante(Parcel in) {
         super(in);
         id_habitante = in.readInt();
