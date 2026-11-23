@@ -5,9 +5,13 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
+import com.google.gson.JsonObject;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import java.util.Date;
+
+import retrofit2.Callback;
 
 public class Representante extends Usuario implements Parcelable {
     int id_representante;
@@ -37,6 +41,10 @@ public class Representante extends Usuario implements Parcelable {
 
     public Representante(Usuario usuario){
         super(usuario.getId_usuario(), usuario.getRol(), usuario.getNombre(), usuario.getCorreo(), usuario.getContra(), usuario.getFecha_registro());
+    }
+
+    public void obtenerPerfil(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().perfilRepresentante("Bearer " + token).enqueue(callback);
     }
 
     public static final Creator<Representante> CREATOR = new Creator<Representante>() {

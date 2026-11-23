@@ -5,6 +5,7 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
+import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
 import java.util.Date;
@@ -49,6 +50,10 @@ public class Habitante extends Usuario implements Parcelable {
 
     public void registrar(Callback<Habitante> callback){
         ApiVecindex.getApi().registro(this).enqueue(callback);
+    }
+
+    public void obtenerPerfil(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().perfilHabitante("Bearer " + token).enqueue(callback);
     }
 
     public int getId_habitante() {
