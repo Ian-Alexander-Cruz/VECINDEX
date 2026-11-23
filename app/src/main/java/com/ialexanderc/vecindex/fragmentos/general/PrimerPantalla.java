@@ -12,24 +12,28 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.databinding.FragmentPrimerPantallaBinding;
 
 public class PrimerPantalla extends Fragment {
-
-    public PrimerPantalla() {
-
-    }
+    private FragmentPrimerPantallaBinding binding;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_primer_pantalla, container, false);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentPrimerPantallaBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         NavController nav = NavHostFragment.findNavController(this);
-        view.findViewById(R.id.btn_registro).setOnClickListener(v -> nav.navigate(R.id.action_primer_a_registro));
-        view.findViewById(R.id.btn_inicio_sesion).setOnClickListener(v -> nav.navigate(R.id.action_primer_a_login));
+        binding.btnRegistro.setOnClickListener(v -> nav.navigate(R.id.action_primer_a_registro));
+        binding.btnInicioSesion.setOnClickListener(v -> nav.navigate(R.id.action_primer_a_login));
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

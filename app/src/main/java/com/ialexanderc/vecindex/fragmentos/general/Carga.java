@@ -15,30 +15,15 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
 import java.util.Random;
 
-public class Carga extends Fragment {
-    //SIMULACION DE CARGA DE DATOS, SOLO PARA LA ENTREGA DE FRONT
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Random random = new Random();
-    private ProgressBar barra;
-    private TextView texto;
-    private int progreso = 0;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
-    private final Runnable paso = new Runnable() {
-        @Override public void run() {
-            progreso = Math.min(100, progreso + 5 + random.nextInt(15));
-            barra.setProgress(progreso);
-            texto.setText("Cargando datos... " + progreso + "%");
-            if (progreso < 100) {
-                handler.postDelayed(this, 150 + random.nextInt(250));
-            } else {
-                handler.postDelayed(() -> NavHostFragment.findNavController(Carga.this)
-                        .navigate(R.id.action_carga_a_primer), 300);
-            }
-        }
-    };
+public class Carga extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -48,21 +33,21 @@ public class Carga extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        barra = view.findViewById(R.id.pb_estado_carga);
-        texto = view.findViewById(R.id.txt_cargando_info);
+        ApiVecindex.despertar(new Callback<>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                irAPrimerPantalla();
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                irAPrimerPantalla();
+            }
+        });
 
     }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        handler.post(paso);
+    private void irAPrimerPantalla(){
+        if(!isAdded()) return;
+        NavHostFragment.findNavController(this).navigate(R.id.action_carga_a_primer);
     }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        handler.removeCallbacksAndMessages(null);
-    }
-
 }
