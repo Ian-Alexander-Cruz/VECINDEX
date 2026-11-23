@@ -28,6 +28,7 @@ import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.Calendar;
 import java.util.Locale;
+import java.util.ArrayList;
 
 public class CrearEvento extends DialogFragment {
 
@@ -53,7 +54,8 @@ public class CrearEvento extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        RepresentanteViewModel vm = new ViewModelProvider(this).get(RepresentanteViewModel.class);
+
+        RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
 
 
         EditText etTitulo = view.findViewById(R.id.et_titulo_evento);
@@ -101,10 +103,13 @@ public class CrearEvento extends DialogFragment {
                 Log.d("CrearEvento", "Evento: " + evento.getTitulo() + " | " + evento.getFechaEvento()
                         + " | tipo " + evento.getIdTipoEvento());
 
-                vm.getEventos().observe(getActivity(), eventos->{
-                    eventos.add(evento);
-                    vm.setEventos(eventos);
-                });
+                ArrayList<Evento> lista = vm.getEventos().getValue();
+                if (lista == null){
+                    lista = new ArrayList<>();
+                }
+                lista.add(evento);
+                vm.setEventos(lista);
+
                 Toast.makeText(view.getContext(), "Evento creado", Toast.LENGTH_SHORT).show();
                 dismiss();
             }
