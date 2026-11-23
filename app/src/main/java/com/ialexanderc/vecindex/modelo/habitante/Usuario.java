@@ -1,11 +1,14 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.os.Parcel;
-import android.os.Parcelable;
 
+import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
 import java.util.Date;
+
+import retrofit2.Callback;
 
 public class Usuario {
     private int id_usuario;
@@ -27,6 +30,10 @@ public class Usuario {
         this.correo = correo;
         this.contra = contra;
         this.fecha_registro = fecha_registro;
+    }
+
+    public void iniciarSesion(Callback<JsonObject> callback){
+        ApiVecindex.getApi().login(this).enqueue(callback);
     }
 
     protected Usuario(Parcel in) {
