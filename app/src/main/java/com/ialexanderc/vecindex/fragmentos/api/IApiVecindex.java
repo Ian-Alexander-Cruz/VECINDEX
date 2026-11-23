@@ -9,8 +9,8 @@ import retrofit2.http.POST;
 
 public interface IApiVecindex {
     @GET("/")
-    public Call<Void> estado();
+    Call<Void> estado();
 
     @POST("/api/habitante")
-    public Call<Habitante> registro(@Body Habitante habitante);
+    Call<Habitante> registro(@Body Habitante habitante);
 }

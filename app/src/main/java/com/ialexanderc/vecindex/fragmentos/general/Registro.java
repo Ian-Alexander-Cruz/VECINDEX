@@ -78,12 +78,10 @@ public class Registro extends Fragment {
 
         });
 
-
-
     }
 
     public void registrar(Habitante habitante, MaterialButton view){
-        habitante.registrar(new Callback<Habitante>() {
+        habitante.registrar(new Callback<>() {
             @Override
             public void onResponse(Call<Habitante> call, Response<Habitante> response) {
                 Gson gson = new Gson();
