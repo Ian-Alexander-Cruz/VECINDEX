@@ -3,6 +3,7 @@ package com.ialexanderc.vecindex.activities;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,11 +23,13 @@ import com.ialexanderc.vecindex.fragmentos.representante.InicioRep;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
+import com.ialexanderc.vecindex.modelo.habitante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.Arrays;
+import java.util.Date;
 
 public class RepresentanteActivity extends AppCompatActivity {
 
@@ -116,7 +119,17 @@ public class RepresentanteActivity extends AppCompatActivity {
             } else if (id == R.id.nav_configuracion) {
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
                 return true;
+            } else if(id == R.id.nav_perfil){
+                Intent intent = new Intent(this, PerfilActivity.class);
+
+                Representante representante = new Representante(7, "Representante", "Pepe", "repre@gmail.com", "Contra", null, 10, 1);
+                intent.putExtra("REPRESENTANTE", representante);
+
+                startActivity(intent);
+
+                overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
             }
+
             return false;
         });
     }
