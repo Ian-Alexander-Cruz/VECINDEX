@@ -92,8 +92,7 @@ public class CrearEvento extends DialogFragment {
                         spinnerTipo.getSelectedItemPosition(),
                         titulo,
                         descripcion.isEmpty() ? null : descripcion,
-                        fecha,
-                        false);
+                        fecha);
 
                 Log.d("CrearEvento", "Evento: " + evento.getTitulo() + " | " + evento.getFechaEvento()
                         + " | tipo " + evento.getIdTipoEvento());
