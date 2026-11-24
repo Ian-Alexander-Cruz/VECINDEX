@@ -24,6 +24,7 @@
         <item>English</item>
     </string-array>
     <string-array name="tipo_peticion">
+        <item>Select an option</item>
         <item>Sidewalks</item>
         <item>Gardens</item>
         <item>Ground</item>
