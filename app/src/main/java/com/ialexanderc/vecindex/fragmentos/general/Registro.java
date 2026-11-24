@@ -20,6 +20,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.databinding.FragmentRegistroBinding;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
@@ -29,68 +30,59 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class Registro extends Fragment {
+    FragmentRegistroBinding binding;
     boolean exito = false;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_registro, container, false);
+        binding = FragmentRegistroBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        EditText etNombre = view.findViewById(R.id.et_nombre);
-        EditText etCorreo = view.findViewById(R.id.et_correo);
-        EditText etContra = view.findViewById(R.id.et_contra);
-        EditText etContraR = view.findViewById(R.id.et_contra_r);
-        TextView txtNombre = view.findViewById(R.id.txt_nombre);
-        TextView txtCorreo = view.findViewById(R.id.txt_correo);
-        TextView txtContra = view.findViewById(R.id.txt_err_contra);
-        TextView txtContraR = view.findViewById(R.id.txt_err_contra_r);
-
-        MaterialButton btnRegistro = view.findViewById(R.id.btn_registro);
-
-        Formulario formulario = new Formulario(btnRegistro, Color.parseColor("#201C4E"));
-        formulario.agregar(etNombre, txtNombre, Validador::validarNombre);
-        formulario.agregar(etCorreo, txtCorreo, Validador::validarCorreo);
-        formulario.agregar(etContra, txtContra, Validador::validarContra);
-        formulario.agregar(etContraR, txtContraR, s -> s.equals(etContra.getText().toString()));
+        Formulario formulario = new Formulario(binding.btnRegistro, Color.parseColor("#201C4E"));
+        formulario.agregar(binding.etNombre, binding.txtErrNombre, Validador::validarNombre);
+        formulario.agregar(binding.etCorreo, binding.txtErrCorreo, Validador::validarCorreo);
+        formulario.agregar(binding.etContra, binding.txtErrContra, Validador::validarContra);
+        formulario.agregar(binding.etContraR, binding.txtErrContraR, s -> s.equals(binding.etContra.getText().toString()));
 
 
-        btnRegistro.setOnClickListener(v -> {
+        binding.btnRegistro.setOnClickListener(v -> {
             if(!formulario.validar()){
-                Toast.makeText(view.getContext(), "Ingresa los campos correctamente", Toast.LENGTH_SHORT).show();
+                Toast.makeText(view.getContext(), R.string.aviso_ingresa_campos, Toast.LENGTH_SHORT).show();
 
             } else{
-                btnRegistro.setEnabled(false);
-                btnRegistro.setText(R.string.registrandose);
+                binding.btnRegistro.setEnabled(false);
+                binding.btnRegistro.setText(R.string.registrandose);
                 Habitante habitante = new Habitante();
-                habitante.setCorreo(etCorreo.getText().toString());
-                habitante.setContra(etContra.getText().toString());
-                habitante.setNombre(etNombre.getText().toString());
+                habitante.setCorreo(binding.etCorreo.getText().toString());
+                habitante.setContra(binding.etContra.getText().toString());
+                habitante.setNombre(binding.etNombre.getText().toString());
                 exito = false;
-                registrar(habitante, btnRegistro);
+                registrar(habitante, binding.btnRegistro);
             }
 
 
 
         });
 
-
-
     }
 
     public void registrar(Habitante habitante, MaterialButton view){
-        habitante.registrar(new Callback<Habitante>() {
+        habitante.registrar(new Callback<>() {
             @Override
             public void onResponse(Call<Habitante> call, Response<Habitante> response) {
                 Gson gson = new Gson();
+                if(!isAdded()) return;
                 if(response.isSuccessful() && response.body() != null){
                     Log.d("VECINDEX", "Respuesta: " + gson.toJson(response.body()));
-                    Toast.makeText(view.getContext(), "Registrado Correctamente", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(view.getContext(), R.string.aviso_registrado, Toast.LENGTH_SHORT).show();
                     NavHostFragment.findNavController(Registro.this).navigate(R.id.action_registro_a_login);
+                    return;
                 }else {
                     try {
                         String crudo = response.errorBody() != null ? response.errorBody().string() : "";
@@ -99,7 +91,7 @@ public class Registro extends Fragment {
                         Toast.makeText(view.getContext(), error.get("error").getAsString(), Toast.LENGTH_LONG).show();
                     }catch (Exception e){
                         Log.e("Vecindex", "No se pudo leer el error", e);
-                        Toast.makeText(view.getContext(), "Error HTTP " + response.code(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(view.getContext(), getString(R.string.error_http, response.code()), Toast.LENGTH_LONG).show();
                     }
                 }
                 view.setEnabled(true);
@@ -111,12 +103,16 @@ public class Registro extends Fragment {
                 if (!isAdded()) return;
                 view.setEnabled(true);
                 Log.e("VECINDEX", "Error de red", t);
-                Toast.makeText(requireContext(), "No se pudo conectar, intenta de nuevo", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), R.string.error_conectar_reintentar, Toast.LENGTH_LONG).show();
                 view.setEnabled(true);
                 view.setText(R.string.registrarse);
             }
         });
     }
 
-
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

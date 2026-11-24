@@ -18,14 +18,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.ialexanderc.vecindex.R;
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.modelo.general.Evento;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
+import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.Calendar;
 import java.util.Locale;
+import java.util.ArrayList;
 
 public class CrearEvento extends DialogFragment {
 
@@ -36,6 +39,7 @@ public class CrearEvento extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
+
         if (getDialog() != null && getDialog().getWindow() != null) {
             getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             getDialog().getWindow().setLayout(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -51,6 +55,9 @@ public class CrearEvento extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
+
 
         EditText etTitulo = view.findViewById(R.id.et_titulo_evento);
         EditText etDescripcion = view.findViewById(R.id.et_descripcion_evento);
@@ -96,6 +103,13 @@ public class CrearEvento extends DialogFragment {
 
                 Log.d("CrearEvento", "Evento: " + evento.getTitulo() + " | " + evento.getFechaEvento()
                         + " | tipo " + evento.getIdTipoEvento());
+
+                ArrayList<Evento> lista = vm.getEventos().getValue();
+                if (lista == null){
+                    lista = new ArrayList<>();
+                }
+                lista.add(evento);
+                vm.setEventos(lista);
 
                 Toast.makeText(view.getContext(), "Evento creado", Toast.LENGTH_SHORT).show();
                 dismiss();

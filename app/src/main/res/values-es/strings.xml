@@ -79,6 +79,7 @@
     <string name="ayuda_crear_cuenta">Crear tu cuenta</string>
     <string name="ayuda_crear_cuenta_texto">En la pantalla de inicio toca Crea una cuenta de Usuario Común. Te pediremos tu nombre, tu correo y una contraseña que debes repetir. Si un campo no cumple las reglas, verás un aviso en rojo debajo de él.\n\n• Nombre: solo letras y espacios, máximo 30 caracteres.\n• Correo: debe ser un correo válido.\n• Contraseña: debe tener una mayúscula, un carácter especial y un número.</string>
     <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="iniciando_sesion">Iniciando sesión…</string>
     <string name="ayuda_iniciar_sesion_texto">Escribe tu correo y tu contraseña y toca Iniciar sesión. Según tu tipo de usuario entrarás al menú de habitante o al de representante.</string>
     <string name="para_habitantes">PARA HABITANTES</string>
     <string name="unirse_a_comunidad">Unirse a una comunidad</string>
@@ -240,6 +241,11 @@
 
     <string name="error_generico">Ocurrió un error, intenta de nuevo</string>
     <string name="error_sin_conexion">No se pudo conectar con el servidor</string>
+    <string name="aviso_sin_conexion_lectura">Sin conexión: se muestran los datos guardados</string>
+    <string name="aviso_ingresa_campos">Ingresa los campos correctamente</string>
+    <string name="aviso_registrado">Registrado correctamente</string>
+    <string name="error_http">Error HTTP %1$d</string>
+    <string name="error_conectar_reintentar">No se pudo conectar, intenta de nuevo</string>
     <string name="error_servidor_iniciando">El servidor está iniciando, intenta de nuevo en unos segundos</string>
     <string name="error_sesion_vencida">Tu sesión venció. Inicia sesión de nuevo.</string>
     <string name="error_tipo_cuenta">No se pudo identificar el tipo de cuenta</string>

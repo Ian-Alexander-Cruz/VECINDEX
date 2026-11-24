@@ -2,16 +2,15 @@ package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 
+import com.google.gson.JsonObject;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
 import java.util.Date;
 
 import retrofit2.Callback;
-import retrofit2.Retrofit;
-import retrofit2.converter.gson.GsonConverterFactory;
 
 public class Habitante extends Usuario implements Parcelable {
     private int id_habitante;
@@ -27,13 +26,17 @@ public class Habitante extends Usuario implements Parcelable {
         this.id_estado = id_estado;
     }
 
+    public Habitante(Usuario usuario){
+        super(usuario.getId_usuario(), usuario.getRol(), usuario.getNombre(), usuario.getCorreo(), usuario.getContra(), usuario.getFecha_registro());
+    }
+
     protected Habitante(Parcel in) {
         super(in);
         id_habitante = in.readInt();
         id_estado = in.readInt();
     }
 
-    public static final Creator<Habitante> CREATOR = new Creator<Habitante>() {
+    public static final Creator<Habitante> CREATOR = new Creator<>() {
         @Override
         public Habitante createFromParcel(Parcel in) {
             return new Habitante(in);
@@ -45,7 +48,13 @@ public class Habitante extends Usuario implements Parcelable {
         }
     };
 
+    public void registrar(Callback<Habitante> callback){
+        ApiVecindex.getApi().registro(this).enqueue(callback);
+    }
 
+    public void obtenerPerfil(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().perfilHabitante("Bearer " + token).enqueue(callback);
+    }
 
     public int getId_habitante() {
         return id_habitante;
