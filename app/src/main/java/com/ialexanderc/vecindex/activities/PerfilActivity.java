@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
-import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 public class PerfilActivity extends AppCompatActivity {
 

@@ -8,8 +8,6 @@ import androidx.annotation.NonNull;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
-import java.util.Date;
-
 import retrofit2.Callback;
 
 public class Habitante extends Usuario implements Parcelable {

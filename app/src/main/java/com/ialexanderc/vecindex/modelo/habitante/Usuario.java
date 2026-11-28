@@ -40,7 +40,6 @@ public class Usuario {
         nombre = in.readString();
         correo = in.readString();
         contra = in.readString();
-        long f = in.readLong();
         fecha_registro = in.readString();
     }
 

@@ -27,6 +27,7 @@ import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitante
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
@@ -110,7 +111,11 @@ public class HabitanteActivity extends AppCompatActivity {
             drawer.closeDrawer(GravityCompat.START);
             int id = item.getItemId();
 
-            if (id == R.id.nav_cerrar_sesion) irAActivityIzquierda(this, Acceso.class, true);
+            if (id == R.id.nav_cerrar_sesion){
+                irAActivityIzquierda(this, Acceso.class, true);
+                Sesion.cerrar(this);
+            }
+
             else if (id == R.id.nav_configuracion){
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
             } else if(id == R.id.nav_perfil){

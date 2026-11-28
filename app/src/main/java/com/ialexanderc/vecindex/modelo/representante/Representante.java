@@ -9,8 +9,6 @@ import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
-import java.util.Date;
-
 import retrofit2.Callback;
 
 public class Representante extends Usuario implements Parcelable {
