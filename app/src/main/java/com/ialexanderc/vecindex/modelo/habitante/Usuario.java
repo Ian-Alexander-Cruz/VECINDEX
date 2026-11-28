@@ -6,8 +6,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
-import java.util.Date;
-
 import retrofit2.Callback;
 
 public class Usuario {
@@ -17,13 +15,13 @@ public class Usuario {
     private String correo;
     @SerializedName("contrasena")
     private String contra;
-    private Date fecha_registro;
+    private String fecha_registro;
 
 
     public Usuario() {
     }
 
-    public Usuario(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro) {
+    public Usuario(int id_usuario, String rol, String nombre, String correo, String contra, String fecha_registro) {
         this.id_usuario = id_usuario;
         this.rol = rol;
         this.nombre = nombre;
@@ -43,7 +41,7 @@ public class Usuario {
         correo = in.readString();
         contra = in.readString();
         long f = in.readLong();
-        fecha_registro = f == -1 ? null : new Date(f);
+        fecha_registro = in.readString();
     }
 
     protected void escribirEn(Parcel dest) {
@@ -52,7 +50,7 @@ public class Usuario {
         dest.writeString(nombre);
         dest.writeString(correo);
         dest.writeString(contra);
-        dest.writeLong(fecha_registro == null ? -1 : fecha_registro.getTime());
+        dest.writeString(fecha_registro);
     }
 
     public int getId_usuario() {
@@ -95,11 +93,11 @@ public class Usuario {
         this.contra = contra;
     }
 
-    public Date getFecha_registro() {
+    public String getFecha_registro() {
         return fecha_registro;
     }
 
-    public void setFecha_registro(Date fecha_registro) {
+    public void setFecha_registro(String fecha_registro) {
         this.fecha_registro = fecha_registro;
     }
 }

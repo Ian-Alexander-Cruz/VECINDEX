@@ -31,7 +31,7 @@ public class Representante extends Usuario implements Parcelable {
 
     }
 
-    public Representante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_representante, String constancia, String vigencia, int id_estado) {
+    public Representante(int id_usuario, String rol, String nombre, String correo, String contra, String fecha_registro, int id_representante, String constancia, String vigencia, int id_estado) {
         super(id_usuario, rol, nombre, correo, contra, fecha_registro);
         this.id_representante = id_representante;
         this.constancia = constancia;

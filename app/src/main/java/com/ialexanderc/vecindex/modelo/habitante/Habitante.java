@@ -20,7 +20,7 @@ public class Habitante extends Usuario implements Parcelable {
         super();
     }
 
-    public Habitante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_habitante, int id_estado) {
+    public Habitante(int id_usuario, String rol, String nombre, String correo, String contra, String fecha_registro, int id_habitante, int id_estado) {
         super(id_usuario, rol, nombre, correo, contra, fecha_registro);
         this.id_habitante = id_habitante;
         this.id_estado = id_estado;
