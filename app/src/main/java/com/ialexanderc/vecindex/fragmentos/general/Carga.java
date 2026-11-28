@@ -1,5 +1,7 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
+import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12,14 +14,19 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.HabitanteActivity;
 import com.ialexanderc.vecindex.activities.RepresentanteActivity;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -71,9 +78,12 @@ public class Carga extends Fragment {
             public void onFailure(Call<JsonObject> call, Throwable t) {
                 if (!isAdded()) return;
                 Toast.makeText(requireContext(), R.string.aviso_sin_conexion_lectura, Toast.LENGTH_LONG).show();
-                //Todo: Lo hago cuando implemente la bd
-                startActivity(new Intent(requireContext(), "habitante".equals(rol) ? HabitanteActivity.class : RepresentanteActivity.class));
-                requireActivity().finish();
+                if("habitante".equals(rol)){
+                    abrirHabitanteLocal();
+                }else {
+                    startActivity(new Intent(requireContext(),RepresentanteActivity.class));
+                    requireActivity().finish();
+                }
             }
         };
     }
@@ -82,19 +92,62 @@ public class Carga extends Fragment {
         int idUsuario = dato.get("id_usuario").getAsInt();
         String nombre = dato.get("nombre").getAsString();
         String correo = dato.get("correo").getAsString();
+        String fechaRegistro = texto(dato, "fecha_registro");
         int idEstado = dato.get("id_estado").getAsInt();
-        Intent intent;
         if ("habitante".equals(rol)) {
-            Habitante habitante = new Habitante(idUsuario, rol, nombre, correo, null, null, dato.get("id_habitante").getAsInt(), idEstado);
-            intent = new Intent(requireContext(), HabitanteActivity.class);
-            intent.putExtra("HABITANTE", habitante);
+            Habitante habitante = new Habitante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_habitante").getAsInt(), idEstado);
+            List<Membresia> membresias = new ArrayList<>();
+            for (JsonElement elemento : dato.getAsJsonArray("membresias")) {
+                JsonObject m = elemento.getAsJsonObject();
+                membresias.add(new Membresia(
+                        m.get("id_integrante").getAsInt(),
+                        m.get("id_estado").getAsInt(),
+                        m.get("id_comunidad").getAsInt(),
+                        m.get("silenciado").getAsBoolean(),
+                        texto(m, "fecha_solicitud"),
+                        texto(m, "estado"),
+                        texto(m, "comunidad")));
+            }
+            Context contexto = requireContext().getApplicationContext();
+            new Thread(() -> {
+                habitante.guardarLocal(contexto, membresias);
+                Activity actividad = getActivity();
+                if (actividad == null) return;
+                actividad.runOnUiThread(() -> {
+                    if (isAdded()) abrirHabitante(habitante);
+                });
+            }).start();
         } else {
-            Representante representante = new Representante(idUsuario, rol, nombre, correo, null, null, dato.get("id_representante").getAsInt(), null, null, idEstado);
-            intent = new Intent(requireContext(), RepresentanteActivity.class);
+            Representante representante = new Representante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_representante").getAsInt(), null, null, idEstado);
+            Intent intent = new Intent(requireContext(), RepresentanteActivity.class);
             intent.putExtra("REPRESENTANTE", representante);
+            startActivity(intent);
+            requireActivity().finish();
         }
+    }
+
+    private void abrirHabitanteLocal() {
+        Context contexto = requireContext().getApplicationContext();
+        new Thread(() -> {
+            Habitante habitante = Habitante.obtenerLocal(contexto);
+            Activity actividad = getActivity();
+            if (actividad == null) return;
+            actividad.runOnUiThread(() -> {
+                if (isAdded()) abrirHabitante(habitante);
+            });
+        }).start();
+    }
+
+    private void abrirHabitante(Habitante habitante) {
+        Intent intent = new Intent(requireContext(), HabitanteActivity.class);
+        if (habitante != null) intent.putExtra("HABITANTE", habitante);
         startActivity(intent);
         requireActivity().finish();
+    }
+
+    private String texto(JsonObject objeto, String clave) {
+        JsonElement valor = objeto.get(clave);
+        return valor == null || valor.isJsonNull() ? null : valor.getAsString();
     }
 
     private void despertar(){
