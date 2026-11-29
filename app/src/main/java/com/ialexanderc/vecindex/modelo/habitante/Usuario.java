@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 
+import retrofit2.Call;
 import retrofit2.Callback;
 
 public class Usuario {
@@ -32,6 +33,10 @@ public class Usuario {
 
     public void iniciarSesion(Callback<JsonObject> callback){
         ApiVecindex.getApi().login(this).enqueue(callback);
+    }
+
+    public void editarPerfil(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().editarPerfil("Bearer " + token, this).enqueue(callback);
     }
 
     protected Usuario(Parcel in) {
