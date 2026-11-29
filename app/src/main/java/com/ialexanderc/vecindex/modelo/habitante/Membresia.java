@@ -3,10 +3,11 @@ package com.ialexanderc.vecindex.modelo.habitante;
 import android.content.Context;
 
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
+import com.ialexanderc.vecindex.modelo.utilidades.membresias.ItemInicio;
 
 import java.util.List;
 
-public class Membresia {
+public class Membresia implements ItemInicio {
     private int id_integrante;
     private int id_estado;
     private int id_comunidad;
@@ -102,5 +103,10 @@ public class Membresia {
 
     public void setComunidad(String comunidad) {
         this.comunidad = comunidad;
+    }
+
+    @Override
+    public int gettipoItem() {
+        return id_estado == 1 ? TIPO_COMUNIDAD : TIPO_SOLICITUD;
     }
 }
