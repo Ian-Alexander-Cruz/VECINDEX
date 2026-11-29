@@ -30,9 +30,16 @@ public class Membresia {
 
     public static List<Membresia> obtenerLocales(Context context){
         IntegranteDAO integranteDAO = new IntegranteDAO(context);
-        List<Membresia> membresias = integranteDAO.obtenerTodas();
+        List<Membresia> membresias = integranteDAO.obtenerMembresias();
         integranteDAO.cerrar();
         return membresias;
+    }
+
+    public static List<Membresia> obtenerSolicitudesLocales(Context context){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        List<Membresia> solicitudes = integranteDAO.obtenerSolicitudes();
+        integranteDAO.cerrar();
+        return solicitudes;
     }
 
     public int getId_integrante() {

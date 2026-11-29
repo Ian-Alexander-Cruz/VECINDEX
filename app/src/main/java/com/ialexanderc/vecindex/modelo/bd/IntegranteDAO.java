@@ -33,7 +33,15 @@ public class IntegranteDAO {
         }
     }
 
-    public List<Membresia> obtenerTodas(){
+    public List<Membresia> obtenerMembresias(){
+        return obtener(VecindexDbHelper.COLUMN_ID_ESTADO + " = ?");
+    }
+
+    public List<Membresia> obtenerSolicitudes(){
+        return obtener(VecindexDbHelper.COLUMN_ID_ESTADO + " != ?");
+    }
+
+    private List<Membresia> obtener(String seleccion){
         List<Membresia> lista = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
@@ -48,7 +56,7 @@ public class IntegranteDAO {
         };
 
         Cursor cursor = db.query(VecindexDbHelper.TABLE_INTEGRANTES, columnas,
-                null, null, null, null, VecindexDbHelper.COLUMN_COMUNIDAD + " ASC");
+                seleccion, new String[]{"1"}, null, null, VecindexDbHelper.COLUMN_COMUNIDAD + " ASC");
 
         if (cursor != null) {
             while (cursor.moveToNext()) {
