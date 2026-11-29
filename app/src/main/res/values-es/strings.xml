@@ -59,6 +59,8 @@
     <string name="tu_correo">Tu correo</string>
     <string name="correo_invalido">Introduce un correo válido</string>
     <string name="rol">Rol: —</string>
+    <string name="rol_valor">Rol: %1$s</string>
+    <string name="perfil_actualizado">Perfil actualizado</string>
     <string name="guardar_cambios">Guardar cambios</string>
     <string name="cuenta">CUENTA</string>
     <string name="eliminar_cuenta_aviso">Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella.</string>

@@ -76,6 +76,13 @@ public class Habitante extends Usuario implements Parcelable {
         return habitante;
     }
 
+    @Override
+    public void actualizarLocal(Context context){
+        HabitanteDAO habitanteDAO = new HabitanteDAO(context);
+        habitanteDAO.guardar(this);
+        habitanteDAO.cerrar();
+    }
+
     public int getId_habitante() {
         return id_habitante;
     }
