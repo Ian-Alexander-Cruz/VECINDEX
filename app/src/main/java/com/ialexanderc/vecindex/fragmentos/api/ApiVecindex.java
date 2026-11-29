@@ -1,7 +1,13 @@
 package com.ialexanderc.vecindex.fragmentos.api;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
 import com.google.gson.JsonParser;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
@@ -9,6 +15,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+import retrofit2.http.Url;
 
 public class ApiVecindex {
     private static final String URL_BASE = "https://vecindex-web.onrender.com";
@@ -42,5 +49,16 @@ public class ApiVecindex {
 
     public static void despertar(Callback<Void> callback){
         getApi().estado().enqueue(callback);
+    }
+
+    public static Bitmap descargarImagen(String url, int reduccion){
+        if(url == null)return null;
+        BitmapFactory.Options opciones = new BitmapFactory.Options();
+        opciones.inSampleSize = reduccion;
+        try (InputStream entrada = new URL(url).openStream()){
+            return BitmapFactory.decodeStream(entrada, null, opciones);
+        }catch (IOException e){
+            return null;
+        }
     }
 }

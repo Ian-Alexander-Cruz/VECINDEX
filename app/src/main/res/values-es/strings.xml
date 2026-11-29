@@ -314,4 +314,10 @@
     <string name="codigo_invalido">El código no es válido.</string>
     <string name="codigo_no_encontrado">No encontramos una comunidad con ese código.</string>
     <string name="ya_en_comunidad">Ya perteneces a esta comunidad o tienes una solicitud pendiente.</string>
+    <string name="cupo_habitantes">Cupo: %1$d habitantes</string>
+    <string name="apoyar_cantidad">Apoyar (%1$d)</string>
+    <string name="apoyada_cantidad">Apoyada (%1$d)</string>
+    <string name="encuesta_cierra">Cierra el %1$s</string>
+    <string name="encuesta_cerrada">Cerrada</string>
+    <string name="sin_contenido">Todavía no hay nada aquí</string>
 </resources>

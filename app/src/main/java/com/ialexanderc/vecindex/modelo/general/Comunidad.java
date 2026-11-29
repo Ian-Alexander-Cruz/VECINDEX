@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
+import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,13 +14,18 @@ import java.util.List;
 
 import retrofit2.Callback;
 
-public class Comunidad {
+public class Comunidad implements ItemsInicioHab {
     private int id_comunidad;
     private String nombre;
     private String descripcion;
     private String codigo;
     private String foto;
     private transient Bitmap imagen;
+    private int maximo_habitantes;
+
+    public static void obtener(String token, int idComunidad, Callback<Comunidad> callback){
+        ApiVecindex.getApi().obtenerComunidad("Bearer " + token, idComunidad).enqueue(callback);
+    }
 
     public Comunidad() {
     }
@@ -28,19 +34,20 @@ public class Comunidad {
         ApiVecindex.getApi().listarComunidades("Bearer " + token).enqueue(callback);
     }
 
+    public int getMaximo_habitantes() { return maximo_habitantes; }
+
+    @Override
+    public int getTipoItem() { return COMUNIDAD; }
+
+    @Override
+    public String getFecha() { return null; }
+
     public void solicitarIngreso(String token, Callback<Membresia> callback){
         ApiVecindex.getApi().solicitarIngreso("Bearer " + token, id_comunidad).enqueue(callback);
     }
 
     public Bitmap descargarFoto(){
-        if(imagen != null || foto == null) return imagen;
-        BitmapFactory.Options opciones = new BitmapFactory.Options();
-        opciones.inSampleSize = 4;
-        try(InputStream entrada = new URL(foto).openStream()){
-            imagen = BitmapFactory.decodeStream(entrada, null, opciones);
-        }catch (IOException e){
-            imagen = null;
-        }
+        if(imagen == null) imagen = ApiVecindex.descargarImagen(foto, 4);
         return imagen;
     }
 

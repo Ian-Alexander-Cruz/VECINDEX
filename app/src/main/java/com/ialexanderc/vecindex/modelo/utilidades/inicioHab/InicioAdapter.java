@@ -1,38 +1,69 @@
 package com.ialexanderc.vecindex.modelo.utilidades.inicioHab;
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.databinding.ItemComunidadBinding;
 import com.ialexanderc.vecindex.databinding.ItemEncuestaBinding;
+import com.ialexanderc.vecindex.databinding.ItemOpcionEncuestaBinding;
 import com.ialexanderc.vecindex.databinding.ItemPeticionBinding;
 import com.ialexanderc.vecindex.databinding.ItemPublicacionBinding;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
+import com.ialexanderc.vecindex.modelo.general.Encuesta;
+import com.ialexanderc.vecindex.modelo.general.OpcionEncuesta;
+import com.ialexanderc.vecindex.modelo.general.Peticion;
+import com.ialexanderc.vecindex.modelo.general.Publicacion;
 
 import java.util.List;
-import java.util.function.Consumer;
 
-
-//TODO: Cascaron para el recyclerView
 public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    List<ItemsInicioHab> items;
-    Consumer<ItemsInicioHab> accion;
+    private List<ItemsInicioHab> items;
 
-    @NonNull
-    @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return null;
+    public InicioAdapter(List<ItemsInicioHab> items) {
+        this.items = items;
+    }
+
+    public void actualizar(List<ItemsInicioHab> nuevos) {
+        items = nuevos;
+        notifyDataSetChanged();
     }
 
     @Override
     public int getItemViewType(int position) {
-        return super.getItemViewType(position);
+        return items.get(position).getTipoItem();
+    }
+
+    @NonNull
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        if(viewType == ItemsInicioHab.COMUNIDAD)
+            return new CabeceraViewHolder(ItemComunidadBinding.inflate(inflater, parent, false));
+        if(viewType == ItemsInicioHab.PUBLICACIONES)
+            return new PublicacionViewHolder(ItemPublicacionBinding.inflate(inflater, parent, false));
+        if(viewType == ItemsInicioHab.ENCUESTAS)
+            return new EncuestaViewHolder(ItemEncuestaBinding.inflate(inflater, parent, false));
+        return new PeticionViewHolder(ItemPeticionBinding.inflate(inflater, parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-
+        ItemsInicioHab item = items.get(position);
+        if(holder instanceof CabeceraViewHolder){
+            ((CabeceraViewHolder) holder).bind((Comunidad) item);
+        } else if(holder instanceof PublicacionViewHolder){
+            ((PublicacionViewHolder) holder).bind((Publicacion) item);
+        } else if(holder instanceof EncuestaViewHolder){
+            ((EncuestaViewHolder) holder).bind((Encuesta) item);
+        } else {
+            ((PeticionViewHolder) holder).bind((Peticion) item);
+        }
     }
 
     @Override
@@ -40,46 +71,98 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         return items.size();
     }
 
+    public static class CabeceraViewHolder extends RecyclerView.ViewHolder {
+        private final ItemComunidadBinding binding;
+
+        public CabeceraViewHolder(@NonNull ItemComunidadBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        public void bind(Comunidad comunidad){
+            Context contexto = binding.getRoot().getContext();
+            binding.txtComNombre.setText(comunidad.getNombre());
+            binding.txtComDesc.setText(comunidad.getDescripcion());
+            binding.txtComIntegrantes.setText(contexto.getString(R.string.cupo_habitantes, comunidad.getMaximo_habitantes()));
+        }
+    }
+
     public static class PublicacionViewHolder extends RecyclerView.ViewHolder {
-        final ItemPublicacionBinding binding;
+        private final ItemPublicacionBinding binding;
 
         public PublicacionViewHolder(@NonNull ItemPublicacionBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
-        //TODO: Publicacion publicacion, Consumer<ItemsInicioHab> accion
-        public void bind(){
-            //TODO: Lógica aqui la hacen
+        public void bind(Publicacion publicacion){
+            binding.txtPubTitulo.setText(publicacion.getTitulo());
+            binding.txtPubDesc.setText(publicacion.getDescripcion());
+            binding.txtPubFecha.setText(ItemsInicioHab.fechaCorta(publicacion.getFecha_publicacion()));
+            binding.getRoot().setTag(publicacion);
+            if(publicacion.getBitmap() != null){
+                binding.imgPubImagen.setImageBitmap(publicacion.getBitmap());
+                return;
+            }
+            binding.imgPubImagen.setImageResource(android.R.drawable.ic_menu_camera);
+            new Thread(() -> {
+                Bitmap imagen = publicacion.descargarImagen();
+                if(imagen == null) return;
+                binding.getRoot().post(() -> {
+                    if(binding.getRoot().getTag() == publicacion) binding.imgPubImagen.setImageBitmap(imagen);
+                });
+            }).start();
         }
     }
 
     public static class EncuestaViewHolder extends RecyclerView.ViewHolder {
-        final ItemEncuestaBinding binding;
+        private final ItemEncuestaBinding binding;
 
         public EncuestaViewHolder(@NonNull ItemEncuestaBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
-        //TODO: Encuesta encuesta, Consumer<ItemsInicioHab> accion
-        public void bind(){
-            //TODO: Lógica aqui la hacen
+        public void bind(Encuesta encuesta){
+            Context contexto = binding.getRoot().getContext();
+            binding.txtEncPregunta.setText(encuesta.getTitulo());
+            binding.llEncOpciones.removeAllViews();
+            if(encuesta.getOpciones() != null){
+                LayoutInflater inflater = LayoutInflater.from(contexto);
+                for(OpcionEncuesta opcion : encuesta.getOpciones()){
+                    ItemOpcionEncuestaBinding fila = ItemOpcionEncuestaBinding.inflate(inflater, binding.llEncOpciones, true);
+                    int porcentaje = encuesta.getTotal_votos() == 0 ? 0 : Math.round(opcion.getTotal_votos() * 100f / encuesta.getTotal_votos());
+                    fila.txtOpcTexto.setText(opcion.getOpcion());
+                    fila.txtOpcPorcentaje.setText(contexto.getString(R.string.porcentaje, porcentaje));
+                    fila.progOpc.setProgress(porcentaje);
+                }
+            }
+            if(!encuesta.isAbierta()){
+                binding.txtEncCierre.setText(R.string.encuesta_cerrada);
+            } else if(encuesta.getFecha_cierre() != null){
+                binding.txtEncCierre.setText(contexto.getString(R.string.encuesta_cierra, ItemsInicioHab.fechaCorta(encuesta.getFecha_cierre())));
+            } else {
+                binding.txtEncCierre.setText("");
+            }
         }
     }
 
-
     public static class PeticionViewHolder extends RecyclerView.ViewHolder {
-        final ItemPeticionBinding binding;
+        private final ItemPeticionBinding binding;
 
         public PeticionViewHolder(@NonNull ItemPeticionBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
-        //TODO: Peticion peticion, Consumer<ItemsInicioHab> accion
-        public void bind(){
-            //TODO: Lógica aqui la hacen
+        public void bind(Peticion peticion){
+            Context contexto = binding.getRoot().getContext();
+            binding.txtPetTipo.setText(peticion.getTipo_problema());
+            binding.txtPetEstatus.setText(peticion.getEstatus());
+            binding.txtPetTitulo.setText(peticion.getTitulo());
+            binding.btnApoyar.setText(contexto.getString(
+                    peticion.isMi_apoyo() ? R.string.apoyada_cantidad : R.string.apoyar_cantidad,
+                    peticion.getTotal_apoyos()));
         }
     }
 }

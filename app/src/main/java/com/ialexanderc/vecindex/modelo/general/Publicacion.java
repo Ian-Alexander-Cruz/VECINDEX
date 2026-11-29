@@ -1,0 +1,47 @@
+package com.ialexanderc.vecindex.modelo.general;
+
+import android.graphics.Bitmap;
+
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
+
+import java.util.List;
+
+import retrofit2.Callback;
+
+public class Publicacion implements ItemsInicioHab {
+    private int id_publicacion;
+    private int id_comunidad;
+    private String titulo;
+    private String descripcion;
+    private String imagen;
+    private String fecha_publicacion;
+    private transient Bitmap bitmap;
+
+    public Publicacion() {
+    }
+
+    public static void listar(String token, int idComunidad, Callback<List<Publicacion>> callback){
+        ApiVecindex.getApi().publicacionesComunidad("Bearer " + token, idComunidad).enqueue(callback);
+    }
+
+    public Bitmap descargarImagen(){
+        if(bitmap == null) bitmap = ApiVecindex.descargarImagen(imagen, 2);
+        return bitmap;
+    }
+
+    public Bitmap getBitmap(){return bitmap;}
+
+    public int getId_publicacion() { return id_publicacion; }
+    public int getId_comunidad() { return id_comunidad; }
+    public String getTitulo() { return titulo; }
+    public String getDescripcion() { return descripcion; }
+    public String getImagen() { return imagen; }
+    public String getFecha_publicacion() { return fecha_publicacion; }
+
+    @Override
+    public int getTipoItem() { return PUBLICACIONES; }
+
+    @Override
+    public String getFecha() { return fecha_publicacion; }
+}

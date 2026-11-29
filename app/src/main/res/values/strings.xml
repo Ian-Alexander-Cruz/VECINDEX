@@ -302,6 +302,7 @@
     <string name="error_evento_fecha">Choose the date and time</string>
     <string name="error_evento_descripcion">Write a description of up to %1$d characters</string>
     <string name="registrandose">Registrandose...</string>
+    <string name="porcentaje" translatable="false">%1$d%%</string>
     <string name="miembro_desde">Member since %1$s</string>
     <string name="solicitada_el">Requested on %1$s</string>
     <string name="tus_comunidades">Your communities</string>
@@ -317,4 +318,10 @@
     <string name="codigo_invalido">The code is not valid.</string>
     <string name="codigo_no_encontrado">We could not find a community with that code.</string>
     <string name="ya_en_comunidad">You already belong to this community or have a pending request.</string>
+    <string name="cupo_habitantes">Capacity: %1$d residents</string>
+    <string name="apoyar_cantidad">Support (%1$d)</string>
+    <string name="apoyada_cantidad">Supported (%1$d)</string>
+    <string name="encuesta_cierra">Closes on %1$s</string>
+    <string name="encuesta_cerrada">Closed</string>
+    <string name="sin_contenido">Nothing here yet</string>
 </resources>
