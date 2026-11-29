@@ -54,7 +54,6 @@ public class InicioSesion extends Fragment {
                 inciarSesion(usuario);
             }
         });
-
     }
 
     public void inciarSesion(Usuario usuario){
