@@ -60,6 +60,8 @@
     <string name="tu_correo">Your email</string>
     <string name="correo_invalido">Enter a valid email</string>
     <string name="rol">Role: —</string>
+    <string name="rol_valor">Role: %1$s</string>
+    <string name="perfil_actualizado">Profile updated</string>
     <string name="guardar_cambios">Save changes</string>
     <string name="cuenta">ACCOUNT</string>
     <string name="eliminar_cuenta_aviso">If you delete your account you will not be able to sign in with it again.</string>
