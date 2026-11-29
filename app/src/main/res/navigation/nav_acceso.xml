@@ -43,7 +43,15 @@
     <fragment
         android:id="@+id/fragmentoInicioSesion"
         android:name="com.ialexanderc.vecindex.fragmentos.general.InicioSesion"
-        tools:layout="@layout/fragment_inicio_sesion" />
+        tools:layout="@layout/fragment_inicio_sesion" >
+        <action
+            android:id="@+id/action_fragmentoInicioSesion_to_fragmentCarga"
+            app:destination="@id/fragmentCarga"
+            app:enterAnim="@anim/deslizar_izquierda_entrada"
+            app:exitAnim="@anim/deslizar_derecha_salida"
+            app:popUpTo="@id/fragmentPrimerPantalla"
+            app:popUpToInclusive="true"/>
+    </fragment>
 
     <fragment
         android:id="@+id/fragmentoRegistro"

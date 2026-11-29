@@ -1,6 +1,5 @@
 package com.ialexanderc.vecindex.fragmentos.general;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11,17 +10,14 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
 
 
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.activities.HabitanteActivity;
-import com.ialexanderc.vecindex.activities.RepresentanteActivity;
 import com.ialexanderc.vecindex.databinding.FragmentInicioSesionBinding;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
-import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
-import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Validador;
@@ -87,28 +83,14 @@ public class InicioSesion extends Fragment {
     }
 
     private void abrirInicio(String token, JsonObject dato) {
-        Intent intent;
-        int idUsuario = dato.get("id_usuario").getAsInt();
-        String correo = dato.get("correo").getAsString();
-        String nombre = dato.get("nombre").getAsString();
         String rol = dato.get("rol").getAsString();
-        int idEstado = dato.get("id_estado").getAsInt();
-        if (rol.equals("habitante")){
-            Habitante habitante = new Habitante(idUsuario, rol, nombre, correo, null, null, dato.get("id_habitante").getAsInt(), idEstado);
-            intent = new Intent(requireContext(), HabitanteActivity.class);
-            intent.putExtra("HABITANTE", habitante);
-        }else if (rol.equals("representante")){
-            Representante representante = new Representante(idUsuario, rol, nombre, correo, null, null, dato.get("id_representante").getAsInt(), null, null, idEstado);
-            intent = new Intent(requireContext(), RepresentanteActivity.class);
-            intent.putExtra("REPRESENTANTE", representante);
-        }else {
+        if(!rol.equals("habitante") && !rol.equals("representante")){
             Toast.makeText(requireContext(), R.string.error_tipo_cuenta, Toast.LENGTH_SHORT).show();
             restaurarBoton();
             return;
         }
         Sesion.guardar(requireContext(), token, rol);
-        startActivity(intent);
-        requireActivity().finish();
+        NavHostFragment.findNavController(this).navigate(R.id.action_fragmentoInicioSesion_to_fragmentCarga);
     }
 
     private void restaurarBoton() {

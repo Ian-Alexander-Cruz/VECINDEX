@@ -4,25 +4,43 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
     android:orientation="vertical"
-    android:padding="20dp"
     tools:context=".fragmentos.habitante.InicioHabNC">
 
-    <TextView
-        style="@style/Texto.Subtitulo"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/layout_sin_comunidad"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/sin_comunidad_habitante"
-        android:textAlignment="center" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_unirse_comunidad"
-        style="@style/Boton.Icono"
-        android:layout_width="wrap_content"
-        android:layout_height="60dp"
-        android:layout_marginTop="24dp"
-        android:text="@string/unirse_a_comunidad"
-        app:icon="@drawable/ic_buscar" />
+        <TextView
+            style="@style/Texto.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sin_comunidad_habitante"
+            android:textAlignment="center" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_unirse_comunidad"
+            style="@style/Boton.Icono"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/unirse_a_comunidad"
+            app:icon="@drawable/ic_buscar" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_membresias"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_comunidad_nombre" />
 
 </LinearLayout>
