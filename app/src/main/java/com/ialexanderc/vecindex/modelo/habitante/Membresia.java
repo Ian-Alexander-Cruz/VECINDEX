@@ -47,6 +47,12 @@ public class Membresia implements ItemInicio {
         return solicitudes;
     }
 
+    public void guardarLocal(Context context){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        integranteDAO.guardar(this);
+        integranteDAO.cerrar();
+    }
+
     public String getFechaCorta() {
         if (fecha_solicitud == null || fecha_solicitud.length() < 10) return "";
         String[] partes = fecha_solicitud.substring(0, 10).split("-");

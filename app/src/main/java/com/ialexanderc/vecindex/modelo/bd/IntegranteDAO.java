@@ -21,16 +21,25 @@ public class IntegranteDAO {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(VecindexDbHelper.TABLE_INTEGRANTES, null, null);
         for(Membresia membresia: membresias){
-            ContentValues valores = new ContentValues();
-            valores.put(VecindexDbHelper.COLUMN_ID_INTEGRANTE, membresia.getId_integrante());
-            valores.put(VecindexDbHelper.COLUMN_ID_ESTADO, membresia.getId_estado());
-            valores.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, membresia.getId_comunidad());
-            valores.put(VecindexDbHelper.COLUMN_SILENCIADO, membresia.isSilenciado() ? 1 : 0);
-            valores.put(VecindexDbHelper.COLUMN_FECHA_SOLICITUD, membresia.getFecha_solicitud());
-            valores.put(VecindexDbHelper.COLUMN_ESTADO, membresia.getEstado());
-            valores.put(VecindexDbHelper.COLUMN_COMUNIDAD, membresia.getComunidad());
-            db.insert(VecindexDbHelper.TABLE_INTEGRANTES, null, valores);
+            db.insert(VecindexDbHelper.TABLE_INTEGRANTES, null, valores(membresia));
         }
+    }
+
+    public void guardar(Membresia membresia){
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.insert(VecindexDbHelper.TABLE_INTEGRANTES, null, valores(membresia));
+    }
+
+    private ContentValues valores(Membresia membresia){
+        ContentValues valores = new ContentValues();
+        valores.put(VecindexDbHelper.COLUMN_ID_INTEGRANTE, membresia.getId_integrante());
+        valores.put(VecindexDbHelper.COLUMN_ID_ESTADO, membresia.getId_estado());
+        valores.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, membresia.getId_comunidad());
+        valores.put(VecindexDbHelper.COLUMN_SILENCIADO, membresia.isSilenciado() ? 1 : 0);
+        valores.put(VecindexDbHelper.COLUMN_FECHA_SOLICITUD, membresia.getFecha_solicitud());
+        valores.put(VecindexDbHelper.COLUMN_ESTADO, membresia.getEstado());
+        valores.put(VecindexDbHelper.COLUMN_COMUNIDAD, membresia.getComunidad());
+        return valores;
     }
 
     public List<Membresia> obtenerMembresias(){
