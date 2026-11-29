@@ -17,7 +17,6 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ActivityHabitanteBinding;
 import com.ialexanderc.vecindex.databinding.FragmentNavHeaderLateralBinding;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
-import com.ialexanderc.vecindex.fragmentos.general.Chat;
 import com.ialexanderc.vecindex.fragmentos.habitante.EventosHab;
 import com.ialexanderc.vecindex.fragmentos.general.Mapa;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
@@ -89,9 +88,9 @@ public class HabitanteActivity extends AppCompatActivity {
                         c
                             ?Arrays.asList(
                                     InicioHab::new,
-                                    Chat::new,
                                     Mapa::new,
-                                    EventosHab::new
+                                    EventosHab::new,
+                                    Ayuda::new
                             )
                                 :Arrays.asList(
                                         InicioHabNC::new,

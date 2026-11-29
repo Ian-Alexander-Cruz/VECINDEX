@@ -152,18 +152,6 @@
             style="@style/Texto.Seccion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/chat" />
-
-        <TextView
-            style="@style/Texto.Cuerpo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/ayuda_chat_texto" />
-
-        <TextView
-            style="@style/Texto.Seccion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="@string/menu_lateral" />
 
         <TextView
