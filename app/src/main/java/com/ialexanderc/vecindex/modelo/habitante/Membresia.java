@@ -42,6 +42,12 @@ public class Membresia {
         return solicitudes;
     }
 
+    public String getFechaCorta() {
+        if (fecha_solicitud == null || fecha_solicitud.length() < 10) return "";
+        String[] partes = fecha_solicitud.substring(0, 10).split("-");
+        return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
+
     public int getId_integrante() {
         return id_integrante;
     }
