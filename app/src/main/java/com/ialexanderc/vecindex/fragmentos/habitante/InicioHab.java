@@ -52,6 +52,7 @@ public class InicioHab extends Fragment {
     private int pendientes;
     private boolean errorMostrado;
     private boolean votando;
+    private boolean apoyando;
 
     @Nullable
     @Override
@@ -64,7 +65,9 @@ public class InicioHab extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
-        adapter = new InicioAdapter(new ArrayList<>(), (encuesta, opcion) -> votar(encuesta, opcion));
+        adapter = new InicioAdapter(new ArrayList<>(), (encuesta, opcion) -> votar(encuesta, opcion),
+                peticion -> apoyar(peticion),
+                peticion -> DetallePeticion.nueva(peticion.getId_peticion()).show(getChildFragmentManager(), "DetallePeticion"));
         binding.recycler.setAdapter(adapter);
         binding.chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar());
         Membresia membresia = vm.getMembresia().getValue();
@@ -109,6 +112,43 @@ public class InicioHab extends Fragment {
         peticionesApi = null;
         errorMostrado = false;
         cargar();
+    }
+
+    private void apoyar(Peticion peticion){
+        if(apoyando) return;
+        apoyando = true;
+        Context contexto = requireContext().getApplicationContext();
+        Callback<Peticion> callback = new Callback<Peticion>() {
+            @Override
+            public void onResponse(Call<Peticion> call, Response<Peticion> response) {
+                apoyando = false;
+                if(!isAdded() || binding == null) return;
+                if(response.isSuccessful() && response.body() != null){
+                    Peticion actualizada = response.body();
+                    int indice = contenido.indexOf(peticion);
+                    if(indice >= 0) contenido.set(indice, actualizada);
+                    mostrar();
+                    new Thread(() -> actualizada.guardarLocal(contexto)).start();
+                    return;
+                }
+                String error = ApiVecindex.leerError(response);
+                Toast.makeText(contexto, error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
+                if(response.code() == 401 || response.code() == 403){
+                    Sesion.cerrar(contexto);
+                    irAActivityIzquierda(requireActivity(), Acceso.class, true);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Peticion> call, Throwable throwable) {
+                apoyando = false;
+                if(!isAdded() || binding == null) return;
+                Toast.makeText(contexto, R.string.error_conectar_reintentar, Toast.LENGTH_SHORT).show();
+            }
+        };
+        String token = Sesion.getToken(contexto);
+        if(peticion.isMi_apoyo()) peticion.quitarApoyo(token, callback);
+        else peticion.apoyar(token, callback);
     }
 
     private void votar(Encuesta encuesta, OpcionEncuesta opcion){

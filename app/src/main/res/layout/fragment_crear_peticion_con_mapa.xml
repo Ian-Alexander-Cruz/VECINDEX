@@ -6,162 +6,244 @@
     android:layout_height="wrap_content"
     tools:context=".fragmentos.habitante.CrearPeticionConMapa">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         style="@style/Contenedor.Dialogo"
         android:layout_width="320dp"
         android:layout_height="wrap_content"
-        android:layout_gravity="center">
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Texto.Titulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/nueva_peticion" />
+
+            <ImageButton
+                android:id="@+id/btn_cerrar_dialog"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cerrar"
+                android:src="@android:drawable/ic_menu_close_clear_cancel" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/txt_titulo_dialog"
-            style="@style/Texto.Titulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/crear_peticion"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginTop="4dp"
+            android:text="@string/punto_marcado"
+            android:textColor="?colorTertiary"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/etiqueta_tipo_problema" />
 
         <Spinner
             android:id="@+id/spinner_tipo_problema"
             style="@style/Campo.Spinner"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_marginTop="24dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_titulo_dialog"
-            android:entries="@array/tipo_peticion"
-            />
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Texto.Etiqueta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/etiqueta_titulo" />
+
+            <TextView
+                android:id="@+id/txt_cont_titulo"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/et_titulo_peticion"
             style="@style/Campo"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/hint_titulo_peticion"
+            android:inputType="textCapSentences"
+            android:maxLength="50" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="@string/titulo_peticion"
-            android:textAlignment="center"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spinner_tipo_problema" />
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Texto.Etiqueta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/etiqueta_descripcion" />
+
+            <TextView
+                android:id="@+id/txt_cont_descripcion"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/et_descripcion_peticion"
             style="@style/Campo.Multilinea"
-            android:layout_width="0dp"
-            android:layout_height="120dp"
-            android:layout_marginTop="16dp"
-            android:hint="@string/descripcion_problema"
-            android:inputType="textMultiLine"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_titulo_peticion" />
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/hint_descripcion_peticion"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="100" />
 
         <LinearLayout
-            android:id="@+id/btn_mapa_peticion"
-            android:layout_width="0dp"
-            android:layout_height="180dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_descripcion_peticion">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/ic_agregar"
-                android:contentDescription="@null" />
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/colocar_ubicacion"
-                android:textColor="@color/terciario"
-                android:textSize="16sp" />
+                android:layout_weight="1"
+                android:text="@string/etiqueta_ubicacion" />
 
+            <TextView
+                android:id="@+id/txt_cont_ubicacion"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <EditText
             android:id="@+id/et_direccion_problema"
             style="@style/Campo"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_marginTop="16dp"
-            android:hint="@string/direccion_problema"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/hint_ubicacion_peticion"
             android:inputType="textPostalAddress"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btn_mapa_peticion" />
+            android:maxLength="100" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Texto.Etiqueta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/etiqueta_referencias" />
+
+            <TextView
+                android:id="@+id/txt_cont_referencias"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
         <EditText
             android:id="@+id/et_detalles_ubicacion"
             style="@style/Campo.Multilinea"
-            android:layout_width="0dp"
-            android:layout_height="100dp"
-            android:layout_marginTop="16dp"
-            android:hint="@string/detalles_lugar"
-            android:inputType="textMultiLine"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_direccion_problema" />
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="6dp"
+            android:hint="@string/hint_referencias_peticion"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="200" />
 
-        <ImageView
-            android:id="@+id/img_fotos_evidencia"
-            android:layout_width="0dp"
-            android:layout_height="120dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:contentDescription="@string/desc_agregar_fotos"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_agregar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_detalles_ubicacion" />
-
-        <TextView
-            android:id="@+id/txt_fotos_evidencia"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/agregar_fotos"
-            android:textColor="@color/terciario"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/img_fotos_evidencia" />
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Texto.Etiqueta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/etiqueta_evidencias" />
+
+            <TextView
+                android:id="@+id/txt_fotos_evidencia"
+                style="@style/Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_tomar_foto"
+                style="@style/Boton.Icono"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="@string/tomar_foto"
+                app:icon="@android:drawable/ic_menu_camera" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_galeria"
+                style="@style/Boton.Icono"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="@string/galeria"
+                app:icon="@android:drawable/ic_menu_gallery" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/ll_fotos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_enviar_peticion"
             style="@style/Boton.Icono"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
             android:text="@string/enviar_peticion"
-            app:icon="@drawable/ic_agregar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_fotos_evidencia" />
-
-        <Button
-            android:id="@+id/btn_cerrar_dialog"
-            style="@style/Boton.Texto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:text="@string/cerrar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btn_enviar_peticion" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+            app:icon="@drawable/ic_agregar" />
+    </LinearLayout>
 </ScrollView>

@@ -332,4 +332,52 @@
     <string name="voto_registrado">Vote registered</string>
     <string name="voto_quitado">Vote removed</string>
     <string name="sin_contenido">Nothing here yet</string>
+    <string name="peticion_ubicacion">Location: %1$s</string>
+    <string name="peticion_referencia">Reference: %1$s</string>
+    <string name="peticion_creada">Created on %1$s</string>
+    <string name="quitar_apoyo">Remove support</string>
+    <string name="eliminar_peticion">Delete request</string>
+    <string name="peticion_atendida">Already resolved</string>
+    <string name="eliminar_peticion_confirmar">Delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="peticion_eliminada">Your request was deleted</string>
+    <string name="error_mapa_unidad">Could not load the unit map</string>
+    <string name="evidencia">Evidence</string>
+    <string name="modo_crear_peticion">Tap the map where the problem is · Tap here to cancel</string>
+    <string name="punto_fuera_unidad">Choose a point inside the unit</string>
+    <string name="selecciona_tipo_problema">Select a problem type</string>
+    <string name="completa_campos_peticion">Fill in the fields correctly</string>
+    <string name="error_fotos_maximo">You can attach up to 5 photos</string>
+    <string name="error_foto_formato">Photos must be jpg or png images</string>
+    <string name="error_foto_tamano">Each photo cannot exceed 5 MB</string>
+    <string name="error_foto_leer">Could not read one of the photos</string>
+    <string name="peticion_registrada">Your request was registered</string>
+    <string name="enviando">Sending…</string>
+    <string name="peticion_autor">By %1$s</string>
+    <string name="etiqueta_evidencias_detalle">EVIDENCE</string>
+    <string name="sin_evidencias">No evidence available</string>
+    <string name="nueva_peticion">New request</string>
+    <string name="punto_marcado">📍 Location marked on the map</string>
+    <string name="etiqueta_tipo_problema">PROBLEM TYPE</string>
+    <string name="etiqueta_titulo">TITLE</string>
+    <string name="etiqueta_descripcion">DESCRIPTION</string>
+    <string name="etiqueta_ubicacion">LOCATION</string>
+    <string name="etiqueta_referencias">REFERENCES (OPTIONAL)</string>
+    <string name="etiqueta_evidencias">EVIDENCE (UP TO 5)</string>
+    <string name="hint_titulo_peticion">E.g. Burned-out lamp on the walkway</string>
+    <string name="hint_descripcion_peticion">What is happening and since when?</string>
+    <string name="hint_ubicacion_peticion">E.g. Building B, ground floor</string>
+    <string name="hint_referencias_peticion">E.g. Next to the guard booth</string>
+    <string name="tomar_foto">Take photo</string>
+    <string name="galeria">Gallery</string>
+    <string name="quitar_foto">Remove photo</string>
+    <string name="sin_camara">No camera app was found</string>
+    <string name="contador" translatable="false">%1$d/%2$d</string>
+    <plurals name="fotos_seleccionadas">
+        <item quantity="one">%d photo selected</item>
+        <item quantity="other">%d photos selected</item>
+    </plurals>
+    <plurals name="peticion_apoyos">
+        <item quantity="one">%d neighbor supports it</item>
+        <item quantity="other">%d neighbors support it</item>
+    </plurals>
 </resources>

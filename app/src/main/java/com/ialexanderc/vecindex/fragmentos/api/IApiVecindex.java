@@ -93,6 +93,9 @@ public interface IApiVecindex {
     @GET("/api/mapa/comunidad/{id}")
     Call<JsonObject> mapaComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 
+    @GET("/api/peticion/{id}")
+    Call<Peticion> obtenerPeticion(@Header("Authorization") String token, @Path("id") int idPeticion);
+
     @POST("/api/encuesta/{id}/voto")
     Call<Encuesta> votarEncuesta(@Header("Authorization") String token, @Path("id") int idEncuesta, @Body JsonObject cuerpo);
 

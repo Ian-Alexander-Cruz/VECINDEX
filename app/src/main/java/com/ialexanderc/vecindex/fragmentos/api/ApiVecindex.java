@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 
 import com.google.gson.JsonParser;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -49,6 +50,19 @@ public class ApiVecindex {
 
     public static void despertar(Callback<Void> callback){
         getApi().estado().enqueue(callback);
+    }
+
+    public static String descargarTexto(String url){
+        if(url == null) return null;
+        try (InputStream entrada = new URL(url).openStream()){
+            ByteArrayOutputStream salida = new ByteArrayOutputStream();
+            byte[] bufer = new byte[8192];
+            int leidos;
+            while((leidos = entrada.read(bufer)) != -1) salida.write(bufer, 0, leidos);
+            return salida.toString("UTF-8");
+        } catch (IOException e){
+            return null;
+        }
     }
 
     public static Bitmap descargarImagen(String url, int reduccion){

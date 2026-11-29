@@ -7,11 +7,18 @@ import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Callback;
 
 public class Peticion implements ItemsInicioHab {
+    public static final int ESTATUS_ATENDIDA = 4;
     private int id_peticion;
     private int id_comunidad;
     private int id_estatus;
@@ -76,6 +83,31 @@ public class Peticion implements ItemsInicioHab {
         peticionDAO.cerrar();
     }
 
+    public static void crear(String token, int idComunidad, int idTipoProblema, String titulo, String descripcion,
+                             String ubicacion, String detalleUbicacion, double latitud, double longitud,
+                             List<byte[]> fotos, List<String> formatos, Callback<Peticion> callback){
+        Map<String, RequestBody> campos = new HashMap<>();
+        campos.put("idComunidad", texto(String.valueOf(idComunidad)));
+        campos.put("idTipoProblema", texto(String.valueOf(idTipoProblema)));
+        campos.put("titulo", texto(titulo));
+        campos.put("descripcion", texto(descripcion));
+        campos.put("ubicacion", texto(ubicacion));
+        if(!detalleUbicacion.isEmpty()) campos.put("detalleUbicacion", texto(detalleUbicacion));
+        campos.put("latitud", texto(String.valueOf(latitud)));
+        campos.put("longitud", texto(String.valueOf(longitud)));
+        List<MultipartBody.Part> partes = new ArrayList<>();
+        for(int i = 0; i < fotos.size(); i++){
+            String formato = formatos.get(i);
+            String nombre = "evidencia" + (i + 1) + ("image/png".equals(formato) ? ".png" : ".jpg");
+            partes.add(MultipartBody.Part.createFormData("evidencias", nombre, RequestBody.create(fotos.get(i), MediaType.parse(formato))));
+        }
+        ApiVecindex.getApi().crearPeticion("Bearer " + token, campos, partes).enqueue(callback);
+    }
+
+    private static RequestBody texto(String valor){
+        return RequestBody.create(valor, MediaType.parse("text/plain"));
+    }
+
     public void apoyar(String token, Callback<Peticion> callback){
         ApiVecindex.getApi().apoyarPeticion("Bearer " + token, id_peticion).enqueue(callback);
     }
@@ -100,7 +132,13 @@ public class Peticion implements ItemsInicioHab {
         peticionDAO.cerrar();
     }
 
+    public static void obtener(String token, int idPeticion, Callback<Peticion> callback){
+        ApiVecindex.getApi().obtenerPeticion("Bearer " + token, idPeticion).enqueue(callback);
+    }
+
     public boolean tieneUbicacion(){ return latitud != null && longitud != null; }
+
+    public boolean isAtendida(){ return id_estatus == ESTATUS_ATENDIDA; }
 
     public int getId_peticion() { return id_peticion; }
     public int getId_comunidad() { return id_comunidad; }

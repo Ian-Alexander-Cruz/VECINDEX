@@ -18,7 +18,7 @@ import com.ialexanderc.vecindex.databinding.ActivityHabitanteBinding;
 import com.ialexanderc.vecindex.databinding.FragmentNavHeaderLateralBinding;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
 import com.ialexanderc.vecindex.fragmentos.habitante.EventosHab;
-import com.ialexanderc.vecindex.fragmentos.general.Mapa;
+import com.ialexanderc.vecindex.fragmentos.habitante.MapaHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHab;
 import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
@@ -52,6 +52,7 @@ public class HabitanteActivity extends AppCompatActivity {
             @Override
             public void onPageSelected(int position) {
                 vm.setPagina(position);
+                binding.pager.setUserInputEnabled(!(Boolean.TRUE.equals(vm.getConComunidad().getValue()) && position == 1));
             }
         });
 
@@ -88,7 +89,7 @@ public class HabitanteActivity extends AppCompatActivity {
                         c
                             ?Arrays.asList(
                                     InicioHab::new,
-                                    Mapa::new,
+                                    MapaHab::new,
                                     EventosHab::new,
                                     Ayuda::new
                             )

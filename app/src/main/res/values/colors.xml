@@ -11,5 +11,9 @@
     <color name="terciario">#0039BF</color>
     <color name="rosa">#E91E83</color>
     <color name="azul">#B8BCEB</color>
+    <color name="estatus_pendiente">#F5C542</color>
+    <color name="estatus_revision">#6EA8FE</color>
+    <color name="estatus_proceso">#33CEBF</color>
+    <color name="estatus_atendida">#A0A8BD</color>
 
 </resources>

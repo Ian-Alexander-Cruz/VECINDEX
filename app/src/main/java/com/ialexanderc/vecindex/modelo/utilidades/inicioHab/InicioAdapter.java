@@ -23,12 +23,18 @@ import com.ialexanderc.vecindex.modelo.general.Publicacion;
 
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<ItemsInicioHab> items;
     private final BiConsumer<Encuesta, OpcionEncuesta> votar;
+    private final Consumer<Peticion> apoyar;
+    private final Consumer<Peticion> abrir;
 
-    public InicioAdapter(List<ItemsInicioHab> items, BiConsumer<Encuesta, OpcionEncuesta> votar) {
+    public InicioAdapter(List<ItemsInicioHab> items, BiConsumer<Encuesta, OpcionEncuesta> votar,
+                         Consumer<Peticion> apoyar, Consumer<Peticion> abrir) {
+        this.apoyar = apoyar;
+        this.abrir = abrir;
         this.items = items;
         this.votar = votar;
     }
@@ -66,7 +72,7 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         } else if(holder instanceof EncuestaViewHolder){
             ((EncuestaViewHolder) holder).bind((Encuesta) item, votar);
         } else {
-            ((PeticionViewHolder) holder).bind((Peticion) item);
+            ((PeticionViewHolder) holder).bind((Peticion) item, apoyar, abrir);
         }
     }
 
@@ -165,14 +171,26 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             this.binding = binding;
         }
 
-        public void bind(Peticion peticion){
+        public void bind(Peticion peticion, Consumer<Peticion> apoyar, Consumer<Peticion> abrir){
             Context contexto = binding.getRoot().getContext();
             binding.txtPetTipo.setText(peticion.getTipo_problema());
             binding.txtPetEstatus.setText(peticion.getEstatus());
             binding.txtPetTitulo.setText(peticion.getTitulo());
-            binding.btnApoyar.setText(contexto.getString(
-                    peticion.isMi_apoyo() ? R.string.apoyada_cantidad : R.string.apoyar_cantidad,
-                    peticion.getTotal_apoyos()));
+            binding.getRoot().setOnClickListener(v -> abrir.accept(peticion));
+            binding.btnApoyar.setOnClickListener(v -> apoyar.accept(peticion));
+            if(peticion.isEs_mia()){
+                binding.btnApoyar.setEnabled(false);
+                binding.btnApoyar.setText(contexto.getResources().getQuantityString(
+                        R.plurals.peticion_apoyos, peticion.getTotal_apoyos(), peticion.getTotal_apoyos()));
+            } else if(peticion.isAtendida()){
+                binding.btnApoyar.setEnabled(false);
+                binding.btnApoyar.setText(R.string.peticion_atendida);
+            } else {
+                binding.btnApoyar.setEnabled(true);
+                binding.btnApoyar.setText(contexto.getString(
+                        peticion.isMi_apoyo() ? R.string.apoyada_cantidad : R.string.apoyar_cantidad,
+                        peticion.getTotal_apoyos()));
+            }
         }
     }
 }
