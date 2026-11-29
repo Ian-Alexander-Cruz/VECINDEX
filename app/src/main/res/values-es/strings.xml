@@ -173,6 +173,7 @@
     <string name="contrasena_hint">Introduce tu contraseña</string>
     <string name="pendiente">Pendiente</string>
     <string name="en_revision">En revisión</string>
+    <string name="en_proceso">En proceso</string>
     <string name="resuelta">Resuelta</string>
     <string name="centrar">Centrar</string>
     <string name="tipo_peticion">Tipo de petición</string>

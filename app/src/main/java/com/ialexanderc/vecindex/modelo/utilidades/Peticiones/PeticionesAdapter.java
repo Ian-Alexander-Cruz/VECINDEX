@@ -2,7 +2,6 @@ package com.ialexanderc.vecindex.modelo.utilidades.Peticiones;
 
 import android.content.Context;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
@@ -11,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.databinding.ItemPeticionBinding;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 
 import java.util.List;
@@ -27,9 +27,9 @@ public class PeticionesAdapter extends RecyclerView.Adapter<PeticionesAdapter.Pe
     @NonNull
     @Override
     public PeticionesViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_peticion, parent, false);
-        return new PeticionesViewHolder(view);
+        ItemPeticionBinding binding = ItemPeticionBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false);
+        return new PeticionesAdapter.PeticionesViewHolder(binding);
     }
 
     @Override
@@ -45,53 +45,41 @@ public class PeticionesAdapter extends RecyclerView.Adapter<PeticionesAdapter.Pe
     }
 
     public static class PeticionesViewHolder extends RecyclerView.ViewHolder {
-        private final TextView tipo, estatus, titulo;
-        private final MaterialButton apoyar;
 
-        PeticionesViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tipo    = itemView.findViewById(R.id.txt_pet_tipo);
-            estatus = itemView.findViewById(R.id.txt_pet_estatus);
-            titulo  = itemView.findViewById(R.id.txt_pet_titulo);
-            apoyar  = itemView.findViewById(R.id.btn_apoyar);
+        TextView tipo, estatus, titulo;
+        MaterialButton apoyar;
+
+        public PeticionesViewHolder(@NonNull ItemPeticionBinding binding) {
+            super(binding.getRoot());
+            tipo = binding.txtPetTipo;
+            estatus = binding.txtPetEstatus;
+            titulo = binding.txtPetTitulo;
+            apoyar = binding.btnApoyar;
         }
-        //        <item>Banquetas</item>
-        //        <item>Jardines</item>
-        //        <item>Suelo</item>
-        //        <item>Estetica</item>
-        //        <item>Edificios</item>
-        //        <item>Calles</item>
-        //        <item>Deterioro</item>
 
+        public void bind(Peticion peticion, Consumer<Peticion> accion) {
+            titulo.setText(peticion.getTitulo());
 
-        public void bind(Peticion peticion, Consumer<Peticion> alApoyar) {
-            String tipoPeticion = "";
-            switch (peticion.getIdTipoProblema()){
-                case 1:
-                    tipoPeticion = "Banquetas";
-                    break;
-                case 2:
-                    tipoPeticion = "Jardines";
+            // tipo_peticion tiene en la posición 0 "Select an option"; los tipos son 1..7
+            String[] tipos = itemView.getResources().getStringArray(R.array.tipo_peticion);
+            int idTipo = peticion.getIdTipoProblema();
+            tipo.setText(idTipo > 0 && idTipo < tipos.length ? tipos[idTipo] : tipos[0]);
 
-                    break;
-                case 3:
-                    tipoPeticion = "Suelo";
-                    break;
-                case 4:
-                    tipoPeticion = "Estetica";
-                    break;
-                case 5:
-                    tipoPeticion = "Edificios";
-                    break;
-                case 6:
-                    tipoPeticion = "Calles";
-                    break;
-                case 7:
-                    tipoPeticion = "Deterioro";
-                    break;
-                default:
+            estatus.setText(textoEstatus(itemView.getContext(), peticion.getIdEstatus()));
+
+            apoyar.setText(R.string.apoyar);
+            apoyar.setOnClickListener(v -> {
+                if (accion != null) accion.accept(peticion);
+            });
+        }
+
+        private static String textoEstatus(Context ctx, int id) {
+            switch (id) {
+                case 2: return ctx.getString(R.string.en_revision);
+                case 3: return ctx.getString(R.string.en_proceso);
+                case 4: return ctx.getString(R.string.resuelta);
+                default: return ctx.getString(R.string.pendiente);
             }
-
         }
     }
 }
