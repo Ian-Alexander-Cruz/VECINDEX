@@ -2,6 +2,8 @@ package com.ialexanderc.vecindex.fragmentos.habitante;
 
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,8 +41,13 @@ public class InicioHab extends Fragment {
     private FragmentInicioHabBinding binding;
     private HabitanteViewModel vm;
     private InicioAdapter adapter;
+    private int idComunidad;
     private Comunidad cabecera;
     private final List<ItemsInicioHab> contenido = new ArrayList<>();
+    private Comunidad comunidadApi;
+    private List<Publicacion> publicacionesApi;
+    private List<Encuesta> encuestasApi;
+    private List<Peticion> peticionesApi;
     private int pendientes;
     private boolean errorMostrado;
 
@@ -60,17 +67,43 @@ public class InicioHab extends Fragment {
         binding.recycler.setAdapter(adapter);
         binding.chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar());
         Membresia membresia = vm.getMembresia().getValue();
-        if(membresia != null) cargar(membresia.getId_comunidad());
+        if(membresia != null){
+            idComunidad = membresia.getId_comunidad();
+            cargarLocal();
+        }
     }
 
-    private void cargar(int idComunidad){
+    private void cargarLocal(){
+        Context context = requireContext().getApplicationContext();
+        new Thread(() -> {
+            Comunidad comunidad = Comunidad.obtenerLocal(context, idComunidad);
+            List<ItemsInicioHab> locales = new ArrayList<>();
+            locales.addAll(Publicacion.obtenerLocales(context, idComunidad));
+            locales.addAll(Encuesta.obtenerLocales(context, idComunidad));
+            locales.addAll(Peticion.obtenerLocales(context, idComunidad));
+            Activity activity = getActivity();
+
+            if(activity == null) return;
+            activity.runOnUiThread(() -> {
+                if(!isAdded() || binding == null)return;
+                cabecera = comunidad;
+                contenido.clear();
+                contenido.addAll(locales);
+                ordenar();
+                cargar();
+                mostrar();
+            });
+        }).start();
+    }
+
+    private void cargar(){
         String token = Sesion.getToken(requireContext());
         pendientes = 4;
 
-        Comunidad.obtener(token, idComunidad, new Callback<Comunidad>() {
+        Comunidad.obtener(token, idComunidad, new Callback<>() {
             @Override
             public void onResponse(Call<Comunidad> call, Response<Comunidad> response) {
-                if(revisar(response)) cabecera = response.body();
+                if (revisar(response)) comunidadApi = response.body();
                 terminar();
             }
 
@@ -80,10 +113,10 @@ public class InicioHab extends Fragment {
             }
         });
 
-        Publicacion.listar(token, idComunidad, new Callback<List<Publicacion>>() {
+        Publicacion.listar(token, idComunidad, new Callback<>() {
             @Override
             public void onResponse(Call<List<Publicacion>> call, Response<List<Publicacion>> response) {
-                if(revisar(response)) contenido.addAll(response.body());
+                if(revisar(response)) publicacionesApi = response.body();
                 terminar();
             }
 
@@ -93,10 +126,10 @@ public class InicioHab extends Fragment {
             }
         });
 
-        Encuesta.listar(token, idComunidad, new Callback<List<Encuesta>>() {
+        Encuesta.listar(token, idComunidad, new Callback<>() {
             @Override
             public void onResponse(Call<List<Encuesta>> call, Response<List<Encuesta>> response) {
-                if(revisar(response)) contenido.addAll(response.body());
+                if (revisar(response)) encuestasApi = response.body();
                 terminar();
             }
 
@@ -109,7 +142,7 @@ public class InicioHab extends Fragment {
         Peticion.listar(token, idComunidad, new Callback<List<Peticion>>() {
             @Override
             public void onResponse(Call<List<Peticion>> call, Response<List<Peticion>> response) {
-                if(revisar(response)) contenido.addAll(response.body());
+                if(revisar(response)) peticionesApi = response.body();
                 terminar();
             }
 
@@ -140,7 +173,7 @@ public class InicioHab extends Fragment {
     private void fallo(){
         if(isAdded() && binding != null && !errorMostrado){
             errorMostrado = true;
-            Toast.makeText(requireContext(), R.string.error_sin_conexion, Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), R.string.aviso_sin_conexion_lectura, Toast.LENGTH_SHORT).show();
         }
         terminar();
     }
@@ -148,8 +181,47 @@ public class InicioHab extends Fragment {
     private void terminar(){
         pendientes--;
         if(pendientes > 0 || !isAdded() || binding == null) return;
-        contenido.sort((a, b) -> fechaOrden(b).compareTo(fechaOrden(a)));
+        if(comunidadApi != null) cabecera = comunidadApi;
+        if(publicacionesApi != null){
+            quitar(ItemsInicioHab.PUBLICACIONES);
+            contenido.addAll(publicacionesApi);
+        }
+        if(encuestasApi != null){
+            quitar(ItemsInicioHab.ENCUESTAS);
+            contenido.addAll(encuestasApi);
+        }
+        if(peticionesApi != null){
+            quitar(ItemsInicioHab.PETICIONES);
+            contenido.addAll(peticionesApi);
+        }
+        ordenar();
         mostrar();
+        guardarLocal();
+
+    }
+
+    private void quitar(int tipo){
+        contenido.removeIf(item -> item.getTipoItem() == tipo);
+    }
+
+    private void guardarLocal(){
+        Context context = requireContext().getApplicationContext();
+        if(Sesion.getToken(context) == null) return;
+        Comunidad comunidad = comunidadApi;
+        List<Publicacion> publicaciones = publicacionesApi;
+        List<Encuesta> encuestas = encuestasApi;
+        List<Peticion> peticiones = peticionesApi;
+
+        new Thread(() -> {
+            if(comunidad != null) comunidad.guardarLocal(context);
+            if(publicaciones != null) Publicacion.reemplazarLocales(context, idComunidad, publicaciones);
+            if(encuestas != null) Encuesta.reemplazarLocales(context, idComunidad, encuestas);
+            if(peticiones != null) Peticion.reemplazarLocales(context, idComunidad, peticiones);
+        }).start();
+    }
+
+    private void ordenar(){
+        contenido.sort((a, b) -> fechaOrden(b).compareTo(fechaOrden(a)));
     }
 
     private String fechaOrden(ItemsInicioHab item){

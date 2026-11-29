@@ -1,6 +1,9 @@
 package com.ialexanderc.vecindex.modelo.general;
 
+import android.content.Context;
+
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
 import java.util.List;
@@ -39,6 +42,19 @@ public class Peticion implements ItemsInicioHab {
         this.mi_apoyo = mi_apoyo;
         this.es_mia = es_mia;
         this.fecha_creacion = fecha_creacion;
+    }
+
+    public static List<Peticion> obtenerLocales(Context context, int idComunidad){
+        PeticionDAO peticionDAO = new PeticionDAO(context);
+        List<Peticion> peticiones = peticionDAO.obtener(idComunidad);
+        peticionDAO.cerrar();
+        return peticiones;
+    }
+
+    public static void reemplazarLocales(Context context, int idComunidad, List<Peticion> peticiones) {
+        PeticionDAO peticionDAO = new PeticionDAO(context);
+        peticionDAO.reemplazar(idComunidad, peticiones);
+        peticionDAO.cerrar();
     }
 
     public int getId_peticion() { return id_peticion; }

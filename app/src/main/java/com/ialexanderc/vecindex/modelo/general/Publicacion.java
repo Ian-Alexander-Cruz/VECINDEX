@@ -1,8 +1,10 @@
 package com.ialexanderc.vecindex.modelo.general;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.PublicacionDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
 import java.util.List;
@@ -37,6 +39,19 @@ public class Publicacion implements ItemsInicioHab {
     public Bitmap descargarImagen(){
         if(bitmap == null) bitmap = ApiVecindex.descargarImagen(imagen, 2);
         return bitmap;
+    }
+
+    public static List<Publicacion> obtenerLocales(Context context, int idComunidad ){
+        PublicacionDAO publicacionDAO = new PublicacionDAO(context);
+        List<Publicacion> publicaciones = publicacionDAO.obtener(idComunidad);
+        publicacionDAO.cerrar();
+        return publicaciones;
+    }
+
+    public static void reemplazarLocales(Context context, int idComunidad, List<Publicacion> publicaciones){
+        PublicacionDAO publicacionDAO = new PublicacionDAO(context);
+        publicacionDAO.reemplazar(idComunidad, publicaciones);
+        publicacionDAO.cerrar();
     }
 
     public Bitmap getBitmap(){return bitmap;}

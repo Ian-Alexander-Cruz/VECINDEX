@@ -3,8 +3,12 @@ package com.ialexanderc.vecindex.modelo.utilidades;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.ialexanderc.vecindex.modelo.bd.ComunidadDAO;
+import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
 import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
+import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
+import com.ialexanderc.vecindex.modelo.bd.PublicacionDAO;
 
 public class Sesion {
     private static final String ARCHIVO = "sesion";
@@ -38,6 +42,22 @@ public class Sesion {
             IntegranteDAO integranteDAO = new IntegranteDAO(app);
             integranteDAO.borrar();
             integranteDAO.cerrar();
+
+            ComunidadDAO comunidadDAO = new ComunidadDAO(app);
+            comunidadDAO.borrar();
+            comunidadDAO.cerrar();
+
+            PublicacionDAO publicacionDAO = new PublicacionDAO(app);
+            publicacionDAO.borrar();
+            publicacionDAO.cerrar();
+
+            EncuestaDAO encuestaDAO = new EncuestaDAO(app);
+            encuestaDAO.borrar();
+            encuestaDAO.cerrar();
+
+            PeticionDAO peticionDAO = new PeticionDAO(app);
+            peticionDAO.borrar();
+            peticionDAO.cerrar();
         }).start();
     }
 }

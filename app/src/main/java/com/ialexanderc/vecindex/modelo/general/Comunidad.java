@@ -1,9 +1,11 @@
 package com.ialexanderc.vecindex.modelo.general;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.ComunidadDAO;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
@@ -42,6 +44,19 @@ public class Comunidad implements ItemsInicioHab {
 
     public static void listar(String token, Callback<List<Comunidad>> callback){
         ApiVecindex.getApi().listarComunidades("Bearer " + token).enqueue(callback);
+    }
+
+    public static Comunidad obtenerLocal(Context context, int idComunidad){
+        ComunidadDAO comunidadDAO = new ComunidadDAO(context);
+        Comunidad comunidad = comunidadDAO.obtener(idComunidad);
+        comunidadDAO.cerrar();
+        return comunidad;
+    }
+
+    public void guardarLocal(Context context){
+        ComunidadDAO comunidadDAO = new ComunidadDAO(context);
+        comunidadDAO.reemplazar(this);
+        comunidadDAO.cerrar();
     }
 
     public int getMaximo_habitantes() { return maximo_habitantes; }

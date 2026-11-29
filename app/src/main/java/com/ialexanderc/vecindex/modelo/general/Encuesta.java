@@ -2,7 +2,10 @@ package com.ialexanderc.vecindex.modelo.general;
 
 import static com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab.ENCUESTAS;
 
+import android.content.Context;
+
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
 import java.util.List;
@@ -37,6 +40,19 @@ public class Encuesta implements ItemsInicioHab {
 
     public static void listar(String token, int idComunidad, Callback<List<Encuesta>> callback){
         ApiVecindex.getApi().encuestasComunidad("Bearer " + token, idComunidad).enqueue(callback);
+    }
+
+    public static List<Encuesta> obtenerLocales(Context context, int idComunidad){
+        EncuestaDAO encuestaDAO = new EncuestaDAO(context);
+        List<Encuesta> encuestas = encuestaDAO.obtener(idComunidad);
+        encuestaDAO.cerrar();
+        return encuestas;
+    }
+
+    public static void reemplazarLocales(Context context, int idComunidad, List<Encuesta> encuestas){
+        EncuestaDAO encuestaDAO = new EncuestaDAO(context);
+        encuestaDAO.reemplazar(idComunidad, encuestas);
+        encuestaDAO.cerrar();
     }
 
     public int getId_encuesta() { return id_encuesta; }
