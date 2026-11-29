@@ -45,8 +45,18 @@ public class NavegacionInferiorHabitanteConComunidad extends Fragment {
             for (int i = 0; i < items.length; i++) items[i].setSelected(i == p);
         });
 
+        // el boton de mapa solo abre el mapa, sin modo de seleccion
+        items[2].setOnClickListener(v -> {
+            vm.setSeleccionarPunto(false);
+            vm.setPagina(2);
+        });
+
         LinearLayout crear = view.findViewById(R.id.nav_crear_peticion);
 
-        crear.setOnClickListener(v -> vm.setPagina(2));
+        // el boton de crear peticion abre el mapa en modo de seleccion
+        crear.setOnClickListener(v -> {
+            vm.setSeleccionarPunto(true);
+            vm.setPagina(2);
+        });
     }
 }

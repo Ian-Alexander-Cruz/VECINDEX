@@ -11,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ialexanderc.vecindex.R;
@@ -19,6 +20,7 @@ import com.ialexanderc.vecindex.fragmentos.habitante.CrearPeticionConMapa;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.habitante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Peticiones.PeticionesAdapter;
+import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import org.jetbrains.annotations.NotNull;
 import org.maplibre.android.MapLibre;
@@ -64,6 +66,22 @@ public class MapaVista extends Fragment implements OnMapReadyCallback{
     public void onMapReady(@NotNull MapLibreMap mapLibreMap){
 
         mapa = mapLibreMap;
+
+        // toque en el mapa: solo abre el dialogo de peticion cuando viene desde "Crear peticion"
+        HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+        mapa.addOnMapClickListener(punto -> {
+            if (!Boolean.TRUE.equals(vm.getSeleccionarPunto().getValue())) return false;
+            vm.setSeleccionarPunto(false);
+
+            CrearPeticionConMapa dialogo = new CrearPeticionConMapa();
+            Bundle args = new Bundle();
+            args.putDouble("latitud", punto.getLatitude());
+            args.putDouble("longitud", punto.getLongitude());
+            dialogo.setArguments(args);
+            dialogo.show(getParentFragmentManager(), "CrearPeticionConMapa");
+            return true;
+        });
+
         mapa.setStyle("https://tiles.openfreemap.org/styles/liberty", style -> {
             String jsonGeoJson = "{ \\\"type\\\":\\\"Feature\\\", \\\"properties\\\":{}, \"\n" +
                     "            + \"\\\"geometry\\\":{ \\\"type\\\":\\\"Polygon\\\", \\\"coordinates\\\":[[ \"\n" +

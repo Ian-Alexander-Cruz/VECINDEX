@@ -177,6 +177,7 @@
     <string name="contrasena_hint">Enter your password</string>
     <string name="pendiente">Pending</string>
     <string name="en_revision">Under review</string>
+    <string name="en_proceso">In progress</string>
     <string name="resuelta">Resolved</string>
     <string name="centrar">Center</string>
     <string name="tipo_peticion">Request type</string>
@@ -297,6 +298,7 @@
     <string name="error_eventos">Could not load the events</string>
     <string name="reintentar">Retry</string>
     <string name="aviso_evento_creado">Event created</string>
+    <string name="aviso_publicacion_creada">Post created</string>
     <string name="error_evento_titulo">Write a title of up to %1$d characters</string>
     <string name="error_evento_tipo">Choose an event type</string>
     <string name="error_evento_fecha">Choose the date and time</string>

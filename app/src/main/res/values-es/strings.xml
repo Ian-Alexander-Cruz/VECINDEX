@@ -176,6 +176,7 @@
     <string name="contrasena_hint">Introduce tu contraseña</string>
     <string name="pendiente">Pendiente</string>
     <string name="en_revision">En revisión</string>
+    <string name="en_proceso">En proceso</string>
     <string name="resuelta">Resuelta</string>
     <string name="centrar">Centrar</string>
     <string name="tipo_peticion">Tipo de petición</string>
@@ -295,6 +296,7 @@
     <string name="error_eventos">No se pudieron cargar los eventos</string>
     <string name="reintentar">Reintentar</string>
     <string name="aviso_evento_creado">Evento creado</string>
+    <string name="aviso_publicacion_creada">Publicación creada</string>
     <string name="error_evento_titulo">Escribe un título de hasta %1$d caracteres</string>
     <string name="error_evento_tipo">Elige un tipo de evento</string>
     <string name="error_evento_fecha">Elige la fecha y la hora</string>

@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -27,6 +28,7 @@ import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class CrearPeticionConMapa extends DialogFragment {
 
@@ -56,6 +58,16 @@ public class CrearPeticionConMapa extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         view.findViewById(R.id.btn_cerrar_dialog).setOnClickListener(v -> dismiss());
+
+        TextView txtUbicacion = view.findViewById(R.id.txt_ubicacion_peticion);
+        Bundle args = getArguments();
+        if (args != null) {
+            double lat = args.getDouble("latitud", Double.NaN);
+            double lng = args.getDouble("longitud", Double.NaN);
+            if (!Double.isNaN(lat) && !Double.isNaN(lng)) {
+                txtUbicacion.setText(String.format(Locale.getDefault(), "Ubicación: %.6f, %.6f", lat, lng));
+            }
+        }
 
         EditText etTitulo = view.findViewById(R.id.et_titulo_peticion);
         EditText etDescripcion = view.findViewById(R.id.et_descripcion_peticion);
