@@ -48,6 +48,7 @@ public class InicioHabNC extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+        getParentFragmentManager().setFragmentResultListener("solicitud_enviada", getViewLifecycleOwner(), (clave, datos) -> cargar());
         cargar();
     }
 

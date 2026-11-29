@@ -310,4 +310,13 @@
     <string name="tus_solicitudes">Your requests</string>
     <string name="borrar_solicitud">Delete request</string>
     <string name="solicitud_borrada">Request deleted</string>
+    <string name="enviar_solicitud">Send request</string>
+    <string name="confirmar_solicitud">The community representative will review your request.</string>
+    <string name="solicitud_enviada">Request sent</string>
+    <string name="codigo_invitacion">Invitation code</string>
+    <string name="escanear_qr">Scan QR</string>
+    <string name="sin_lector_qr">No QR scanner app found. Type or paste the code.</string>
+    <string name="codigo_invalido">The code is not valid.</string>
+    <string name="codigo_no_encontrado">We could not find a community with that code.</string>
+    <string name="ya_en_comunidad">You already belong to this community or have a pending request.</string>
 </resources>

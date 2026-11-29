@@ -51,8 +51,7 @@ public class Unirse extends DialogFragment {
                 RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
                 vm.setConComunidad(true);
             } else if (requireActivity() instanceof HabitanteActivity) {
-                HabitanteViewModel vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
-                vm.setConComunidad(true);
+                new UnirseCodigo().show(getParentFragmentManager(), "UnirseCodigo");
             }
             dismiss();
         });
