@@ -5,9 +5,6 @@ import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
 
-
-import java.util.Date;
-
 public class Representante extends Usuario implements Parcelable {
     private int id_representante;
     private int id_estado;
@@ -16,7 +13,7 @@ public class Representante extends Usuario implements Parcelable {
         super();
     }
 
-    public Representante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_representante, int id_estado) {
+    public Representante(int id_usuario, String rol, String nombre, String correo, String contra, String fecha_registro, int id_representante, int id_estado) {
         super(id_usuario, rol, nombre, correo, contra, fecha_registro);
         this.id_representante = id_representante;
         this.id_estado = id_estado;
