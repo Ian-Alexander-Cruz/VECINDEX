@@ -16,6 +16,7 @@
             android:layout_height="160dp">
 
             <ImageView
+                android:id="@+id/img_pub_foto"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"

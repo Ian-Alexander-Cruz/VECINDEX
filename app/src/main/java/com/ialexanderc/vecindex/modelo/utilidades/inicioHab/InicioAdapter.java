@@ -1,5 +1,7 @@
 package com.ialexanderc.vecindex.modelo.utilidades.inicioHab;
 
+import android.net.Uri;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -9,30 +11,46 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.ialexanderc.vecindex.databinding.ItemEncuestaBinding;
 import com.ialexanderc.vecindex.databinding.ItemPeticionBinding;
 import com.ialexanderc.vecindex.databinding.ItemPublicacionBinding;
+import com.ialexanderc.vecindex.modelo.general.Publicacion;
 
 import java.util.List;
 import java.util.function.Consumer;
 
-
-//TODO: Cascaron para el recyclerView
 public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    List<ItemsInicioHab> items;
-    Consumer<ItemsInicioHab> accion;
+    private List<ItemsInicioHab> items;
+    private Consumer<ItemsInicioHab> accion;
 
-    @NonNull
-    @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return null;
+    public InicioAdapter(List<ItemsInicioHab> items, Consumer<ItemsInicioHab> accion) {
+        this.items = items;
+        this.accion = accion;
     }
 
     @Override
     public int getItemViewType(int position) {
-        return super.getItemViewType(position);
+        return items.get(position).getTipoItem();
+    }
+
+    @NonNull
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        if (viewType == ItemsInicioHab.PUBLICACIONES)
+            return new PublicacionViewHolder(ItemPublicacionBinding.inflate(inflater, parent, false));
+        if (viewType == ItemsInicioHab.ENCUESTAS)
+            return new EncuestaViewHolder(ItemEncuestaBinding.inflate(inflater, parent, false));
+        return new PeticionViewHolder(ItemPeticionBinding.inflate(inflater, parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-
+        ItemsInicioHab item = items.get(position);
+        if (holder instanceof PublicacionViewHolder) {
+            ((PublicacionViewHolder) holder).bind((Publicacion) item, accion);
+        } else if (holder instanceof EncuestaViewHolder) {
+            ((EncuestaViewHolder) holder).bind();
+        } else {
+            ((PeticionViewHolder) holder).bind();
+        }
     }
 
     @Override
@@ -48,9 +66,24 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             this.binding = binding;
         }
 
-        //TODO: Publicacion publicacion, Consumer<ItemsInicioHab> accion
-        public void bind(){
-            //TODO: Lógica aqui la hacen
+        public void bind(Publicacion publicacion, Consumer<ItemsInicioHab> accion) {
+            binding.txtPubTitulo.setText(publicacion.getTitulo());
+            binding.txtPubFecha.setText(publicacion.getFechaCreacion());
+
+            if (publicacion.getDescripcion() == null || publicacion.getDescripcion().isEmpty()) {
+                binding.txtPubDesc.setVisibility(View.GONE);
+            } else {
+                binding.txtPubDesc.setText(publicacion.getDescripcion());
+                binding.txtPubDesc.setVisibility(View.VISIBLE);
+            }
+
+            if (publicacion.getImagen() == null || publicacion.getImagen().isEmpty()) {
+                binding.imgPubFoto.setImageResource(android.R.drawable.ic_menu_camera);
+            } else {
+                binding.imgPubFoto.setImageURI(Uri.parse(publicacion.getImagen()));
+            }
+
+            binding.getRoot().setOnClickListener(a -> accion.accept(publicacion));
         }
     }
 

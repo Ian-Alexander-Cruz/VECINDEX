@@ -303,4 +303,5 @@
     <string name="solicitada_el">Requested on %1$s</string>
     <string name="tus_comunidades">Your communities</string>
     <string name="tus_solicitudes">Your requests</string>
+    <string name="aviso_publicacion_creada">Information published</string>
 </resources>
