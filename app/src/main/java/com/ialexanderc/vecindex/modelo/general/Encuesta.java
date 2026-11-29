@@ -4,6 +4,7 @@ import static com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHa
 
 import android.content.Context;
 
+import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
@@ -52,6 +53,22 @@ public class Encuesta implements ItemsInicioHab {
     public static void reemplazarLocales(Context context, int idComunidad, List<Encuesta> encuestas){
         EncuestaDAO encuestaDAO = new EncuestaDAO(context);
         encuestaDAO.reemplazar(idComunidad, encuestas);
+        encuestaDAO.cerrar();
+    }
+
+    public void votar(String token, int idOpcion, Callback<Encuesta> callback){
+        JsonObject cuerpo = new JsonObject();
+        cuerpo.addProperty("idOpcion", idOpcion);
+        ApiVecindex.getApi().votarEncuesta("Bearer " + token, id_encuesta, cuerpo).enqueue(callback);
+    }
+
+    public void quitarVoto(String token, Callback<Encuesta> callback){
+        ApiVecindex.getApi().quitarVotoEncuesta("Bearer " + token, id_encuesta).enqueue(callback);
+    }
+
+    public void guardarLocal(Context context){
+        EncuestaDAO encuestaDAO = new EncuestaDAO(context);
+        encuestaDAO.guardar(this);
         encuestaDAO.cerrar();
     }
 

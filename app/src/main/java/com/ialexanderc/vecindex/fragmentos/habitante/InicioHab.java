@@ -21,6 +21,7 @@ import com.ialexanderc.vecindex.databinding.FragmentInicioHabBinding;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.general.Encuesta;
+import com.ialexanderc.vecindex.modelo.general.OpcionEncuesta;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
@@ -50,7 +51,7 @@ public class InicioHab extends Fragment {
     private List<Peticion> peticionesApi;
     private int pendientes;
     private boolean errorMostrado;
-
+    private boolean votando;
 
     @Nullable
     @Override
@@ -63,7 +64,7 @@ public class InicioHab extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
-        adapter = new InicioAdapter(new ArrayList<>());
+        adapter = new InicioAdapter(new ArrayList<>(), (encuesta, opcion) -> votar(encuesta, opcion));
         binding.recycler.setAdapter(adapter);
         binding.chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar());
         Membresia membresia = vm.getMembresia().getValue();
@@ -108,6 +109,53 @@ public class InicioHab extends Fragment {
         peticionesApi = null;
         errorMostrado = false;
         cargar();
+    }
+
+    private void votar(Encuesta encuesta, OpcionEncuesta opcion){
+        Integer miVoto = encuesta.getMi_voto();
+        if(!encuesta.isAbierta()){
+            Toast.makeText(requireContext(), R.string.encuesta_cerrada_aviso, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if(miVoto != null && miVoto != opcion.getId_opcion()){
+            Toast.makeText(requireContext(), R.string.encuesta_quita_primero, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if(votando) return;
+        votando = true;
+        Context contexto = requireContext().getApplicationContext();
+        String token = Sesion.getToken(contexto);
+        Callback<Encuesta> callback = new Callback<>() {
+            @Override
+            public void onResponse(Call<Encuesta> call, Response<Encuesta> response) {
+                votando = false;
+                if (!isAdded() || binding == null) return;
+                if (response.isSuccessful() && response.body() != null) {
+                    Encuesta actualizada = response.body();
+                    int indice = contenido.indexOf(encuesta);
+                    if (indice >= 0) contenido.set(indice, actualizada);
+                    mostrar();
+                    Toast.makeText(contexto, actualizada.getMi_voto() == null ? R.string.voto_quitado : R.string.voto_registrado, Toast.LENGTH_SHORT).show();
+                    new Thread(() -> actualizada.guardarLocal(contexto)).start();
+                    return;
+                }
+                String error = ApiVecindex.leerError(response);
+                Toast.makeText(contexto, error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
+                if (response.code() == 401 || response.code() == 403) {
+                    Sesion.cerrar(contexto);
+                    irAActivityIzquierda(requireActivity(), Acceso.class, true);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Encuesta> call, Throwable throwable) {
+                votando = false;
+                if (!isAdded() || binding == null) return;
+                Toast.makeText(contexto, R.string.error_conectar_reintentar, Toast.LENGTH_SHORT).show();
+            }
+        };
+        if(miVoto != null && miVoto == opcion.getId_opcion()) encuesta.quitarVoto(token, callback);
+        else encuesta.votar(token, opcion.getId_opcion(), callback);
     }
 
     private void cargar(){

@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.modelo.utilidades.inicioHab;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
@@ -21,12 +22,15 @@ import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
 
 import java.util.List;
+import java.util.function.BiConsumer;
 
 public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<ItemsInicioHab> items;
+    private final BiConsumer<Encuesta, OpcionEncuesta> votar;
 
-    public InicioAdapter(List<ItemsInicioHab> items) {
+    public InicioAdapter(List<ItemsInicioHab> items, BiConsumer<Encuesta, OpcionEncuesta> votar) {
         this.items = items;
+        this.votar = votar;
     }
 
     public void actualizar(List<ItemsInicioHab> nuevos) {
@@ -60,7 +64,7 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         } else if(holder instanceof PublicacionViewHolder){
             ((PublicacionViewHolder) holder).bind((Publicacion) item);
         } else if(holder instanceof EncuestaViewHolder){
-            ((EncuestaViewHolder) holder).bind((Encuesta) item);
+            ((EncuestaViewHolder) holder).bind((Encuesta) item, votar);
         } else {
             ((PeticionViewHolder) holder).bind((Peticion) item);
         }
@@ -123,26 +127,32 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             this.binding = binding;
         }
 
-        public void bind(Encuesta encuesta){
+        public void bind(Encuesta encuesta, BiConsumer<Encuesta, OpcionEncuesta> votar) {
             Context contexto = binding.getRoot().getContext();
             binding.txtEncPregunta.setText(encuesta.getTitulo());
             binding.llEncOpciones.removeAllViews();
-            if(encuesta.getOpciones() != null){
+            Integer miVoto = encuesta.getMi_voto();
+            if (encuesta.getOpciones() != null) {
                 LayoutInflater inflater = LayoutInflater.from(contexto);
-                for(OpcionEncuesta opcion : encuesta.getOpciones()){
+                for (OpcionEncuesta opcion : encuesta.getOpciones()) {
                     ItemOpcionEncuestaBinding fila = ItemOpcionEncuestaBinding.inflate(inflater, binding.llEncOpciones, true);
                     int porcentaje = encuesta.getTotal_votos() == 0 ? 0 : Math.round(opcion.getTotal_votos() * 100f / encuesta.getTotal_votos());
-                    fila.txtOpcTexto.setText(opcion.getOpcion());
+                    boolean esMiVoto = miVoto != null && miVoto == opcion.getId_opcion();
+                    fila.txtOpcTexto.setText(esMiVoto ? contexto.getString(R.string.opcion_tu_voto, opcion.getOpcion()) : opcion.getOpcion());
+                    fila.txtOpcTexto.setTypeface(null, esMiVoto ? Typeface.BOLD : Typeface.NORMAL);
                     fila.txtOpcPorcentaje.setText(contexto.getString(R.string.porcentaje, porcentaje));
                     fila.progOpc.setProgress(porcentaje);
+                    fila.getRoot().setAlpha(miVoto == null || esMiVoto ? 1f : 0.5f);
+                    fila.getRoot().setOnClickListener(v -> votar.accept(encuesta, opcion));
                 }
             }
+            String aviso = contexto.getString(miVoto == null ? R.string.encuesta_toca_votar : R.string.encuesta_toca_quitar);
             if(!encuesta.isAbierta()){
                 binding.txtEncCierre.setText(R.string.encuesta_cerrada);
             } else if(encuesta.getFecha_cierre() != null){
-                binding.txtEncCierre.setText(contexto.getString(R.string.encuesta_cierra, ItemsInicioHab.fechaCorta(encuesta.getFecha_cierre())));
+                binding.txtEncCierre.setText(contexto.getString(R.string.encuesta_cierra, ItemsInicioHab.fechaCorta(encuesta.getFecha_cierre())) + " · " + aviso);
             } else {
-                binding.txtEncCierre.setText("");
+                binding.txtEncCierre.setText(aviso);
             }
         }
     }

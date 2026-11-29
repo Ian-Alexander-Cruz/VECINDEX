@@ -25,27 +25,39 @@ public class EncuestaDAO {
         db.delete(VecindexDbHelper.TABLE_OPCIONES, VecindexDbHelper.COLUMN_ID_COMUNIDAD + " = ?", argumentos);
         db.delete(VecindexDbHelper.TABLE_ENCUESTAS, VecindexDbHelper.COLUMN_ID_COMUNIDAD + " = ?", argumentos);
         for(Encuesta encuesta: encuestas){
-            ContentValues valores = new ContentValues();
-            valores.put(VecindexDbHelper.COLUMN_ID_ENCUESTA, encuesta.getId_encuesta());
-            valores.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, idComunidad);
-            valores.put(VecindexDbHelper.COLUMN_TITULO, encuesta.getTitulo());
-            valores.put(VecindexDbHelper.COLUMN_FECHA_CREACION, encuesta.getFecha_creacion());
-            valores.put(VecindexDbHelper.COLUMN_FECHA_CIERRE, encuesta.getFecha_cierre());
-            valores.put(VecindexDbHelper.COLUMN_ABIERTA, encuesta.isAbierta() ? 1 : 0);
-            valores.put(VecindexDbHelper.COLUMN_TOTAL_VOTOS, encuesta.getTotal_votos());
-            valores.put(VecindexDbHelper.COLUMN_MI_VOTO, encuesta.getMi_voto());
-            db.insert(VecindexDbHelper.TABLE_ENCUESTAS, null, valores);
+            insertar(db, idComunidad, encuesta);
+        }
+    }
 
-            if(encuesta.getOpciones() == null) continue;
-            for(OpcionEncuesta opcion: encuesta.getOpciones()){
-                ContentValues valoresOpcion = new ContentValues();
-                valoresOpcion.put(VecindexDbHelper.COLUMN_ID_OPCION, opcion.getId_opcion());
-                valoresOpcion.put(VecindexDbHelper.COLUMN_ID_ENCUESTA, encuesta.getId_encuesta());
-                valoresOpcion.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, idComunidad);
-                valoresOpcion.put(VecindexDbHelper.COLUMN_OPCION, opcion.getOpcion());
-                valoresOpcion.put(VecindexDbHelper.COLUMN_TOTAL_VOTOS, opcion.getTotal_votos());
-                db.insert(VecindexDbHelper.TABLE_OPCIONES, null, valoresOpcion);
-            }
+    public void guardar(Encuesta encuesta){
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        String[] argumentos = {String.valueOf(encuesta.getId_encuesta())};
+        db.delete(VecindexDbHelper.TABLE_OPCIONES, VecindexDbHelper.COLUMN_ID_ENCUESTA + " = ?", argumentos);
+        db.delete(VecindexDbHelper.TABLE_ENCUESTAS, VecindexDbHelper.COLUMN_ID_ENCUESTA + " = ?", argumentos);
+        insertar(db, encuesta.getId_comunidad(), encuesta);
+    }
+
+    private void insertar(SQLiteDatabase db, int idComunidad, Encuesta encuesta){
+        ContentValues valores = new ContentValues();
+        valores.put(VecindexDbHelper.COLUMN_ID_ENCUESTA, encuesta.getId_encuesta());
+        valores.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, idComunidad);
+        valores.put(VecindexDbHelper.COLUMN_TITULO, encuesta.getTitulo());
+        valores.put(VecindexDbHelper.COLUMN_FECHA_CREACION, encuesta.getFecha_creacion());
+        valores.put(VecindexDbHelper.COLUMN_FECHA_CIERRE, encuesta.getFecha_cierre());
+        valores.put(VecindexDbHelper.COLUMN_ABIERTA, encuesta.isAbierta() ? 1 : 0);
+        valores.put(VecindexDbHelper.COLUMN_TOTAL_VOTOS, encuesta.getTotal_votos());
+        valores.put(VecindexDbHelper.COLUMN_MI_VOTO, encuesta.getMi_voto());
+        db.insert(VecindexDbHelper.TABLE_ENCUESTAS, null, valores);
+
+        if(encuesta.getOpciones() == null) return;
+        for(OpcionEncuesta opcion: encuesta.getOpciones()){
+            ContentValues valoresOpcion = new ContentValues();
+            valoresOpcion.put(VecindexDbHelper.COLUMN_ID_OPCION, opcion.getId_opcion());
+            valoresOpcion.put(VecindexDbHelper.COLUMN_ID_ENCUESTA, encuesta.getId_encuesta());
+            valoresOpcion.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, idComunidad);
+            valoresOpcion.put(VecindexDbHelper.COLUMN_OPCION, opcion.getOpcion());
+            valoresOpcion.put(VecindexDbHelper.COLUMN_TOTAL_VOTOS, opcion.getTotal_votos());
+            db.insert(VecindexDbHelper.TABLE_OPCIONES, null, valoresOpcion);
         }
     }
 
@@ -111,6 +123,8 @@ public class EncuestaDAO {
         }
         return opciones;
     }
+
+
 
     public void borrar(){
         SQLiteDatabase db = dbHelper.getWritableDatabase();

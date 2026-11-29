@@ -319,5 +319,12 @@
     <string name="apoyada_cantidad">Apoyada (%1$d)</string>
     <string name="encuesta_cierra">Cierra el %1$s</string>
     <string name="encuesta_cerrada">Cerrada</string>
+    <string name="opcion_tu_voto">%1$s · Tu voto</string>
+    <string name="encuesta_toca_votar">Toca una opción para votar</string>
+    <string name="encuesta_toca_quitar">Toca tu voto para quitarlo</string>
+    <string name="encuesta_quita_primero">Primero quita tu voto para elegir otra opción</string>
+    <string name="encuesta_cerrada_aviso">Esta encuesta ya está cerrada</string>
+    <string name="voto_registrado">Voto registrado</string>
+    <string name="voto_quitado">Voto eliminado</string>
     <string name="sin_contenido">Todavía no hay nada aquí</string>
 </resources>
