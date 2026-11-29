@@ -6,19 +6,26 @@ import com.ialexanderc.vecindex.modelo.general.Encuesta;
 import com.ialexanderc.vecindex.modelo.general.Evento;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
+import com.ialexanderc.vecindex.modelo.general.TipoProblema;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import java.util.List;
+import java.util.Map;
 
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.Part;
+import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 
 public interface IApiVecindex {
@@ -66,6 +73,25 @@ public interface IApiVecindex {
 
     @GET("/api/peticion/comunidad/{id}")
     Call<List<Peticion>> peticionesComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/peticion/tipos")
+    Call<List<TipoProblema>> tiposProblema(@Header("Authorization") String token);
+
+    @Multipart
+    @POST("/api/peticion")
+    Call<Peticion> crearPeticion(@Header("Authorization") String token, @PartMap Map<String, RequestBody> campos, @Part List<MultipartBody.Part> evidencias);
+
+    @POST("/api/peticion/{id}/apoyo")
+    Call<Peticion> apoyarPeticion(@Header("Authorization") String token, @Path("id") int idPeticion);
+
+    @DELETE("/api/peticion/{id}/apoyo")
+    Call<Peticion> quitarApoyoPeticion(@Header("Authorization") String token, @Path("id") int idPeticion);
+
+    @DELETE("/api/peticion/{id}")
+    Call<JsonObject> eliminarPeticion(@Header("Authorization") String token, @Path("id") int idPeticion);
+
+    @GET("/api/mapa/comunidad/{id}")
+    Call<JsonObject> mapaComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 
     @POST("/api/encuesta/{id}/voto")
     Call<Encuesta> votarEncuesta(@Header("Authorization") String token, @Path("id") int idEncuesta, @Body JsonObject cuerpo);

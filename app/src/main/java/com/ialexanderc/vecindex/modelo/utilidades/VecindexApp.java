@@ -5,11 +5,15 @@ import android.app.Application;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import org.maplibre.android.MapLibre;
+import org.maplibre.android.WellKnownTileServer;
+
 public class VecindexApp extends Application {
 
     @Override
     public void onCreate() {
         super.onCreate();
+        MapLibre.getInstance(this, null, WellKnownTileServer.MapLibre);
         AppCompatDelegate.setDefaultNightMode(
                 getSharedPreferences("theme", MODE_PRIVATE)
                         .getInt("night_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));

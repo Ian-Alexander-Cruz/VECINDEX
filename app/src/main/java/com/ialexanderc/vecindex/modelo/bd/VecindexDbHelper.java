@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String NOMBRE_BD = "Vecindex.db";
-    public static final int VERSION = 3;
+    public static final int VERSION = 4;
     /*
     habitante
      */
@@ -68,6 +68,12 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String COLUMN_TOTAL_APOYOS = "total_apoyos";
     public static final String COLUMN_MI_APOYO = "mi_apoyo";
     public static final String COLUMN_ES_MIA = "es_mia";
+    public static final String COLUMN_ID_TIPO_PROBLEMA = "id_tipo_problema";
+    public static final String COLUMN_UBICACION = "ubicacion";
+    public static final String COLUMN_DETALLE_UBICACION = "detalle_ubicacion";
+    public static final String COLUMN_LATITUD = "latitud";
+    public static final String COLUMN_LONGITUD = "longitud";
+    public static final String COLUMN_AUTOR = "autor";
     /*
     evento
      */
@@ -135,11 +141,18 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
             "CREATE TABLE " + TABLE_PETICIONES + " (" +
                     COLUMN_ID_PETICION + " INTEGER PRIMARY KEY, " +
                     COLUMN_ID_COMUNIDAD + " INTEGER NOT NULL, " +
+                    COLUMN_ID_HABITANTE + " INTEGER NOT NULL, " +
+                    COLUMN_ID_TIPO_PROBLEMA + " INTEGER NOT NULL, " +
                     COLUMN_ID_ESTATUS + " INTEGER NOT NULL, " +
                     COLUMN_TITULO + " TEXT, " +
                     COLUMN_DESCRIPCION + " TEXT, " +
                     COLUMN_TIPO_PROBLEMA + " TEXT, " +
                     COLUMN_ESTATUS + " TEXT, " +
+                    COLUMN_UBICACION + " TEXT, " +
+                    COLUMN_DETALLE_UBICACION + " TEXT, " +
+                    COLUMN_LATITUD + " REAL, " +
+                    COLUMN_LONGITUD + " REAL, " +
+                    COLUMN_AUTOR + " TEXT, " +
                     COLUMN_TOTAL_APOYOS + " INTEGER NOT NULL, " +
                     COLUMN_MI_APOYO + " INTEGER NOT NULL, " +
                     COLUMN_ES_MIA + " INTEGER NOT NULL, " +

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
+import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.ComunidadDAO;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
@@ -44,6 +45,10 @@ public class Comunidad implements ItemsInicioHab {
 
     public static void listar(String token, Callback<List<Comunidad>> callback){
         ApiVecindex.getApi().listarComunidades("Bearer " + token).enqueue(callback);
+    }
+
+    public static void obtenerMapa(String token, int idComunidad, Callback<JsonObject> callback){
+        ApiVecindex.getApi().mapaComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
 
     public static Comunidad obtenerLocal(Context context, int idComunidad){
