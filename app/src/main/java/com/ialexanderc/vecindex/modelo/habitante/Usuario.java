@@ -40,6 +40,9 @@ public class Usuario {
         ApiVecindex.getApi().editarPerfil("Bearer " + token, this).enqueue(callback);
     }
 
+    public void eliminarCuenta(String token, Callback<JsonObject> callback){
+    }
+
     public void actualizarLocal(Context context) {
 
     }

@@ -6,6 +6,7 @@ import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
@@ -29,4 +30,10 @@ public interface IApiVecindex {
 
     @PUT("/api/usuario/perfil")
     Call<JsonObject> editarPerfil(@Header("Authorization") String token, @Body Usuario usuario);
+
+    @DELETE("/api/habitante/perfil")
+    Call<JsonObject> eliminarHabitante(@Header("Authorization") String token);
+
+    @DELETE("/api/representante/perfil")
+    Call<JsonObject> eliminarRepresentante(@Header("Authorization") String token);
 }

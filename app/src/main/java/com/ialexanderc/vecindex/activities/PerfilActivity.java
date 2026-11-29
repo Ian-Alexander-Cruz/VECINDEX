@@ -13,6 +13,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ActivityPerfilBinding;
@@ -76,6 +77,55 @@ public class PerfilActivity extends AppCompatActivity {
             }
             guardar(datos.getString("contra"));
         });
+
+        binding.btnEliminarCuenta.setOnClickListener(v -> {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.eliminar_cuenta)
+                    .setMessage(R.string.eliminar_cuenta_mensaje)
+                    .setNegativeButton(R.string.cancelar, null)
+                    .setPositiveButton(R.string.eliminar, (dialogo, boton) -> eliminar())
+                    .show();
+        });
+    }
+
+    private void eliminar(){
+        binding.btnEliminarCuenta.setEnabled(false);
+        binding.btnEliminarCuenta.setText(R.string.estado_eliminando);
+
+        usuario.eliminarCuenta(Sesion.getToken(this), new Callback<JsonObject>() {
+            @Override
+            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                if(isFinishing() || isDestroyed()) return;
+                if(response.isSuccessful()) {
+                    Toast.makeText(PerfilActivity.this, R.string.cuenta_eliminada, Toast.LENGTH_LONG).show();
+                    irAAcceso();
+                    return;
+                }
+                String error = ApiVecindex.leerError(response);
+                Toast.makeText(PerfilActivity.this, error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
+                if(response.code() == 401 || response.code() == 403){
+                    irAAcceso();
+                    return;
+                }
+                binding.btnEliminarCuenta.setEnabled(true);
+                binding.btnEliminarCuenta.setText(R.string.eliminar_cuenta);
+            }
+
+            @Override
+            public void onFailure(Call<JsonObject> call, Throwable throwable) {
+                if(isFinishing() || isDestroyed()) return;
+                Toast.makeText(PerfilActivity.this, R.string.error_conectar_reintentar, Toast.LENGTH_SHORT).show();
+                binding.btnEliminarCuenta.setEnabled(true);
+                binding.btnEliminarCuenta.setText(R.string.eliminar_cuenta);
+            }
+        });
+    }
+
+    private void irAAcceso() {
+        Sesion.cerrar(this);
+        Intent intent = new Intent(this, Acceso.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 
     private void guardar(String contra){
@@ -111,10 +161,7 @@ public class PerfilActivity extends AppCompatActivity {
                 String error = ApiVecindex.leerError(response);
                 Toast.makeText(PerfilActivity.this, error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
                 if(response.code() == 401 || response.code() == 403) {
-                    Sesion.cerrar(PerfilActivity.this);
-                    Intent intent = new Intent(PerfilActivity.this, Acceso.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
+                    irAAcceso();
                     return;
                 }
                 restaurarBoton();

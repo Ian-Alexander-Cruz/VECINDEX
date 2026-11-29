@@ -65,6 +65,7 @@
     <string name="cuenta">CUENTA</string>
     <string name="eliminar_cuenta_aviso">Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella.</string>
     <string name="eliminar_cuenta">Eliminar cuenta</string>
+    <string name="cuenta_eliminada">Cuenta eliminada</string>
     <string name="agregar_informacion">Agregar información</string>
     <string name="agregar_info_subtitulo">Cuéntales a los habitantes lo que has hecho por la comunidad</string>
     <string name="titulo_mayus">TÍTULO</string>

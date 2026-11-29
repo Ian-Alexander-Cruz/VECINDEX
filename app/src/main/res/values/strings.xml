@@ -66,6 +66,7 @@
     <string name="cuenta">ACCOUNT</string>
     <string name="eliminar_cuenta_aviso">If you delete your account you will not be able to sign in with it again.</string>
     <string name="eliminar_cuenta">Delete account</string>
+    <string name="cuenta_eliminada">Account deleted</string>
     <string name="agregar_informacion">Add information</string>
     <string name="agregar_info_subtitulo">Tell residents what you have done for the community</string>
     <string name="titulo_mayus">TITLE</string>
