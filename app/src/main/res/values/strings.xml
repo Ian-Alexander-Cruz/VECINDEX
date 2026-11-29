@@ -294,6 +294,7 @@
     <string name="solicitud_para_unirse">Request to join</string>
 
     <string name="sin_eventos">There are no events yet</string>
+    <string name="evento_detalle" translatable="false">%1$s\n%2$s\n\n%3$s</string>
     <string name="error_eventos">Could not load the events</string>
     <string name="reintentar">Retry</string>
     <string name="aviso_evento_creado">Event created</string>

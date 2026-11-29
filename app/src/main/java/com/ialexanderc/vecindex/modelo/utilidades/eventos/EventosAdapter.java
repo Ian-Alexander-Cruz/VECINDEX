@@ -51,7 +51,7 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
 
         public void bind(Evento evento, Consumer<Evento> accion) {
             binding.txtEvtTitulo.setText(evento.getTitulo());
-            binding.txtEvtFecha.setText(evento.getFechaEvento());
+            binding.txtEvtFecha.setText(evento.getFechaTexto());
 
             if (evento.getDescripcion() == null || evento.getDescripcion().isEmpty()) {
                 binding.txtEvtDesc.setVisibility(View.GONE);
@@ -62,11 +62,8 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
 
             binding.txtEvtChat.setVisibility(View.GONE);
 
-            // FALTA: aqui deberia ir el nombre del tipo, no el numero.
-            // Falta la tabla ctipoevento para traducir el id a palabra
-            binding.txtEvtTipo.setText(String.valueOf(evento.getIdTipoEvento()));
+            binding.txtEvtTipo.setText(evento.getTipoEvento() == null ? "" : evento.getTipoEvento());
 
-            // El clic manda el objeto completo, no el id
             binding.getRoot().setOnClickListener(a -> accion.accept(evento));
         }
     }
