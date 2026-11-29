@@ -2,11 +2,14 @@ package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.content.Context;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.membresias.ItemInicio;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Callback;
@@ -38,6 +41,39 @@ public class Membresia implements ItemInicio {
         List<Membresia> membresias = integranteDAO.obtenerMembresias();
         integranteDAO.cerrar();
         return membresias;
+    }
+
+    public static List<Membresia> desdePerfil(JsonObject perfil){
+        List<Membresia> lista = new ArrayList<>();
+        agregar(perfil.getAsJsonArray("membresias"), lista);
+        agregar(perfil.getAsJsonArray("solicitudes"), lista);
+        return lista;
+    }
+
+    private static void agregar(JsonArray arreglo, List<Membresia> lista){
+        if (arreglo == null) return;
+        for (JsonElement elemento : arreglo) {
+            JsonObject m = elemento.getAsJsonObject();
+            lista.add(new Membresia(
+                    m.get("id_integrante").getAsInt(),
+                    m.get("id_estado").getAsInt(),
+                    m.get("id_comunidad").getAsInt(),
+                    m.get("silenciado").getAsBoolean(),
+                    texto(m, "fecha_solicitud"),
+                    texto(m, "estado"),
+                    texto(m, "comunidad")));
+        }
+    }
+
+    private static String texto(JsonObject objeto, String clave){
+        JsonElement valor = objeto.get(clave);
+        return valor == null || valor.isJsonNull() ? null : valor.getAsString();
+    }
+
+    public static void reemplazarLocales(Context context, List<Membresia> membresias){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        integranteDAO.reemplazar(membresias);
+        integranteDAO.cerrar();
     }
 
     public static List<Membresia> obtenerSolicitudesLocales(Context context){

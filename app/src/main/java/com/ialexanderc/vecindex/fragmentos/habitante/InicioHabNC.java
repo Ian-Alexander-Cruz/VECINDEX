@@ -20,6 +20,7 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.Acceso;
 import com.ialexanderc.vecindex.databinding.FragmentInicioHabNCBinding;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.membresias.ItemInicio;
@@ -49,6 +50,7 @@ public class InicioHabNC extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
         getParentFragmentManager().setFragmentResultListener("solicitud_enviada", getViewLifecycleOwner(), (clave, datos) -> cargar());
+        binding.refresh.setOnRefreshListener(this::recargar);
         cargar();
     }
 
@@ -63,6 +65,44 @@ public class InicioHabNC extends Fragment {
                 if(isAdded() && binding != null) mostrar(membresias, solicitudes);
             });
         }).start();
+    }
+
+    private void recargar(){
+        Context contexto = requireContext().getApplicationContext();
+        new Habitante().obtenerPerfil(Sesion.getToken(contexto), new Callback<JsonObject>() {
+            @Override
+            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                if(!isAdded() || binding == null) return;
+                if(response.isSuccessful() && response.body() != null){
+                    List<Membresia> membresias = Membresia.desdePerfil(response.body());
+                    new Thread(() -> {
+                        Membresia.reemplazarLocales(contexto, membresias);
+                        Activity actividad = getActivity();
+                        if(actividad == null) return;
+                        actividad.runOnUiThread(() -> {
+                            if(!isAdded() || binding == null) return;
+                            binding.refresh.setRefreshing(false);
+                            cargar();
+                        });
+                    }).start();
+                    return;
+                }
+                binding.refresh.setRefreshing(false);
+                String error = ApiVecindex.leerError(response);
+                Toast.makeText(contexto, error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
+                if(response.code() == 401 || response.code() == 403){
+                    Sesion.cerrar(contexto);
+                    irAActivityIzquierda(requireActivity(), Acceso.class, true);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<JsonObject> call, Throwable throwable) {
+                if(!isAdded() || binding == null) return;
+                binding.refresh.setRefreshing(false);
+                Toast.makeText(contexto, R.string.aviso_sin_conexion_lectura, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void mostrar(List<Membresia> membresias, List<Membresia> solicitudes){
