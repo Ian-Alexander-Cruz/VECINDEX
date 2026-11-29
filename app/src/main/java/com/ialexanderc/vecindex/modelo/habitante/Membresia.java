@@ -1,5 +1,11 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
+import android.content.Context;
+
+import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
+
+import java.util.List;
+
 public class Membresia {
     private int id_integrante;
     private int id_estado;
@@ -20,6 +26,13 @@ public class Membresia {
         this.fecha_solicitud = fecha_solicitud;
         this.estado = estado;
         this.comunidad = comunidad;
+    }
+
+    public static List<Membresia> obtenerLocales(Context context){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        List<Membresia> membresias = integranteDAO.obtenerTodas();
+        integranteDAO.cerrar();
+        return membresias;
     }
 
     public int getId_integrante() {
