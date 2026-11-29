@@ -301,4 +301,6 @@
     <string name="registrandose">Registrandose...</string>
     <string name="miembro_desde">Member since %1$s</string>
     <string name="solicitada_el">Requested on %1$s</string>
+    <string name="tus_comunidades">Your communities</string>
+    <string name="tus_solicitudes">Your requests</string>
 </resources>

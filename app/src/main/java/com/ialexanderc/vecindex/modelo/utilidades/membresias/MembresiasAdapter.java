@@ -8,50 +8,95 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ItemComunidadNombreBinding;
+import com.ialexanderc.vecindex.databinding.ItemSolicitudComunidadBinding;
+import com.ialexanderc.vecindex.databinding.ItemTituloSeccionBinding;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 
 import java.util.List;
 import java.util.function.Consumer;
 
-public class MembresiasAdapter extends RecyclerView.Adapter<MembresiasAdapter.MembresiasViewHolder> {
-    private List<Membresia> membresias;
+public class MembresiasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+    private List<ItemInicio> items;
     private Consumer<Membresia> accion;
 
-    public MembresiasAdapter(List<Membresia> membresias, Consumer<Membresia> accion) {
-        this.membresias = membresias;
+    public MembresiasAdapter(List<ItemInicio> items, Consumer<Membresia> accion) {
+        this.items = items;
         this.accion = accion;
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        return items.get(position).gettipoItem();
     }
 
     @NonNull
     @Override
-    public MembresiasViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        ItemComunidadNombreBinding binding = ItemComunidadNombreBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        return new MembresiasViewHolder(binding);
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        if (viewType == ItemInicio.TIPO_TITULO)
+            return new TituloViewHolder(ItemTituloSeccionBinding.inflate(inflater, parent, false));
+        if (viewType == ItemInicio.TIPO_COMUNIDAD)
+            return new ComunidadViewHolder(ItemComunidadNombreBinding.inflate(inflater, parent, false));
+        return new SolicitudViewHolder(ItemSolicitudComunidadBinding.inflate(inflater, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MembresiasViewHolder holder, int position) {
-        Membresia membresia = membresias.get(position);
-        holder.bind(membresia, accion);
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        ItemInicio item = items.get(position);
+        if (holder instanceof TituloViewHolder) {
+            ((TituloViewHolder) holder).bind((Titulo) item);
+        } else if (holder instanceof ComunidadViewHolder) {
+            ((ComunidadViewHolder) holder).bind((Membresia) item, accion);
+        } else {
+            ((SolicitudViewHolder) holder).bind((Membresia) item);
+        }
     }
 
     @Override
     public int getItemCount() {
-        return membresias.size();
+        return items.size();
     }
 
-    public static class MembresiasViewHolder extends RecyclerView.ViewHolder{
-        ItemComunidadNombreBinding binding;
+    public static class TituloViewHolder extends RecyclerView.ViewHolder {
+        private ItemTituloSeccionBinding binding;
 
-        public MembresiasViewHolder(@NonNull ItemComunidadNombreBinding binding) {
+        public TituloViewHolder(@NonNull ItemTituloSeccionBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
-        public void bind (Membresia membresia, Consumer<Membresia> accion){
+        public void bind(Titulo titulo) {
+            binding.txtTitulo.setText(titulo.getTexto());
+        }
+    }
+
+    public static class ComunidadViewHolder extends RecyclerView.ViewHolder {
+        private ItemComunidadNombreBinding binding;
+
+        public ComunidadViewHolder(@NonNull ItemComunidadNombreBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        public void bind(Membresia membresia, Consumer<Membresia> accion) {
             binding.txtComNombre.setText(membresia.getComunidad());
             binding.txtComFecha.setText(binding.getRoot().getContext().getString(R.string.miembro_desde, membresia.getFechaCorta()));
             binding.getRoot().setOnClickListener(v -> accion.accept(membresia));
+        }
+    }
+
+    public static class SolicitudViewHolder extends RecyclerView.ViewHolder {
+        private ItemSolicitudComunidadBinding binding;
+
+        public SolicitudViewHolder(@NonNull ItemSolicitudComunidadBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        public void bind(Membresia solicitud) {
+            binding.txtSolNombre.setText(solicitud.getComunidad());
+            binding.txtSolEstado.setText(solicitud.getEstado());
+            binding.txtSolFecha.setText(binding.getRoot().getContext().getString(R.string.solicitada_el, solicitud.getFechaCorta()));
         }
     }
 }
