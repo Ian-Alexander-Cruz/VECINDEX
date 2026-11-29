@@ -17,6 +17,7 @@ import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ActivityPerfilBinding;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.fragmentos.general.CambiarContra;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
@@ -64,6 +65,16 @@ public class PerfilActivity extends AppCompatActivity {
                 return;
             }
             guardar(null);
+        });
+
+        binding.btnCambiarContra.setOnClickListener(v -> new CambiarContra().show(getSupportFragmentManager(), "CambiarContra"));
+
+        getSupportFragmentManager().setFragmentResultListener("cambiar_contra", this, (clave, datos) -> {
+            if(!formulario.validar()){
+                Toast.makeText(this, R.string.aviso_ingresa_campos, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            guardar(datos.getString("contra"));
         });
     }
 
