@@ -83,6 +83,11 @@ public class Habitante extends Usuario implements Parcelable {
         habitanteDAO.cerrar();
     }
 
+    @Override
+    public void eliminarCuenta(String token, Callback<JsonObject> callback) {
+        ApiVecindex.getApi().eliminarHabitante("Bearer " + token).enqueue(callback);
+    }
+
     public int getId_habitante() {
         return id_habitante;
     }

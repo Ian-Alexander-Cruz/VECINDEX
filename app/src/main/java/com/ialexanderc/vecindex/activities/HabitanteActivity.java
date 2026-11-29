@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
@@ -67,8 +68,24 @@ public class HabitanteActivity extends AppCompatActivity {
 
         final Boolean[] comunidadAplicada = {null};
 
+        OnBackPressedCallback volverALista = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                if(binding.drawer.isDrawerOpen(GravityCompat.START)){
+                    binding.drawer.closeDrawer(GravityCompat.START);
+                    return;
+                }
+                vm.setMembresia(null);
+                vm.setConComunidad(false);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, volverALista);
+
+
         vm.getConComunidad().observe(this, c -> {
+
             if(c == null) return;
+            volverALista.setEnabled(c);
             if (!c.equals(comunidadAplicada[0])) {
                 comunidadAplicada[0] = c;
 

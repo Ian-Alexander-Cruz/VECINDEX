@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.modelo.utilidades.membresias;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,10 +19,12 @@ import java.util.function.Consumer;
 public class MembresiasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<ItemInicio> items;
     private Consumer<Membresia> accion;
+    private Consumer<Membresia> accionSolicitud;
 
-    public MembresiasAdapter(List<ItemInicio> items, Consumer<Membresia> accion) {
+    public MembresiasAdapter(List<ItemInicio> items, Consumer<Membresia> accion, Consumer<Membresia> accionSolicitud) {
         this.items = items;
         this.accion = accion;
+        this.accionSolicitud = accionSolicitud;
     }
 
     @Override
@@ -48,7 +51,7 @@ public class MembresiasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         } else if (holder instanceof ComunidadViewHolder) {
             ((ComunidadViewHolder) holder).bind((Membresia) item, accion);
         } else {
-            ((SolicitudViewHolder) holder).bind((Membresia) item);
+            ((SolicitudViewHolder) holder).bind((Membresia) item, accionSolicitud);
         }
     }
 
@@ -93,10 +96,24 @@ public class MembresiasAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             this.binding = binding;
         }
 
-        public void bind(Membresia solicitud) {
+        public void bind(Membresia solicitud, Consumer<Membresia> accion) {
             binding.txtSolNombre.setText(solicitud.getComunidad());
             binding.txtSolEstado.setText(solicitud.getEstado());
             binding.txtSolFecha.setText(binding.getRoot().getContext().getString(R.string.solicitada_el, solicitud.getFechaCorta()));
+            if(!solicitud.esPendiente()){
+                binding.getRoot().setOnClickListener(null);
+                binding.getRoot().setClickable(false);
+                return;
+            }
+            binding.getRoot().setOnClickListener(v -> {
+                PopupMenu menu = new PopupMenu(v.getContext(), v);
+                menu.inflate(R.menu.menu_solicitud);
+                menu.setOnMenuItemClickListener(opcion -> {
+                    accion.accept(solicitud);
+                    return true;
+                });
+                menu.show();
+            });
         }
     }
 }

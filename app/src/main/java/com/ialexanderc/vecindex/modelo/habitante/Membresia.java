@@ -2,10 +2,14 @@ package com.ialexanderc.vecindex.modelo.habitante;
 
 import android.content.Context;
 
+import com.google.gson.JsonObject;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.membresias.ItemInicio;
 
 import java.util.List;
+
+import retrofit2.Callback;
 
 public class Membresia implements ItemInicio {
     private int id_integrante;
@@ -43,10 +47,30 @@ public class Membresia implements ItemInicio {
         return solicitudes;
     }
 
+    public void guardarLocal(Context context){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        integranteDAO.guardar(this);
+        integranteDAO.cerrar();
+    }
+
     public String getFechaCorta() {
         if (fecha_solicitud == null || fecha_solicitud.length() < 10) return "";
         String[] partes = fecha_solicitud.substring(0, 10).split("-");
         return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
+
+    public void borrarSolicitud(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().salirDeComunidad("Bearer " + token, id_comunidad).enqueue(callback);
+    }
+
+    public void borrarLocal(Context context){
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        integranteDAO.borrar(id_integrante);
+        integranteDAO.cerrar();
+    }
+
+    public boolean esPendiente(){
+        return id_estado == 3;
     }
 
     public int getId_integrante() {

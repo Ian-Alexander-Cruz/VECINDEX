@@ -66,6 +66,7 @@
     <string name="cuenta">ACCOUNT</string>
     <string name="eliminar_cuenta_aviso">If you delete your account you will not be able to sign in with it again.</string>
     <string name="eliminar_cuenta">Delete account</string>
+    <string name="cuenta_eliminada">Account deleted</string>
     <string name="agregar_informacion">Add information</string>
     <string name="agregar_info_subtitulo">Tell residents what you have done for the community</string>
     <string name="titulo_mayus">TITLE</string>
@@ -176,7 +177,6 @@
     <string name="contrasena_hint">Enter your password</string>
     <string name="pendiente">Pending</string>
     <string name="en_revision">Under review</string>
-    <string name="en_proceso">In progress</string>
     <string name="resuelta">Resolved</string>
     <string name="centrar">Center</string>
     <string name="tipo_peticion">Request type</string>
@@ -306,5 +306,6 @@
     <string name="solicitada_el">Requested on %1$s</string>
     <string name="tus_comunidades">Your communities</string>
     <string name="tus_solicitudes">Your requests</string>
-    <string name="aviso_publicacion_creada">Information published</string>
+    <string name="borrar_solicitud">Delete request</string>
+    <string name="solicitud_borrada">Request deleted</string>
 </resources>

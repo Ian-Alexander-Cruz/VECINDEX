@@ -65,6 +65,7 @@
     <string name="cuenta">CUENTA</string>
     <string name="eliminar_cuenta_aviso">Si eliminas tu cuenta, no podrás volver a iniciar sesión con ella.</string>
     <string name="eliminar_cuenta">Eliminar cuenta</string>
+    <string name="cuenta_eliminada">Cuenta eliminada</string>
     <string name="agregar_informacion">Agregar información</string>
     <string name="agregar_info_subtitulo">Cuéntales a los habitantes lo que has hecho por la comunidad</string>
     <string name="titulo_mayus">TÍTULO</string>
@@ -175,7 +176,6 @@
     <string name="contrasena_hint">Introduce tu contraseña</string>
     <string name="pendiente">Pendiente</string>
     <string name="en_revision">En revisión</string>
-    <string name="en_proceso">En proceso</string>
     <string name="resuelta">Resuelta</string>
     <string name="centrar">Centrar</string>
     <string name="tipo_peticion">Tipo de petición</string>
@@ -303,6 +303,6 @@
     <string name="solicitada_el">Solicitada el %1$s</string>
     <string name="tus_comunidades">Tus comunidades</string>
     <string name="tus_solicitudes">Tus solicitudes</string>
-    <string name="aviso_publicacion_creada">Información publicada</string>
-
+    <string name="borrar_solicitud">Borrar solicitud</string>
+    <string name="solicitud_borrada">Solicitud borrada</string>
 </resources>

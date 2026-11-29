@@ -43,6 +43,11 @@ public class Representante extends Usuario implements Parcelable {
 
     }
 
+    @Override
+    public void eliminarCuenta(String token, Callback<JsonObject> callback) {
+        ApiVecindex.getApi().eliminarRepresentante("Bearer " + token).enqueue(callback);
+    }
+
     public Representante(Usuario usuario){
         super(usuario.getId_usuario(), usuario.getRol(), usuario.getNombre(), usuario.getCorreo(), usuario.getContra(), usuario.getFecha_registro());
     }
