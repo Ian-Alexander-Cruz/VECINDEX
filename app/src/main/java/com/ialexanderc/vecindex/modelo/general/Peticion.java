@@ -27,6 +27,20 @@ public class Peticion implements ItemsInicioHab {
         ApiVecindex.getApi().peticionesComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
 
+    public Peticion(int id_peticion, int id_comunidad, int id_estatus, String titulo, String descripcion, String tipo_problema, String estatus, int total_apoyos, boolean mi_apoyo, boolean es_mia, String fecha_creacion) {
+        this.id_peticion = id_peticion;
+        this.id_comunidad = id_comunidad;
+        this.id_estatus = id_estatus;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.tipo_problema = tipo_problema;
+        this.estatus = estatus;
+        this.total_apoyos = total_apoyos;
+        this.mi_apoyo = mi_apoyo;
+        this.es_mia = es_mia;
+        this.fecha_creacion = fecha_creacion;
+    }
+
     public int getId_peticion() { return id_peticion; }
     public int getId_comunidad() { return id_comunidad; }
     public int getId_estatus() { return id_estatus; }

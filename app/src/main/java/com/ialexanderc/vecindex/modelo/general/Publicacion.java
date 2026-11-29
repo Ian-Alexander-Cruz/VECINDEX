@@ -21,6 +21,15 @@ public class Publicacion implements ItemsInicioHab {
     public Publicacion() {
     }
 
+    public Publicacion(int id_publicacion, int id_comunidad, String titulo, String descripcion, String imagen, String fecha_publicacion) {
+        this.id_publicacion = id_publicacion;
+        this.id_comunidad = id_comunidad;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.imagen = imagen;
+        this.fecha_publicacion = fecha_publicacion;
+    }
+
     public static void listar(String token, int idComunidad, Callback<List<Publicacion>> callback){
         ApiVecindex.getApi().publicacionesComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }

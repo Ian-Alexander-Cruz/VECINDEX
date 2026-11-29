@@ -23,6 +23,18 @@ public class Encuesta implements ItemsInicioHab {
     public Encuesta() {
     }
 
+    public Encuesta(int id_encuesta, int id_comunidad, String titulo, String fecha_creacion, String fecha_cierre, boolean abierta, int total_votos, Integer mi_voto, List<OpcionEncuesta> opciones) {
+        this.id_encuesta = id_encuesta;
+        this.id_comunidad = id_comunidad;
+        this.titulo = titulo;
+        this.fecha_creacion = fecha_creacion;
+        this.fecha_cierre = fecha_cierre;
+        this.abierta = abierta;
+        this.total_votos = total_votos;
+        this.mi_voto = mi_voto;
+        this.opciones = opciones;
+    }
+
     public static void listar(String token, int idComunidad, Callback<List<Encuesta>> callback){
         ApiVecindex.getApi().encuestasComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
