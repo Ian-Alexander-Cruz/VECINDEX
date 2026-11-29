@@ -296,4 +296,6 @@
     <string name="error_evento_tipo">Elige un tipo de evento</string>
     <string name="error_evento_fecha">Elige la fecha y la hora</string>
     <string name="error_evento_descripcion">Escribe una descripción de hasta %1$d caracteres</string>
+    <string name="miembro_desde">Miembro desde %1$s</string>
+    <string name="solicitada_el">Solicitada el %1$s</string>
 </resources>
