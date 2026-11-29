@@ -2,7 +2,6 @@ package com.ialexanderc.vecindex.fragmentos.representante;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -60,9 +59,7 @@ public class InicioRep extends Fragment {
             else if (chip == R.id.chip_peticiones && item.getTipoItem() == ItemsInicioHab.PETICIONES) filtrados.add(item);
         });
 
-        recycler.setAdapter(new InicioAdapter(filtrados, item -> {
-            Toast.makeText(recycler.getContext(), item.getTitulo(), Toast.LENGTH_SHORT).show();
-        }));
+        recycler.setAdapter(new InicioAdapter(filtrados));
     }
 
     private void mostrarSolicitudes() {
