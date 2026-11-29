@@ -69,7 +69,11 @@ public class InicioHab extends Fragment {
         Membresia membresia = vm.getMembresia().getValue();
         if(membresia != null){
             idComunidad = membresia.getId_comunidad();
+            binding.refresh.setOnRefreshListener(this::recargar);
+            binding.refresh.setRefreshing(true);
             cargarLocal();
+        }else {
+            binding.refresh.setRefreshing(false);
         }
     }
 
@@ -94,6 +98,16 @@ public class InicioHab extends Fragment {
                 mostrar();
             });
         }).start();
+    }
+
+    private void recargar(){
+        if(pendientes > 0) return;
+        comunidadApi = null;
+        publicacionesApi = null;
+        encuestasApi = null;
+        peticionesApi = null;
+        errorMostrado = false;
+        cargar();
     }
 
     private void cargar(){
@@ -181,6 +195,7 @@ public class InicioHab extends Fragment {
     private void terminar(){
         pendientes--;
         if(pendientes > 0 || !isAdded() || binding == null) return;
+        binding.refresh.setRefreshing(false);
         if(comunidadApi != null) cabecera = comunidadApi;
         if(publicacionesApi != null){
             quitar(ItemsInicioHab.PUBLICACIONES);

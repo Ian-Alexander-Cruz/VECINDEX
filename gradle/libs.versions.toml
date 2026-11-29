@@ -18,6 +18,7 @@ navigationUi = "2.10.2"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 lifecycle = "2.11.0"
+swiperefreshlayout = "1.1.0"
 
 [libraries]
 android = { module = "org.maplibre.gl:android", version.ref = "android" }
@@ -40,6 +41,7 @@ retrofit-gson = { group = "com.squareup.retrofit2", name = "converter-gson", ver
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
 lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
+swiperefreshlayout = { group = "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swiperefreshlayout" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
