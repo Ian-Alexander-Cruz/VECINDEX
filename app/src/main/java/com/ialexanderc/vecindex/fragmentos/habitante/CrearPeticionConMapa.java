@@ -5,13 +5,14 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -28,7 +29,6 @@ import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class CrearPeticionConMapa extends DialogFragment {
 
@@ -39,8 +39,12 @@ public class CrearPeticionConMapa extends DialogFragment {
     public void onStart() {
         super.onStart();
         if (getDialog() != null && getDialog().getWindow() != null) {
-            getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            getDialog().getWindow().setLayout(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            Window ventana = getDialog().getWindow();
+            ventana.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            // altura limitada para que el ScrollView se desplace y no se corte la parte superior
+            DisplayMetrics medidas = getResources().getDisplayMetrics();
+            int alto = (int) (medidas.heightPixels * 0.85f);
+            ventana.setLayout(ViewGroup.LayoutParams.WRAP_CONTENT, alto);
         }
     }
 
@@ -58,16 +62,6 @@ public class CrearPeticionConMapa extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         view.findViewById(R.id.btn_cerrar_dialog).setOnClickListener(v -> dismiss());
-
-        TextView txtUbicacion = view.findViewById(R.id.txt_ubicacion_peticion);
-        Bundle args = getArguments();
-        if (args != null) {
-            double lat = args.getDouble("latitud", Double.NaN);
-            double lng = args.getDouble("longitud", Double.NaN);
-            if (!Double.isNaN(lat) && !Double.isNaN(lng)) {
-                txtUbicacion.setText(String.format(Locale.getDefault(), "Ubicación: %.6f, %.6f", lat, lng));
-            }
-        }
 
         EditText etTitulo = view.findViewById(R.id.et_titulo_peticion);
         EditText etDescripcion = view.findViewById(R.id.et_descripcion_peticion);
@@ -102,6 +96,15 @@ public class CrearPeticionConMapa extends DialogFragment {
                 return;
             }
             Peticion peticion = new Peticion(etTitulo.getText().toString(), etDescripcion.getText().toString(), etDireccionProblema.getText().toString(), etDetallesUbicacion.getText().toString());
+            peticion.setIdTipoProblema(spinnerTipoProblema.getSelectedItemPosition());
+            Bundle args = getArguments();
+            if (args != null) {
+                peticion.setLatitud(args.getDouble("latitud", 0));
+                peticion.setLongitud(args.getDouble("longitud", 0));
+            }
+            Bundle resultado = new Bundle();
+            resultado.putParcelable("peticion", peticion);
+            getParentFragmentManager().setFragmentResult("peticion_creada", resultado);
             dismiss();
 
         });
@@ -110,6 +113,7 @@ public class CrearPeticionConMapa extends DialogFragment {
                 new ActivityResultContracts.GetContent(),
                 uriSeleccionada -> {
                     if (uriSeleccionada != null) {
+                        fotosUri.add(uriSeleccionada);
                         uriFotoActual = uriSeleccionada;
                         imgFoto.setImageURI(uriFotoActual);
                         Toast.makeText(requireContext(), "Imagen cargada desde la Galería", Toast.LENGTH_SHORT).show();

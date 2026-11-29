@@ -58,37 +58,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/et_titulo_peticion" />
 
-        <LinearLayout
-            android:id="@+id/btn_mapa_peticion"
-            android:layout_width="0dp"
-            android:layout_height="180dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/circulo"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/et_descripcion_peticion">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/ic_agregar"
-                android:contentDescription="@null" />
-
-            <TextView
-                android:id="@+id/txt_ubicacion_peticion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/colocar_ubicacion"
-                android:textColor="@color/terciario"
-                android:textSize="16sp" />
-
-        </LinearLayout>
-
         <EditText
             android:id="@+id/et_direccion_problema"
             style="@style/Campo"
@@ -99,7 +68,7 @@
             android:inputType="textPostalAddress"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btn_mapa_peticion" />
+            app:layout_constraintTop_toBottomOf="@id/et_descripcion_peticion" />
 
         <EditText
             android:id="@+id/et_detalles_ubicacion"

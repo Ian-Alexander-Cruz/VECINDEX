@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,6 +24,8 @@ import com.ialexanderc.vecindex.modelo.utilidades.Peticiones.PeticionesAdapter;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import org.jetbrains.annotations.NotNull;
+import org.maplibre.android.annotations.Marker;
+import org.maplibre.android.annotations.MarkerOptions;
 import org.maplibre.android.MapLibre;
 import org.maplibre.android.camera.CameraPosition;
 import org.maplibre.android.geometry.LatLng;
@@ -38,6 +41,7 @@ import org.maplibre.android.style.sources.GeoJsonSource;
 import org.maplibre.geojson.Feature;
 import org.maplibre.geojson.GeoJson;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -45,6 +49,7 @@ import java.util.function.Consumer;
 public class MapaVista extends Fragment implements OnMapReadyCallback{
     FragmentMapaVistaBinding binding;
     private MapLibreMap mapa;
+    private final Map<Marker, Peticion> peticionesPorMarcador = new HashMap<>();
     public MapaVista() { super(R.layout.fragment_mapa_vista); }
 
     @Nullable
@@ -57,6 +62,17 @@ public class MapaVista extends Fragment implements OnMapReadyCallback{
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // el marcador se agrega solo cuando el dialogo confirma que la peticion se creo
+        getParentFragmentManager().setFragmentResultListener("peticion_creada", this, (clave, datos) -> {
+            if (mapa == null) return;
+            Peticion peticion = datos.getParcelable("peticion");
+            if (peticion == null) return;
+
+            LatLng punto = new LatLng(peticion.getLatitud(), peticion.getLongitud());
+            Marker marcador = mapa.addMarker(new MarkerOptions().position(punto));
+            peticionesPorMarcador.put(marcador, peticion);
+        });
 
         binding.mapView.onCreate(savedInstanceState);
         binding.mapView.getMapAsync( this);
@@ -79,6 +95,21 @@ public class MapaVista extends Fragment implements OnMapReadyCallback{
             args.putDouble("longitud", punto.getLongitude());
             dialogo.setArguments(args);
             dialogo.show(getParentFragmentManager(), "CrearPeticionConMapa");
+            return true;
+        });
+
+        // al tocar un marcador se muestra el detalle de su peticion
+        mapa.setOnMarkerClickListener(marcador -> {
+            Peticion peticion = peticionesPorMarcador.get(marcador);
+            if (peticion == null) return false;
+
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(peticion.getTitulo())
+                    .setMessage("Descripción: " + peticion.getDescripcion()
+                            + "\n\nDirección: " + peticion.getUbicacion()
+                            + "\n\nDetalles: " + peticion.getDetalleUbicacion())
+                    .setPositiveButton("Cerrar", null)
+                    .show();
             return true;
         });
 
