@@ -47,9 +47,6 @@ public class NavegacionInferiorHabitanteConComunidad extends Fragment {
 
         LinearLayout crear = view.findViewById(R.id.nav_crear_peticion);
 
-        crear.setOnClickListener(v ->{
-            CrearPeticionPregunta cpp = new CrearPeticionPregunta();
-            cpp.show(getParentFragmentManager(), "CrearPeticionPregunta");
-        });
+        crear.setOnClickListener(v -> vm.setPagina(2));
     }
 }

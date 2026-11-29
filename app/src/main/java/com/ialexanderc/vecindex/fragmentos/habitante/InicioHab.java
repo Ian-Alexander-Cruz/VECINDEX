@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,7 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.InicioAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
+import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.ArrayList;
@@ -72,5 +74,6 @@ public class InicioHab extends Fragment {
         recycler.setAdapter(new InicioAdapter(filtrados, item -> {
             Toast.makeText(recycler.getContext(), item.getTitulo(), Toast.LENGTH_SHORT).show();
         }));
+
     }
 }
