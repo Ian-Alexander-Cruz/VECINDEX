@@ -25,5 +25,14 @@
             android:layout_height="wrap_content"
             android:textColor="@color/principal"
             tools:text="@string/placeholder_nombre_comunidad" />
+
+        <TextView
+            android:id="@+id/txt_com_fecha"
+            style="@style/Texto.Normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/principal"
+            tools:text="@string/miembro_desde" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
