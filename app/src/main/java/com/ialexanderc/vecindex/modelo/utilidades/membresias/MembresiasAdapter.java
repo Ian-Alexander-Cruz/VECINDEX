@@ -6,6 +6,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ItemComunidadNombreBinding;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 
@@ -49,6 +50,7 @@ public class MembresiasAdapter extends RecyclerView.Adapter<MembresiasAdapter.Me
 
         public void bind (Membresia membresia, Consumer<Membresia> accion){
             binding.txtComNombre.setText(membresia.getComunidad());
+            binding.txtComFecha.setText(binding.getRoot().getContext().getString(R.string.miembro_desde, membresia.getFechaCorta()));
             binding.getRoot().setOnClickListener(v -> accion.accept(membresia));
         }
     }
