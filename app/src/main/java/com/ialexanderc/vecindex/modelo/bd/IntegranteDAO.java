@@ -80,6 +80,11 @@ public class IntegranteDAO {
         db.delete(VecindexDbHelper.TABLE_INTEGRANTES, null, null);
     }
 
+    public void borrar(int idIntegrante){
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(VecindexDbHelper.TABLE_INTEGRANTES, VecindexDbHelper.COLUMN_ID_INTEGRANTE + " = ?", new String[]{String.valueOf(idIntegrante)});
+    }
+
     public void cerrar(){
         dbHelper.close();
     }

@@ -11,6 +11,7 @@ import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.Path;
 
 public interface IApiVecindex {
     @GET("/")
@@ -36,4 +37,7 @@ public interface IApiVecindex {
 
     @DELETE("/api/representante/perfil")
     Call<JsonObject> eliminarRepresentante(@Header("Authorization") String token);
+
+    @DELETE("/api/integrante/comunidad/{id}")
+    Call<JsonObject> salirDeComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 }

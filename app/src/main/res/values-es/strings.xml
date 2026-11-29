@@ -303,4 +303,6 @@
     <string name="solicitada_el">Solicitada el %1$s</string>
     <string name="tus_comunidades">Tus comunidades</string>
     <string name="tus_solicitudes">Tus solicitudes</string>
+    <string name="borrar_solicitud">Borrar solicitud</string>
+    <string name="solicitud_borrada">Solicitud borrada</string>
 </resources>
