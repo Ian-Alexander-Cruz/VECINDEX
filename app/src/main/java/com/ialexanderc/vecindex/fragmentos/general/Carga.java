@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.R;
@@ -97,17 +98,8 @@ public class Carga extends Fragment {
         if ("habitante".equals(rol)) {
             Habitante habitante = new Habitante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_habitante").getAsInt(), idEstado);
             List<Membresia> membresias = new ArrayList<>();
-            for (JsonElement elemento : dato.getAsJsonArray("membresias")) {
-                JsonObject m = elemento.getAsJsonObject();
-                membresias.add(new Membresia(
-                        m.get("id_integrante").getAsInt(),
-                        m.get("id_estado").getAsInt(),
-                        m.get("id_comunidad").getAsInt(),
-                        m.get("silenciado").getAsBoolean(),
-                        texto(m, "fecha_solicitud"),
-                        texto(m, "estado"),
-                        texto(m, "comunidad")));
-            }
+            agregarIntegrantes(dato.getAsJsonArray("membresias"), membresias);
+            agregarIntegrantes(dato.getAsJsonArray("solicitudes"), membresias);
             Context contexto = requireContext().getApplicationContext();
             new Thread(() -> {
                 habitante.guardarLocal(contexto, membresias);
@@ -143,6 +135,21 @@ public class Carga extends Fragment {
         if (habitante != null) intent.putExtra("HABITANTE", habitante);
         startActivity(intent);
         requireActivity().finish();
+    }
+
+    private void agregarIntegrantes(JsonArray arreglo, List<Membresia> lista) {
+        if (arreglo == null) return;
+        for (JsonElement elemento : arreglo) {
+            JsonObject m = elemento.getAsJsonObject();
+            lista.add(new Membresia(
+                    m.get("id_integrante").getAsInt(),
+                    m.get("id_estado").getAsInt(),
+                    m.get("id_comunidad").getAsInt(),
+                    m.get("silenciado").getAsBoolean(),
+                    texto(m, "fecha_solicitud"),
+                    texto(m, "estado"),
+                    texto(m, "comunidad")));
+        }
     }
 
     private String texto(JsonObject objeto, String clave) {
