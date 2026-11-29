@@ -1,20 +1,17 @@
 package com.ialexanderc.vecindex.activities;
 
-import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Parcelable;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.google.android.material.navigation.NavigationView;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ActivityHabitanteBinding;
 import com.ialexanderc.vecindex.databinding.FragmentNavHeaderLateralBinding;
@@ -27,18 +24,17 @@ import com.ialexanderc.vecindex.fragmentos.habitante.InicioHabNC;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteConComunidad;
 import com.ialexanderc.vecindex.fragmentos.habitante.NavegacionInferiorHabitanteSinComunidad;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
-import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
 
 import java.util.Arrays;
-import java.util.Date;
 
 public class HabitanteActivity extends AppCompatActivity {
 
     private ActivityHabitanteBinding binding;
+    private HabitanteViewModel vm;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,7 +42,7 @@ public class HabitanteActivity extends AppCompatActivity {
         binding = ActivityHabitanteBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        HabitanteViewModel vm = new ViewModelProvider(this).get(HabitanteViewModel.class);
+        vm = new ViewModelProvider(this).get(HabitanteViewModel.class);
         if(vm.getHabitante().getValue() == null){
             vm.setHabitante(getIntent().getParcelableExtra("HABITANTE"));
         }
@@ -121,12 +117,24 @@ public class HabitanteActivity extends AppCompatActivity {
                 Habitante habitante = vm.getHabitante().getValue();
                 if(habitante == null) return false;
                 Intent intent = new Intent(this, PerfilActivity.class);
-                intent.putExtra("HABITANTE", habitante);
+                intent.putExtra("USUARIO", habitante);
                 startActivity(intent);
                 overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
             }
             return false;
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Context contexto = getApplicationContext();
+        new Thread(() -> {
+            Habitante local = Habitante.obtenerLocal(contexto);
+            runOnUiThread(() -> {
+                if(local != null && !isFinishing() && !isDestroyed()) vm.setHabitante(local);
+            });
+        }).start();
     }
 }
