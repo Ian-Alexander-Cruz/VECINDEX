@@ -1,16 +1,22 @@
 package com.ialexanderc.vecindex.activities;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.ialexanderc.vecindex.R;
+
+import java.util.Locale;
 
 public class ConfiguracionActivity extends AppCompatActivity {
 
@@ -42,6 +48,32 @@ public class ConfiguracionActivity extends AppCompatActivity {
 
             getSharedPreferences("theme", MODE_PRIVATE).edit().putInt("night_mode", modo).apply();
             AppCompatDelegate.setDefaultNightMode(modo);
+        });
+        String[] codigos = {"es", "en"};
+        String actual;
+        if(AppCompatDelegate.getApplicationLocales().isEmpty()){
+            actual = Locale.getDefault().getLanguage();
+        }else {
+            actual = AppCompatDelegate.getApplicationLocales().get(0).getLanguage();
+        }
+
+        int posicionActual = actual.equals("en") ? 1 : 0;
+
+        Spinner idiomas = findViewById(R.id.spinner_idioma);
+        idiomas.setSelection(posicionActual);
+        idiomas.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if(position == posicionActual) return;
+                String elegido = codigos[position];
+                getSharedPreferences("idioma", MODE_PRIVATE).edit().putString("idioma", elegido).apply();
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(elegido));
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
         });
     }
 }

@@ -3,6 +3,7 @@ package com.ialexanderc.vecindex.modelo.utilidades;
 import android.app.Application;
 
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 
 public class VecindexApp extends Application {
 
@@ -12,5 +13,9 @@ public class VecindexApp extends Application {
         AppCompatDelegate.setDefaultNightMode(
                 getSharedPreferences("theme", MODE_PRIVATE)
                         .getInt("night_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));
+        String idioma = getSharedPreferences("idioma", MODE_PRIVATE).getString("idioma", null);
+        if(idioma != null && AppCompatDelegate.getApplicationLocales().isEmpty()){
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma));
+        }
     }
 }
