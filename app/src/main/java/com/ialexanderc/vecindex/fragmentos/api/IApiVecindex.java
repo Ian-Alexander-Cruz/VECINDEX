@@ -3,6 +3,7 @@ package com.ialexanderc.vecindex.fragmentos.api;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.general.Encuesta;
+import com.ialexanderc.vecindex.modelo.general.Evento;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
@@ -71,4 +72,7 @@ public interface IApiVecindex {
 
     @DELETE("/api/encuesta/{id}/voto")
     Call<Encuesta> quitarVotoEncuesta(@Header("Authorization") String token, @Path("id") int idEncuesta);
+
+    @GET("/api/evento/comunidad/{id}")
+    Call<List<Evento>> eventosComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 }

@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String NOMBRE_BD = "Vecindex.db";
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
     /*
     habitante
      */
@@ -68,6 +68,14 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String COLUMN_TOTAL_APOYOS = "total_apoyos";
     public static final String COLUMN_MI_APOYO = "mi_apoyo";
     public static final String COLUMN_ES_MIA = "es_mia";
+    /*
+    evento
+     */
+    public static final String TABLE_EVENTOS = "eventos";
+    public static final String COLUMN_ID_EVENTO = "id_evento";
+    public static final String COLUMN_ID_TIPO_EVENTO = "id_tipo_evento";
+    public static final String COLUMN_FECHA_EVENTO = "fecha_evento";
+    public static final String COLUMN_TIPO_EVENTO = "tipo_evento";
 
     private static final String SQL_CREATE_HABITANTES =
             "CREATE TABLE " + TABLE_HABITANTES + " (" +
@@ -137,6 +145,17 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
                     COLUMN_ES_MIA + " INTEGER NOT NULL, " +
                     COLUMN_FECHA_CREACION + " TEXT);";
 
+    private static final String SQL_CREATE_EVENTOS =
+            "CREATE TABLE " + TABLE_EVENTOS + " (" +
+                    COLUMN_ID_EVENTO + " INTEGER PRIMARY KEY, " +
+                    COLUMN_ID_COMUNIDAD + " INTEGER NOT NULL, " +
+                    COLUMN_ID_TIPO_EVENTO + " INTEGER NOT NULL, " +
+                    COLUMN_TITULO + " TEXT, " +
+                    COLUMN_DESCRIPCION + " TEXT, " +
+                    COLUMN_FECHA_EVENTO + " TEXT, " +
+                    COLUMN_FECHA_CREACION + " TEXT, " +
+                    COLUMN_TIPO_EVENTO + " TEXT);";
+
     public VecindexDbHelper(Context context){
         super(context, NOMBRE_BD, null, VERSION);
     }
@@ -150,6 +169,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL(SQL_CREATE_ENCUESTAS);
         db.execSQL(SQL_CREATE_OPCIONES);
         db.execSQL(SQL_CREATE_PETICIONES);
+        db.execSQL(SQL_CREATE_EVENTOS);
     }
 
     @Override
@@ -161,6 +181,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_ENCUESTAS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_OPCIONES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PETICIONES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_EVENTOS);
         onCreate(db);
     }
 }

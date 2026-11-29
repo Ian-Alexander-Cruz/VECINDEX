@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import com.ialexanderc.vecindex.modelo.bd.ComunidadDAO;
 import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
+import com.ialexanderc.vecindex.modelo.bd.EventoDAO;
 import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
@@ -58,6 +59,10 @@ public class Sesion {
             PeticionDAO peticionDAO = new PeticionDAO(app);
             peticionDAO.borrar();
             peticionDAO.cerrar();
+
+            EventoDAO eventoDAO = new EventoDAO(app);
+            eventoDAO.borrar();
+            eventoDAO.cerrar();
         }).start();
     }
 }
