@@ -99,9 +99,6 @@ public class MapaVista extends Fragment implements OnMapReadyCallback{
         // El mapa no se puede mover fuera del recuadro
         mapa.setLatLngBoundsForCameraTarget(limites);
 
-        // El swipe lo usa el ViewPager2; el mapa no arrastra (el zoom con dos dedos sigue)
-        mapa.getUiSettings().setScrollGesturesEnabled(false);
-
         // Ajustar la cámara al recuadro cuando el MapView ya tenga tamaño
         binding.mapView.post(() -> {
             CameraPosition cam = mapa.getCameraForLatLngBounds(limites, new int[]{64, 64, 64, 64});

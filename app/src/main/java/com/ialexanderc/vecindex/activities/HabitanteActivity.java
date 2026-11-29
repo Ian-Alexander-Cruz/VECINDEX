@@ -33,6 +33,8 @@ import java.util.Arrays;
 
 public class HabitanteActivity extends AppCompatActivity {
 
+    private static final int INDICE_MAPA = 2; // Inicio(0), Chat(1), Mapa(2), Eventos(3)
+
     private ActivityHabitanteBinding binding;
     private HabitanteViewModel vm;
 
@@ -46,12 +48,14 @@ public class HabitanteActivity extends AppCompatActivity {
         if(vm.getHabitante().getValue() == null){
             vm.setHabitante(getIntent().getParcelableExtra("HABITANTE"));
         }
-        binding.pager.setUserInputEnabled(true);
+        binding.pager.setUserInputEnabled(true);   // el swipe cambia de página salvo en el mapa
         binding.pager.setPageTransformer(Transiciones.ESCALA);
         binding.pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
                 vm.setPagina(position);
+                // en el mapa el swipe se bloquea para que el mapa reciba los gestos, se sale con la barra inferior
+                binding.pager.setUserInputEnabled(position != INDICE_MAPA);
             }
         });
 
