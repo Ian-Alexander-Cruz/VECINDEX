@@ -11,7 +11,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.ialexanderc.vecindex.R;
-import com.ialexanderc.vecindex.fragmentos.general.CambiarContra;
 
 public class ConfiguracionActivity extends AppCompatActivity {
 
@@ -43,10 +42,6 @@ public class ConfiguracionActivity extends AppCompatActivity {
 
             getSharedPreferences("theme", MODE_PRIVATE).edit().putInt("night_mode", modo).apply();
             AppCompatDelegate.setDefaultNightMode(modo);
-        });
-        findViewById(R.id.view_config_cambiar_contra).setOnClickListener(v -> {
-            CambiarContra cambiarContra = new CambiarContra();
-            cambiarContra.show(getSupportFragmentManager(), "cambiar_contra");
         });
     }
 }
