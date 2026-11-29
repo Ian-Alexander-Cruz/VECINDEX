@@ -2,6 +2,9 @@ package com.ialexanderc.vecindex.fragmentos.api;
 
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.modelo.general.Comunidad;
+import com.ialexanderc.vecindex.modelo.general.Encuesta;
+import com.ialexanderc.vecindex.modelo.general.Peticion;
+import com.ialexanderc.vecindex.modelo.general.Publicacion;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
@@ -50,4 +53,16 @@ public interface IApiVecindex {
 
     @POST("/api/integrante/comunidad/{id}")
     Call<Membresia> solicitarIngreso(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/comunidad/{id}")
+    Call<Comunidad> obtenerComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/publicacion/comunidad/{id}")
+    Call<List<Publicacion>> publicacionesComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/encuesta/comunidad/{id}")
+    Call<List<Encuesta>> encuestasComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/peticion/comunidad/{id}")
+    Call<List<Peticion>> peticionesComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 }

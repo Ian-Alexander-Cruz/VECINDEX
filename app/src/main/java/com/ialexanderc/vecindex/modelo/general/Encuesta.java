@@ -1,0 +1,45 @@
+package com.ialexanderc.vecindex.modelo.general;
+
+import static com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab.ENCUESTAS;
+
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
+
+import java.util.List;
+
+import retrofit2.Callback;
+
+public class Encuesta implements ItemsInicioHab {
+    private int id_encuesta;
+    private int id_comunidad;
+    private String titulo;
+    private String fecha_creacion;
+    private String fecha_cierre;
+    private boolean abierta;
+    private int total_votos;
+    private Integer mi_voto;
+    private List<OpcionEncuesta> opciones;
+
+    public Encuesta() {
+    }
+
+    public static void listar(String token, int idComunidad, Callback<List<Encuesta>> callback){
+        ApiVecindex.getApi().encuestasComunidad("Bearer " + token, idComunidad).enqueue(callback);
+    }
+
+    public int getId_encuesta() { return id_encuesta; }
+    public int getId_comunidad() { return id_comunidad; }
+    public String getTitulo() { return titulo; }
+    public String getFecha_creacion() { return fecha_creacion; }
+    public String getFecha_cierre() { return fecha_cierre; }
+    public boolean isAbierta() { return abierta; }
+    public int getTotal_votos() { return total_votos; }
+    public Integer getMi_voto() { return mi_voto; }
+    public List<OpcionEncuesta> getOpciones() { return opciones; }
+
+    @Override
+    public int getTipoItem() { return ENCUESTAS; }
+
+    @Override
+    public String getFecha() { return fecha_creacion; }
+}

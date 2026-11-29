@@ -1,79 +1,184 @@
 package com.ialexanderc.vecindex.fragmentos.habitante;
 
+import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.chip.ChipGroup;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.activities.Acceso;
+import com.ialexanderc.vecindex.databinding.FragmentInicioHabBinding;
+import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
+import com.ialexanderc.vecindex.modelo.general.Encuesta;
+import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
+import com.ialexanderc.vecindex.modelo.habitante.Membresia;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.InicioAdapter;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 import com.ialexanderc.vecindex.viewmodels.HabitanteViewModel;
-import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class InicioHab extends Fragment {
+    private FragmentInicioHabBinding binding;
+    private HabitanteViewModel vm;
+    private InicioAdapter adapter;
+    private Comunidad cabecera;
+    private final List<ItemsInicioHab> contenido = new ArrayList<>();
+    private int pendientes;
+    private boolean errorMostrado;
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_inicio_hab, container, false);
+        binding = FragmentInicioHabBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
-
-        ChipGroup chips = view.findViewById(R.id.chips);
-        RecyclerView recycler = view.findViewById(R.id.recycler);
-
-        if (vm.getItems().getValue() == null) {
-            ArrayList<ItemsInicioHab> items = new ArrayList<>();
-
-            items.add(new Publicacion(1, "Se arreglo el alumbrado", "Ya quedaron las lamparas de la entrada norte", null, "05/03/2026"));
-            items.add(new Publicacion(1, "Poda de arboles", "Se podaron los arboles del area comun", null, "12/03/2026"));
-            items.add(new Publicacion(1, "Cambio del porton", "El porton principal ya cierra bien", null, "20/03/2026"));
-            items.add(new Publicacion(1, "Fumigacion", "Se fumigaron los pasillos y la azotea", null, "28/03/2026"));
-
-            vm.setItems(items);
-        }
-
-        vm.getItems().observe(getViewLifecycleOwner(), lista -> mostrar(recycler, lista, chips.getCheckedChipId()));
-        chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar(recycler, vm.getItems().getValue(), chips.getCheckedChipId()));
+        vm = new ViewModelProvider(requireActivity()).get(HabitanteViewModel.class);
+        adapter = new InicioAdapter(new ArrayList<>());
+        binding.recycler.setAdapter(adapter);
+        binding.chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar());
+        Membresia membresia = vm.getMembresia().getValue();
+        if(membresia != null) cargar(membresia.getId_comunidad());
     }
 
-    private void mostrar(RecyclerView recycler, ArrayList<ItemsInicioHab> lista, int chip) {
-        if (lista == null) return;
+    private void cargar(int idComunidad){
+        String token = Sesion.getToken(requireContext());
+        pendientes = 4;
 
-        ArrayList<ItemsInicioHab> filtrados = new ArrayList<>();
-        lista.forEach(item -> {
-            if (chip == R.id.chip_todo) filtrados.add(item);
-            else if (chip == R.id.chip_publicaciones && item.getTipoItem() == ItemsInicioHab.PUBLICACIONES) filtrados.add(item);
-            else if (chip == R.id.chip_encuestas && item.getTipoItem() == ItemsInicioHab.ENCUESTAS) filtrados.add(item);
-            else if (chip == R.id.chip_peticiones && item.getTipoItem() == ItemsInicioHab.PETICIONES) filtrados.add(item);
+        Comunidad.obtener(token, idComunidad, new Callback<Comunidad>() {
+            @Override
+            public void onResponse(Call<Comunidad> call, Response<Comunidad> response) {
+                if(revisar(response)) cabecera = response.body();
+                terminar();
+            }
+
+            @Override
+            public void onFailure(Call<Comunidad> call, Throwable throwable) {
+                fallo();
+            }
         });
 
-        recycler.setAdapter(new InicioAdapter(filtrados, item -> {
-            Toast.makeText(recycler.getContext(), item.getTitulo(), Toast.LENGTH_SHORT).show();
-        }));
+        Publicacion.listar(token, idComunidad, new Callback<List<Publicacion>>() {
+            @Override
+            public void onResponse(Call<List<Publicacion>> call, Response<List<Publicacion>> response) {
+                if(revisar(response)) contenido.addAll(response.body());
+                terminar();
+            }
 
+            @Override
+            public void onFailure(Call<List<Publicacion>> call, Throwable throwable) {
+                fallo();
+            }
+        });
+
+        Encuesta.listar(token, idComunidad, new Callback<List<Encuesta>>() {
+            @Override
+            public void onResponse(Call<List<Encuesta>> call, Response<List<Encuesta>> response) {
+                if(revisar(response)) contenido.addAll(response.body());
+                terminar();
+            }
+
+            @Override
+            public void onFailure(Call<List<Encuesta>> call, Throwable throwable) {
+                fallo();
+            }
+        });
+
+        Peticion.listar(token, idComunidad, new Callback<List<Peticion>>() {
+            @Override
+            public void onResponse(Call<List<Peticion>> call, Response<List<Peticion>> response) {
+                if(revisar(response)) contenido.addAll(response.body());
+                terminar();
+            }
+
+            @Override
+            public void onFailure(Call<List<Peticion>> call, Throwable throwable) {
+                fallo();
+            }
+        });
+    }
+
+    private boolean revisar(Response<?> response){
+        if(!isAdded() || binding == null) return false;
+        if(response.isSuccessful() && response.body() != null) return true;
+        if(errorMostrado) return false;
+        errorMostrado = true;
+        String error = ApiVecindex.leerError(response);
+        Toast.makeText(requireContext(), error != null ? error : getString(R.string.error_generico), Toast.LENGTH_LONG).show();
+        if(response.code() == 401){
+            Sesion.cerrar(requireContext());
+            irAActivityIzquierda(requireActivity(), Acceso.class, true);
+        } else if(response.code() == 403){
+            Toast.makeText(getContext(), R.string.error_sin_permiso_accion, Toast.LENGTH_SHORT).show();
+            vm.setConComunidad(false);
+        }
+        return false;
+    }
+
+    private void fallo(){
+        if(isAdded() && binding != null && !errorMostrado){
+            errorMostrado = true;
+            Toast.makeText(requireContext(), R.string.error_sin_conexion, Toast.LENGTH_SHORT).show();
+        }
+        terminar();
+    }
+
+    private void terminar(){
+        pendientes--;
+        if(pendientes > 0 || !isAdded() || binding == null) return;
+        contenido.sort((a, b) -> fechaOrden(b).compareTo(fechaOrden(a)));
+        mostrar();
+    }
+
+    private String fechaOrden(ItemsInicioHab item){
+        return item.getFecha() == null ? "" : item.getFecha();
+    }
+
+    private void mostrar(){
+        int tipo = tipoSeleccionado();
+        List<ItemsInicioHab> items = new ArrayList<>();
+        if(cabecera != null) items.add(cabecera);
+        items.addAll(contenido.stream()
+                .filter(item -> tipo == -1 || item.getTipoItem() == tipo)
+                .collect(Collectors.toList()));
+        adapter.actualizar(items);
+        boolean vacio = items.size() == (cabecera != null ? 1 : 0);
+        binding.txtSinContenido.setVisibility(vacio && pendientes == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private int tipoSeleccionado(){
+        int id = binding.chips.getCheckedChipId();
+        if(id == R.id.chip_publicaciones) return ItemsInicioHab.PUBLICACIONES;
+        if(id == R.id.chip_encuestas) return ItemsInicioHab.ENCUESTAS;
+        if(id == R.id.chip_peticiones) return ItemsInicioHab.PETICIONES;
+        return -1;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

@@ -7,4 +7,10 @@ public interface ItemsInicioHab {
     int COMUNIDAD = 3;
     int getTipoItem();
     String getFecha();
+
+    static String fechaCorta(String fecha){
+        if(fecha == null || fecha.length() < 10) return "";
+        String[] partes = fecha.substring(0, 10).split("-");
+        return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
 }

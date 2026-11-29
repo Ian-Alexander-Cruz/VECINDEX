@@ -16,9 +16,10 @@
             android:layout_height="160dp">
 
             <ImageView
-                android:id="@+id/img_pub_foto"
+                android:id="@+id/img_pub_imagen"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:scaleType="centerCrop"
                 android:src="@android:drawable/ic_menu_camera" />
 
