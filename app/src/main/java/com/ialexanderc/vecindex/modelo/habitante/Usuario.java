@@ -1,5 +1,6 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
+import android.content.Context;
 import android.os.Parcel;
 
 import com.google.gson.JsonObject;
@@ -37,6 +38,10 @@ public class Usuario {
 
     public void editarPerfil(String token, Callback<JsonObject> callback){
         ApiVecindex.getApi().editarPerfil("Bearer " + token, this).enqueue(callback);
+    }
+
+    public void actualizarLocal(Context context) {
+
     }
 
     protected Usuario(Parcel in) {

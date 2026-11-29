@@ -1,5 +1,6 @@
 package com.ialexanderc.vecindex.modelo.representante;
 
+import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -35,6 +36,11 @@ public class Representante extends Usuario implements Parcelable {
         this.constancia = constancia;
         this.vigencia = vigencia;
         this.id_estado = id_estado;
+    }
+
+    @Override
+    public void actualizarLocal(Context context) {
+
     }
 
     public Representante(Usuario usuario){
