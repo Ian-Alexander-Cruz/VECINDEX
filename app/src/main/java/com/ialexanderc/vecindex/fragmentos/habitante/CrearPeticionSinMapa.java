@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -24,6 +25,13 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.modelo.general.Evento;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.utilidades.Formulario;
+import android.net.Uri;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import java.text.Normalizer;
 
@@ -82,7 +90,24 @@ public class CrearPeticionSinMapa extends DialogFragment {
             dismiss();
 
         });
+
+        imgFotos = view.findViewById(R.id.img_fotos_evidencia);
+        imgFotos.setOnClickListener(v -> seleccionarFoto.launch("image/*"));
     }
+    private final List<Uri> fotosUri = new ArrayList<>();
+    private ImageView imgFotos;
+
+    private final ActivityResultLauncher<String> seleccionarFoto =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri != null) {
+                    fotosUri.add(uri);                 // guarda la URI para enviarla después
+                    imgFotos.setImageURI(uri);         // la muestra en el ImageView
+                }
+                if (fotosUri.isEmpty()) {
+                    Toast.makeText(requireContext(), "Agrega al menos una foto", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            });
 
 
 }
