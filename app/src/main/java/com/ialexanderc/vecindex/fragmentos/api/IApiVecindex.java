@@ -1,8 +1,12 @@
 package com.ialexanderc.vecindex.fragmentos.api;
 
 import com.google.gson.JsonObject;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
+import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
+
+import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -40,4 +44,10 @@ public interface IApiVecindex {
 
     @DELETE("/api/integrante/comunidad/{id}")
     Call<JsonObject> salirDeComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/comunidad")
+    Call<List<Comunidad>> listarComunidades(@Header("Authorization") String token);
+
+    @POST("/api/integrante/comunidad/{id}")
+    Call<Membresia> solicitarIngreso(@Header("Authorization") String token, @Path("id") int idComunidad);
 }
