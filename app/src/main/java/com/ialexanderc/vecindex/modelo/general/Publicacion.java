@@ -21,12 +21,13 @@ public class Publicacion implements ItemsInicioHab {
     public Publicacion() {
     }
 
-    public Publicacion(int idComunidad, String titulo, String descripcion, String imagen, String fechaCreacion) {
-        this.id_comunidad = idComunidad;
+    public Publicacion(int id_publicacion, int id_comunidad, String titulo, String descripcion, String imagen, String fecha_publicacion) {
+        this.id_publicacion = id_publicacion;
+        this.id_comunidad = id_comunidad;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.imagen = imagen;
-        this.fecha_publicacion = fechaCreacion;
+        this.fecha_publicacion = fecha_publicacion;
     }
 
     public static void listar(String token, int idComunidad, Callback<List<Publicacion>> callback){
@@ -46,14 +47,6 @@ public class Publicacion implements ItemsInicioHab {
     public String getDescripcion() { return descripcion; }
     public String getImagen() { return imagen; }
     public String getFecha_publicacion() { return fecha_publicacion; }
-
-    public void setIdPublicacion(int idPublicacion) { this.id_publicacion = idPublicacion; }
-    public void setIdComunidad(int idComunidad) { this.id_comunidad = idComunidad; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
-    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
-    public void setImagen(String imagen) { this.imagen = imagen; }
-    public String getFechaCreacion() { return fecha_publicacion; }
-    public void setFechaCreacion(String fechaCreacion) { this.fecha_publicacion = fechaCreacion; }
 
     @Override
     public int getTipoItem() { return PUBLICACIONES; }

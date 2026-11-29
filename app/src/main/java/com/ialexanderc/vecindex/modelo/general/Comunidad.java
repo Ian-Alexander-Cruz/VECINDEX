@@ -30,6 +30,16 @@ public class Comunidad implements ItemsInicioHab {
     public Comunidad() {
     }
 
+    public Comunidad(int id_comunidad, String nombre, String descripcion, String codigo, String foto, Bitmap imagen, int maximo_habitantes) {
+        this.id_comunidad = id_comunidad;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.codigo = codigo;
+        this.foto = foto;
+        this.imagen = imagen;
+        this.maximo_habitantes = maximo_habitantes;
+    }
+
     public static void listar(String token, Callback<List<Comunidad>> callback){
         ApiVecindex.getApi().listarComunidades("Bearer " + token).enqueue(callback);
     }
