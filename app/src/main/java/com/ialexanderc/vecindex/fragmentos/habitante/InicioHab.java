@@ -2,7 +2,6 @@ package com.ialexanderc.vecindex.fragmentos.habitante;
 
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
