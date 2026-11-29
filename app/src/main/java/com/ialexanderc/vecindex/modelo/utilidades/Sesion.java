@@ -3,6 +3,9 @@ package com.ialexanderc.vecindex.modelo.utilidades;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
+import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
+
 public class Sesion {
     private static final String ARCHIVO = "sesion";
     private static final String TOKEN = "token";
@@ -26,5 +29,15 @@ public class Sesion {
 
     public static void cerrar(Context context){
         preferencias(context).edit().clear().apply();
+        Context app = context.getApplicationContext();
+        new Thread(() -> {
+            HabitanteDAO habitanteDAO = new HabitanteDAO(app);
+            habitanteDAO.borrar();
+            habitanteDAO.cerrar();
+
+            IntegranteDAO integranteDAO = new IntegranteDAO(app);
+            integranteDAO.borrar();
+            integranteDAO.cerrar();
+        }).start();
     }
 }

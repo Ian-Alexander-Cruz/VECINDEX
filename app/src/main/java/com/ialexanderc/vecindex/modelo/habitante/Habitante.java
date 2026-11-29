@@ -1,5 +1,6 @@
 package com.ialexanderc.vecindex.modelo.habitante;
 
+import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -7,8 +8,10 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
+import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 
-import java.util.Date;
+import java.util.List;
 
 import retrofit2.Callback;
 
@@ -20,7 +23,7 @@ public class Habitante extends Usuario implements Parcelable {
         super();
     }
 
-    public Habitante(int id_usuario, String rol, String nombre, String correo, String contra, Date fecha_registro, int id_habitante, int id_estado) {
+    public Habitante(int id_usuario, String rol, String nombre, String correo, String contra, String fecha_registro, int id_habitante, int id_estado) {
         super(id_usuario, rol, nombre, correo, contra, fecha_registro);
         this.id_habitante = id_habitante;
         this.id_estado = id_estado;
@@ -54,6 +57,23 @@ public class Habitante extends Usuario implements Parcelable {
 
     public void obtenerPerfil(String token, Callback<JsonObject> callback){
         ApiVecindex.getApi().perfilHabitante("Bearer " + token).enqueue(callback);
+    }
+
+    public void guardarLocal(Context context, List<Membresia> membresias){
+        HabitanteDAO habitanteDAO = new HabitanteDAO(context);
+        habitanteDAO.guardar(this);
+        habitanteDAO.cerrar();
+
+        IntegranteDAO integranteDAO = new IntegranteDAO(context);
+        integranteDAO.reemplazar(membresias);
+        integranteDAO.cerrar();
+    }
+
+    public static Habitante obtenerLocal(Context context){
+        HabitanteDAO habitanteDAO = new HabitanteDAO(context);
+        Habitante habitante = habitanteDAO.obtener();
+        habitanteDAO.cerrar();
+        return habitante;
     }
 
     public int getId_habitante() {
