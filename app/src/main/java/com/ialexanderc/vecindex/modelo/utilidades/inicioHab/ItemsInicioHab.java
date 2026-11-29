@@ -6,4 +6,5 @@ public interface ItemsInicioHab {
     int PETICIONES = 2;
 
     int getTipoItem();
+    String getTitulo();
 }
