@@ -25,6 +25,9 @@ public class RepresentanteDAO {
         valores.put(VecindexDbHelper.COLUMN_FECHA_REGISTRO, representante.getFecha_registro());
         valores.put(VecindexDbHelper.COLUMN_VIGENCIA, representante.getVigencia());
         valores.put(VecindexDbHelper.COLUMN_ID_ESTADO, representante.getId_estado());
+        valores.put(VecindexDbHelper.COLUMN_ID_COMUNIDAD, representante.getId_comunidad());
+        valores.put(VecindexDbHelper.COLUMN_ID_ESTADO_COMUNIDAD, representante.getId_estado_comunidad());
+        valores.put(VecindexDbHelper.COLUMN_ESTADO_COMUNIDAD, representante.getEstado_comunidad());
 
         db.delete(VecindexDbHelper.TABLE_REPRESENTANTES, null, null);
         db.insert(VecindexDbHelper.TABLE_REPRESENTANTES, null, valores);
@@ -40,7 +43,10 @@ public class RepresentanteDAO {
                 VecindexDbHelper.COLUMN_CORREO,
                 VecindexDbHelper.COLUMN_FECHA_REGISTRO,
                 VecindexDbHelper.COLUMN_VIGENCIA,
-                VecindexDbHelper.COLUMN_ID_ESTADO
+                VecindexDbHelper.COLUMN_ID_ESTADO,
+                VecindexDbHelper.COLUMN_ID_COMUNIDAD,
+                VecindexDbHelper.COLUMN_ID_ESTADO_COMUNIDAD,
+                VecindexDbHelper.COLUMN_ESTADO_COMUNIDAD
         };
 
         Cursor cursor = db.query(VecindexDbHelper.TABLE_REPRESENTANTES, columnas, null, null, null, null, null);
@@ -56,6 +62,10 @@ public class RepresentanteDAO {
                 int idEstado = cursor.getInt(cursor.getColumnIndexOrThrow(VecindexDbHelper.COLUMN_ID_ESTADO));
 
                 representante = new Representante(idUsuario, "representante", nombre, correo, null, fechaRegistro, idRepresentante, null, vigencia, idEstado);
+                representante.setComunidad(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(VecindexDbHelper.COLUMN_ID_COMUNIDAD)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(VecindexDbHelper.COLUMN_ID_ESTADO_COMUNIDAD)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(VecindexDbHelper.COLUMN_ESTADO_COMUNIDAD)));
             }
             cursor.close();
         }

@@ -25,6 +25,8 @@ public class Comunidad implements ItemsInicioHab {
     private String foto;
     private transient Bitmap imagen;
     private int maximo_habitantes;
+    private int id_estado;
+    private String estado;
 
     public static void obtener(String token, int idComunidad, Callback<Comunidad> callback){
         ApiVecindex.getApi().obtenerComunidad("Bearer " + token, idComunidad).enqueue(callback);
@@ -65,6 +67,8 @@ public class Comunidad implements ItemsInicioHab {
     }
 
     public int getMaximo_habitantes() { return maximo_habitantes; }
+    public int getId_estado() { return id_estado; }
+    public String getEstado() { return estado; }
 
     @Override
     public int getTipoItem() { return COMUNIDAD; }

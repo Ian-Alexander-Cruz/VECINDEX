@@ -62,6 +62,9 @@ public interface IApiVecindex {
     @POST("/api/integrante/comunidad/{id}")
     Call<Membresia> solicitarIngreso(@Header("Authorization") String token, @Path("id") int idComunidad);
 
+    @GET("/api/comunidad/perfil")
+    Call<Comunidad> miComunidad(@Header("Authorization") String token);
+
     @GET("/api/comunidad/{id}")
     Call<Comunidad> obtenerComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
 

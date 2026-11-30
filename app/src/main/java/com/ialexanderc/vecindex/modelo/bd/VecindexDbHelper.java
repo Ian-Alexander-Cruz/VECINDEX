@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String NOMBRE_BD = "Vecindex.db";
-    public static final int VERSION = 5;
+    public static final int VERSION = 6;
     /*
     habitante
      */
@@ -23,6 +23,8 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String TABLE_REPRESENTANTES = "representante";
     public static final String COLUMN_ID_REPRESENTANTE = "id_representante";
     public static final String COLUMN_VIGENCIA = "vigencia";
+    public static final String COLUMN_ID_ESTADO_COMUNIDAD = "id_estado_comunidad";
+    public static final String COLUMN_ESTADO_COMUNIDAD = "estado_comunidad";
     /*
     integrante
      */
@@ -106,7 +108,10 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
                     COLUMN_CORREO + " TEXT NOT NULL, " +
                     COLUMN_FECHA_REGISTRO + " TEXT, " +
                     COLUMN_VIGENCIA + " TEXT, " +
-                    COLUMN_ID_ESTADO + " INTEGER NOT NULL);";
+                    COLUMN_ID_ESTADO + " INTEGER NOT NULL, " +
+                    COLUMN_ID_COMUNIDAD + " INTEGER NOT NULL, " +
+                    COLUMN_ID_ESTADO_COMUNIDAD + " INTEGER NOT NULL, " +
+                    COLUMN_ESTADO_COMUNIDAD + " TEXT);";
 
     private static final String SQL_CREATE_INTEGRANTES =
             "CREATE TABLE " + TABLE_INTEGRANTES + " (" +

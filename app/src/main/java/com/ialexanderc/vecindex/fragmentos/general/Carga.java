@@ -108,6 +108,8 @@ public class Carga extends Fragment {
         } else {
             Representante representante = new Representante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_representante").getAsInt(), null, texto(dato, "vigencia"), idEstado);
             new Thread(() -> {
+                Representante local = Representante.obtenerLocal(contexto);
+                if (local != null) representante.setComunidad(local.getId_comunidad(), local.getId_estado_comunidad(), local.getEstado_comunidad());
                 representante.actualizarLocal(contexto);
                 Activity actividad = getActivity();
                 if (actividad == null) return;

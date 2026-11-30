@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.RepresentanteDAO;
+import com.ialexanderc.vecindex.modelo.general.Comunidad;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import retrofit2.Callback;
@@ -18,6 +19,9 @@ public class Representante extends Usuario implements Parcelable {
     String constancia;
     String vigencia;
     int id_estado;
+    int id_comunidad;
+    int id_estado_comunidad;
+    String estado_comunidad;
 
     protected Representante(Parcel in) {
         super(in);
@@ -25,6 +29,9 @@ public class Representante extends Usuario implements Parcelable {
         constancia = in.readString();
         vigencia = in.readString();
         id_estado = in.readInt();
+        id_comunidad = in.readInt();
+        id_estado_comunidad = in.readInt();
+        estado_comunidad = in.readString();
     }
 
     public Representante() {
@@ -66,6 +73,10 @@ public class Representante extends Usuario implements Parcelable {
         ApiVecindex.getApi().perfilRepresentante("Bearer " + token).enqueue(callback);
     }
 
+    public void obtenerComunidad(String token, Callback<Comunidad> callback){
+        ApiVecindex.getApi().miComunidad("Bearer " + token).enqueue(callback);
+    }
+
     public static final Creator<Representante> CREATOR = new Creator<Representante>() {
         @Override
         public Representante createFromParcel(Parcel in) {
@@ -90,6 +101,27 @@ public class Representante extends Usuario implements Parcelable {
         dest.writeString(constancia);
         dest.writeString(vigencia);
         dest.writeInt(id_estado);
+        dest.writeInt(id_comunidad);
+        dest.writeInt(id_estado_comunidad);
+        dest.writeString(estado_comunidad);
+    }
+
+    public void setComunidad(int id_comunidad, int id_estado_comunidad, String estado_comunidad) {
+        this.id_comunidad = id_comunidad;
+        this.id_estado_comunidad = id_estado_comunidad;
+        this.estado_comunidad = estado_comunidad;
+    }
+
+    public int getId_comunidad() {
+        return id_comunidad;
+    }
+
+    public int getId_estado_comunidad() {
+        return id_estado_comunidad;
+    }
+
+    public String getEstado_comunidad() {
+        return estado_comunidad;
     }
 
     public int getId_representante() {
