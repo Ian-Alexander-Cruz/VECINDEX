@@ -30,7 +30,7 @@ public class NavegacionInferiorRepresentanteConComunidades extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         RepresentanteViewModel vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
-        int[] ids = {R.id.nav_home, R.id.nav_chat, R.id.nav_map, R.id.nav_evento};
+        int[] ids = {R.id.nav_home, R.id.nav_habitantes, R.id.nav_map, R.id.nav_evento};
         View[] items = new View[ids.length];
         for (int i = 0; i < ids.length; i++) {
             int posicion = i;

@@ -104,6 +104,7 @@
     <string name="ayuda_menu_lateral_texto">Toca el icono de menú, arriba a la izquierda, para abrir tu perfil, la Configuración y Cerrar sesión. En Configuración puedes elegir entre modo claro, modo oscuro o el predeterminado del sistema.</string>
     <string name="para_representantes">PARA REPRESENTANTES</string>
     <string name="menu_principal">Menú principal</string>
+    <string name="habitantes">Habitantes</string>
     <string name="ayuda_menu_principal_texto">En Menú principal ves lo nuevo en tu comunidad con los mismos filtros que los habitantes: Todo, Publicaciones, Encuestas y Peticiones. Consulta las peticiones más apoyadas para decidir a dónde dirigir el presupuesto.</string>
     <string name="solicitudes_ingreso">Solicitudes de ingreso</string>
     <string name="ayuda_solicitudes_texto">Toca el icono de solicitudes en el menú principal para ver a las personas que quieren unirse a tu comunidad.</string>

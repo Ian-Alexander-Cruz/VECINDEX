@@ -18,9 +18,9 @@ import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.databinding.ActivityRepresentanteBinding;
 import com.ialexanderc.vecindex.databinding.FragmentNavHeaderLateralBinding;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
-import com.ialexanderc.vecindex.fragmentos.general.Chat;
 import com.ialexanderc.vecindex.fragmentos.general.Eventos;
 import com.ialexanderc.vecindex.fragmentos.general.Mapa;
+import com.ialexanderc.vecindex.fragmentos.representante.HabitantesRep;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRep;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
@@ -90,7 +90,7 @@ public class RepresentanteActivity extends AppCompatActivity {
                         con
                                 ? Arrays.asList(
                                         InicioRep::new,
-                                        Chat::new,
+                                        HabitantesRep::new,
                                         Mapa::new,
                                         Eventos::new
                                 )
