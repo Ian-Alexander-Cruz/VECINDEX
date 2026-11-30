@@ -106,6 +106,9 @@
     <string name="para_representantes">FOR REPRESENTATIVES</string>
     <string name="menu_principal">Main menu</string>
     <string name="habitantes">Residents</string>
+    <string name="sin_habitantes">There are no residents in your community yet</string>
+    <string name="eliminar_habitante_confirmar">Are you sure you want to remove \"%1$s\" from the community?</string>
+    <string name="habitante_eliminado">Resident removed</string>
     <string name="ayuda_menu_principal_texto">In Main menu you see what is new in your community with the same filters as residents: All, Posts, Polls and Requests. Check the most supported requests to decide where to direct the budget.</string>
     <string name="solicitudes_ingreso">Join requests</string>
     <string name="ayuda_solicitudes_texto">Tap the requests icon in the main menu to see the people who want to join your community.</string>

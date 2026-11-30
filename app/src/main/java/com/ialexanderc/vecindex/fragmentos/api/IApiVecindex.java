@@ -10,6 +10,7 @@ import com.ialexanderc.vecindex.modelo.general.TipoProblema;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
+import com.ialexanderc.vecindex.modelo.representante.Integrante;
 
 import java.util.List;
 import java.util.Map;
@@ -116,4 +117,10 @@ public interface IApiVecindex {
 
     @GET("/api/peticion/mias")
     Call<List<Peticion>> misPeticiones(@Header("Authorization") String token);
+
+    @GET("/api/integrante")
+    Call<List<Integrante>> integrantes(@Header("Authorization") String token);
+
+    @DELETE("/api/integrante/{id}")
+    Call<JsonObject> eliminarIntegrante(@Header("Authorization") String token, @Path("id") int idIntegrante);
 }

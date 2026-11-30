@@ -105,6 +105,9 @@
     <string name="para_representantes">PARA REPRESENTANTES</string>
     <string name="menu_principal">Menú principal</string>
     <string name="habitantes">Habitantes</string>
+    <string name="sin_habitantes">Aún no hay habitantes en tu comunidad</string>
+    <string name="eliminar_habitante_confirmar">¿Seguro que quieres quitar a \"%1$s\" de la comunidad?</string>
+    <string name="habitante_eliminado">Habitante eliminado</string>
     <string name="ayuda_menu_principal_texto">En Menú principal ves lo nuevo en tu comunidad con los mismos filtros que los habitantes: Todo, Publicaciones, Encuestas y Peticiones. Consulta las peticiones más apoyadas para decidir a dónde dirigir el presupuesto.</string>
     <string name="solicitudes_ingreso">Solicitudes de ingreso</string>
     <string name="ayuda_solicitudes_texto">Toca el icono de solicitudes en el menú principal para ver a las personas que quieren unirse a tu comunidad.</string>
