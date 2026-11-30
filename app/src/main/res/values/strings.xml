@@ -111,7 +111,7 @@
     <string name="subir_contenido">Upload content</string>
     <string name="ayuda_subir_texto">The Upload tab has two options: Create event and Add information.</string>
     <string name="crear_un_evento">Create an event</string>
-    <string name="ayuda_crear_evento_texto">1. Write the event title (150 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date and time.\n4. Tap Create event.</string>
+    <string name="ayuda_crear_evento_texto">1. Write the event title (150 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date.\n4. Tap Create event.</string>
     <string name="compartir_logros">Share what you do for the community</string>
     <string name="ayuda_compartir_texto">With Add information you publish a title (150 characters maximum), a description (500 characters maximum) and an image so all residents can see what you have done for your community. Tap Publish information when you finish.</string>
     <string name="mapa_eventos">Map and events</string>
@@ -146,7 +146,7 @@
     <string name="tipo_evento_mayus">EVENT TYPE</string>
     <string name="descripcion_evento_hint">What is the event about?</string>
     <string name="fecha_evento_mayus">EVENT DATE</string>
-    <string name="fecha_hora_hint">Tap to choose the date and time</string>
+    <string name="fecha_hora_hint">Tap to choose the date</string>
     <string name="crear_peticion">Create request</string>
     <string name="titulo_peticion">Request title</string>
     <string name="descripcion_problema">Problem description</string>
@@ -341,6 +341,7 @@
     <string name="modo_crear_peticion">Tap the map where the problem is · Tap here to cancel</string>
     <string name="punto_fuera_unidad">Choose a point inside the unit</string>
     <string name="selecciona_tipo_problema">Select a problem type</string>
+    <string name="selecciona_tipo_evento">Select an event type</string>
     <string name="completa_campos_peticion">Fill in the fields correctly</string>
     <string name="error_fotos_maximo">You can attach up to 5 photos</string>
     <string name="error_foto_formato">Photos must be jpg or png images</string>

@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.modelo.general;
 
 import android.content.Context;
 
+import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.EventoDAO;
 
@@ -50,6 +51,19 @@ public class Evento {
 
     public static void listar(String token, int idComunidad, Callback<List<Evento>> callback){
         ApiVecindex.getApi().eventosComunidad("Bearer " + token, idComunidad).enqueue(callback);
+    }
+
+    public static void listarMios(String token, Callback<List<Evento>> callback){
+        ApiVecindex.getApi().misEventos("Bearer " + token).enqueue(callback);
+    }
+
+    public static void crear(String token, int idTipoEvento, String titulo, String descripcion, String fechaEvento, Callback<Evento> callback){
+        JsonObject cuerpo = new JsonObject();
+        cuerpo.addProperty("idTipoEvento", idTipoEvento);
+        cuerpo.addProperty("titulo", titulo);
+        cuerpo.addProperty("descripcion", descripcion);
+        cuerpo.addProperty("fechaEvento", fechaEvento);
+        ApiVecindex.getApi().crearEvento("Bearer " + token, cuerpo).enqueue(callback);
     }
 
     public static List<Evento> obtenerLocales(Context context, int idComunidad){

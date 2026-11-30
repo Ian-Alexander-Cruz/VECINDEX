@@ -110,7 +110,7 @@
     <string name="subir_contenido">Subir contenido</string>
     <string name="ayuda_subir_texto">La pestaña Subir tiene dos opciones: Crear evento y Agregar información.</string>
     <string name="crear_un_evento">Crear un evento</string>
-    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 150 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Toca Crear evento.</string>
+    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 150 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha.\n4. Toca Crear evento.</string>
     <string name="compartir_logros">Compartir lo que haces por la comunidad</string>
     <string name="ayuda_compartir_texto">Con Agregar información publicas un título (máximo 150 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar.</string>
     <string name="mapa_eventos">Mapa y eventos</string>
@@ -145,7 +145,7 @@
     <string name="tipo_evento_mayus">TIPO DE EVENTO</string>
     <string name="descripcion_evento_hint">¿De qué trata el evento?</string>
     <string name="fecha_evento_mayus">FECHA DEL EVENTO</string>
-    <string name="fecha_hora_hint">Toca para elegir la fecha y hora</string>
+    <string name="fecha_hora_hint">Toca para elegir la fecha</string>
     <string name="crear_peticion">Crear petición</string>
     <string name="titulo_peticion">Título de la petición</string>
     <string name="descripcion_problema">Descripción del problema</string>
@@ -336,6 +336,7 @@
     <string name="modo_crear_peticion">Toca el mapa donde está el problema · Toca aquí para cancelar</string>
     <string name="punto_fuera_unidad">Elige un punto dentro de la unidad</string>
     <string name="selecciona_tipo_problema">Selecciona un tipo de problema</string>
+    <string name="selecciona_tipo_evento">Selecciona un tipo de evento</string>
     <string name="completa_campos_peticion">Completa los campos correctamente</string>
     <string name="error_fotos_maximo">Solo puedes adjuntar hasta 5 evidencias</string>
     <string name="error_foto_formato">Las evidencias deben ser imágenes jpg o png</string>

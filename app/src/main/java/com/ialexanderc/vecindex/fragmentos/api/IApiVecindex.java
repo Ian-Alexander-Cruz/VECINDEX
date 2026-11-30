@@ -6,6 +6,7 @@ import com.ialexanderc.vecindex.modelo.general.Encuesta;
 import com.ialexanderc.vecindex.modelo.general.Evento;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.general.Publicacion;
+import com.ialexanderc.vecindex.modelo.general.TipoEvento;
 import com.ialexanderc.vecindex.modelo.general.TipoProblema;
 import com.ialexanderc.vecindex.modelo.habitante.Habitante;
 import com.ialexanderc.vecindex.modelo.habitante.Membresia;
@@ -123,4 +124,13 @@ public interface IApiVecindex {
 
     @DELETE("/api/integrante/{id}")
     Call<JsonObject> eliminarIntegrante(@Header("Authorization") String token, @Path("id") int idIntegrante);
+
+    @GET("/api/evento/mios")
+    Call<List<Evento>> misEventos(@Header("Authorization") String token);
+
+    @GET("/api/evento/tipos")
+    Call<List<TipoEvento>> tiposEvento(@Header("Authorization") String token);
+
+    @POST("/api/evento")
+    Call<Evento> crearEvento(@Header("Authorization") String token, @Body JsonObject cuerpo);
 }
