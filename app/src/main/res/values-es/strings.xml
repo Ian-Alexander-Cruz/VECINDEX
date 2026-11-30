@@ -171,14 +171,8 @@
     <string name="email_hint">Introduce tu email</string>
     <string name="contrasena">Contraseña</string>
     <string name="contrasena_hint">Introduce tu contraseña</string>
-    <string name="pendiente">Pendiente</string>
-    <string name="en_revision">En revisión</string>
-    <string name="resuelta">Resuelta</string>
-    <string name="centrar">Centrar</string>
     <string name="tipo_peticion">Tipo de petición</string>
     <string name="estatus">Estatus</string>
-    <string name="apoyos">Apoyos</string>
-    <string name="mapa_placeholder">*mapa* (Requiere back)</string>
     <string name="usuario_vecino">Usuario Vecino</string>
     <string name="correo_ejemplo">vecino@vecindex.com</string>
     <string name="inicio">Inicio</string>

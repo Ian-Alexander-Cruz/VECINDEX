@@ -172,14 +172,8 @@
     <string name="email_hint">Enter your email</string>
     <string name="contrasena">Password</string>
     <string name="contrasena_hint">Enter your password</string>
-    <string name="pendiente">Pending</string>
-    <string name="en_revision">Under review</string>
-    <string name="resuelta">Resolved</string>
-    <string name="centrar">Center</string>
     <string name="tipo_peticion">Request type</string>
     <string name="estatus">Status</string>
-    <string name="apoyos">Supports</string>
-    <string name="mapa_placeholder">*map* (Requires back)</string>
     <string name="usuario_vecino">Resident User</string>
     <string name="correo_ejemplo">resident@vecindex.com</string>
     <string name="inicio">Home</string>
