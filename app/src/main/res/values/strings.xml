@@ -296,6 +296,9 @@
     <string name="porcentaje" translatable="false">%1$d%%</string>
     <string name="miembro_desde">Member since %1$s</string>
     <string name="solicitada_el">Requested on %1$s</string>
+    <string name="solicitud_aceptada">Request accepted</string>
+    <string name="solicitud_rechazada">Request rejected</string>
+    <string name="rechazar_solicitud_confirmar">Are you sure you want to reject the request from \"%1$s\"?</string>
     <string name="tus_comunidades">Your communities</string>
     <string name="tus_solicitudes">Your requests</string>
     <string name="borrar_solicitud">Delete request</string>

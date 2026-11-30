@@ -133,4 +133,13 @@ public interface IApiVecindex {
 
     @POST("/api/evento")
     Call<Evento> crearEvento(@Header("Authorization") String token, @Body JsonObject cuerpo);
+
+    @GET("/api/integrante/solicitudes")
+    Call<List<Integrante>> solicitudesIngreso(@Header("Authorization") String token);
+
+    @PUT("/api/integrante/{id}/aceptar")
+    Call<JsonObject> aceptarSolicitud(@Header("Authorization") String token, @Path("id") int idIntegrante);
+
+    @PUT("/api/integrante/{id}/rechazar")
+    Call<JsonObject> rechazarSolicitud(@Header("Authorization") String token, @Path("id") int idIntegrante);
 }

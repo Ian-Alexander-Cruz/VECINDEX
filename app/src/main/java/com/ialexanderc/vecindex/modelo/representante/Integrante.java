@@ -47,6 +47,18 @@ public class Integrante {
         ApiVecindex.getApi().eliminarIntegrante("Bearer " + token, id_integrante).enqueue(callback);
     }
 
+    public static void listarSolicitudes(String token, Callback<List<Integrante>> callback){
+        ApiVecindex.getApi().solicitudesIngreso("Bearer " + token).enqueue(callback);
+    }
+
+    public void aceptar(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().aceptarSolicitud("Bearer " + token, id_integrante).enqueue(callback);
+    }
+
+    public void rechazar(String token, Callback<JsonObject> callback){
+        ApiVecindex.getApi().rechazarSolicitud("Bearer " + token, id_integrante).enqueue(callback);
+    }
+
     public static List<Integrante> obtenerLocales(Context context){
         IntegranteComunidadDAO dao = new IntegranteComunidadDAO(context);
         List<Integrante> integrantes = dao.obtener();

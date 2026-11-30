@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.ialexanderc.vecindex.R;
 import com.ialexanderc.vecindex.activities.Acceso;
 import com.ialexanderc.vecindex.databinding.FragmentInicioRepBinding;
@@ -75,9 +74,7 @@ public class InicioRep extends Fragment {
     }
 
     private void mostrarSolicitudes() {
-        BottomSheetDialog hoja = new BottomSheetDialog(requireContext());
-        hoja.setContentView(R.layout.fragment_solicitudes_entrada);
-        hoja.show();
+        new SolicitudesEntrada().show(getChildFragmentManager(), "SolicitudesEntrada");
     }
 
     private void cargarLocal(){
