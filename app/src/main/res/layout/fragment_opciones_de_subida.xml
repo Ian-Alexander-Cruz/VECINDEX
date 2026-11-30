@@ -42,6 +42,18 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_evento" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_encuesta"
+        style="@style/Boton.Icono"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/crear_encuesta"
+        app:icon="@drawable/ic_editar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_info" />
+
     <Button
         android:id="@+id/btn_cerrar_dialog"
         style="@style/Boton.Texto"
@@ -51,6 +63,6 @@
         android:text="@string/cerrar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_info" />
+        app:layout_constraintTop_toBottomOf="@id/btn_encuesta" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

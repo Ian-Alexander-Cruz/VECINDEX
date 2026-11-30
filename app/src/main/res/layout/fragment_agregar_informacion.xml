@@ -46,7 +46,7 @@
             android:layout_marginTop="6dp"
             android:hint="@string/ejemplo_titulo_publicacion"
             android:inputType="textCapSentences"
-            android:maxLength="60"
+            android:maxLength="150"
             android:textColor="@color/blanco"
             android:textColorHint="@color/terciario"
             android:textSize="15sp" />
@@ -77,6 +77,38 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:text="@string/estatus_mayus" />
+
+        <RadioGroup
+            android:id="@+id/rg_estatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:checkedButton="@+id/rb_atendida"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_en_proceso"
+                style="@style/Texto.Normal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/en_proceso" />
+
+            <RadioButton
+                android:id="@+id/rb_atendida"
+                style="@style/Texto.Normal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/atendida" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/Texto.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="@string/imagen" />
 
         <ImageView
@@ -85,13 +117,38 @@
             android:layout_height="160dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/circulo"
-            android:clickable="true"
             android:contentDescription="@string/desc_imagen_informacion"
-            android:focusable="true"
             android:padding="48dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_agregar"
             app:tint="@color/terciario" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_tomar_foto"
+                style="@style/Boton.Icono"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="@string/tomar_foto"
+                app:icon="@android:drawable/ic_menu_camera" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_galeria"
+                style="@style/Boton.Icono"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="@string/galeria"
+                app:icon="@android:drawable/ic_menu_gallery" />
+        </LinearLayout>
 
         <TextView
             style="@style/Texto.Normal"
@@ -111,21 +168,6 @@
             android:text="@string/publicar_informacion"
             app:icon="@drawable/ic_agregar" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_eliminar_informacion"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="12dp"
-            android:text="@string/eliminar"
-            android:textAllCaps="false"
-            android:textColor="@color/rosa"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:visibility="gone"
-            app:cornerRadius="14dp"
-            app:strokeColor="@color/rosa"
-            app:strokeWidth="1dp" />
 
         <Button
             android:id="@+id/btn_cerrar_dialog"

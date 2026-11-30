@@ -7,8 +7,13 @@ import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.PublicacionDAO;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Callback;
 
 public class Publicacion implements ItemsInicioHab {
@@ -38,6 +43,17 @@ public class Publicacion implements ItemsInicioHab {
 
     public static void listarMias(String token, Callback<List<Publicacion>> callback){
         ApiVecindex.getApi().misPublicaciones("Bearer " + token).enqueue(callback);
+    }
+
+    public static void crear(String token, String titulo, String descripcion, int idEstatus,
+                             byte[] imagen, String formato, Callback<Publicacion> callback){
+        Map<String, RequestBody> campos = new HashMap<>();
+        campos.put("titulo", RequestBody.create(titulo, MediaType.parse("text/plain")));
+        campos.put("descripcion", RequestBody.create(descripcion, MediaType.parse("text/plain")));
+        campos.put("idEstatus", RequestBody.create(String.valueOf(idEstatus), MediaType.parse("text/plain")));
+        MultipartBody.Part parte = imagen == null ? null : MultipartBody.Part.createFormData("imagen",
+                "image/png".equals(formato) ? "imagen.png" : "imagen.jpg", RequestBody.create(imagen, MediaType.parse(formato)));
+        ApiVecindex.getApi().crearPublicacion("Bearer " + token, campos, parte).enqueue(callback);
     }
 
     public Bitmap descargarImagen(){

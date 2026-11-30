@@ -4,6 +4,7 @@ import static com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHa
 
 import android.content.Context;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
 import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
@@ -45,6 +46,16 @@ public class Encuesta implements ItemsInicioHab {
 
     public static void listarMias(String token, Callback<List<Encuesta>> callback){
         ApiVecindex.getApi().misEncuestas("Bearer " + token).enqueue(callback);
+    }
+
+    public static void crear(String token, String titulo, List<String> opciones, String fechaCierre, Callback<Encuesta> callback){
+        JsonObject cuerpo = new JsonObject();
+        cuerpo.addProperty("titulo", titulo);
+        JsonArray arreglo = new JsonArray();
+        for(String opcion : opciones) arreglo.add(opcion);
+        cuerpo.add("opciones", arreglo);
+        if(fechaCierre != null) cuerpo.addProperty("fechaCierre", fechaCierre);
+        ApiVecindex.getApi().crearEncuesta("Bearer " + token, cuerpo).enqueue(callback);
     }
 
     public static List<Encuesta> obtenerLocales(Context context, int idComunidad){

@@ -142,4 +142,11 @@ public interface IApiVecindex {
 
     @PUT("/api/integrante/{id}/rechazar")
     Call<JsonObject> rechazarSolicitud(@Header("Authorization") String token, @Path("id") int idIntegrante);
+
+    @Multipart
+    @POST("/api/publicacion")
+    Call<Publicacion> crearPublicacion(@Header("Authorization") String token, @PartMap Map<String, RequestBody> campos, @Part MultipartBody.Part imagen);
+
+    @POST("/api/encuesta")
+    Call<Encuesta> crearEncuesta(@Header("Authorization") String token, @Body JsonObject cuerpo);
 }

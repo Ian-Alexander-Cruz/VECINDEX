@@ -64,6 +64,7 @@ public class CrearEvento extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if(savedInstanceState != null) fechaApi = savedInstanceState.getString("fechaApi");
         vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
 
         Formulario formulario = new Formulario(binding.btnCrearEvento, ContextCompat.getColor(requireContext(), R.color.azul));
@@ -172,6 +173,12 @@ public class CrearEvento extends DialogFragment {
         enviando = false;
         binding.btnCrearEvento.setEnabled(true);
         binding.btnCrearEvento.setText(R.string.crear_evento);
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString("fechaApi", fechaApi);
     }
 
     @Override

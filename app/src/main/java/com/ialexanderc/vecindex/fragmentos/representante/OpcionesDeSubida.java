@@ -58,6 +58,10 @@ public class OpcionesDeSubida extends DialogFragment {
             AgregarInformacion agregarInfo = new AgregarInformacion();
             agregarInfo.show(getParentFragmentManager(), "Agregar informacion");
         });
+        view.findViewById(R.id.btn_encuesta).setOnClickListener(v -> {
+            dismiss();
+            new CrearEncuesta().show(getParentFragmentManager(), "CrearEncuesta");
+        });
         btnCerrar.setOnClickListener(v -> dismiss());
     }
 }

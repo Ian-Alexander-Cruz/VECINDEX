@@ -69,6 +69,8 @@ public class InicioRep extends Fragment {
         binding.chips.setOnCheckedStateChangeListener((grupo, ids) -> mostrar());
         binding.btnSolicitudes.setOnClickListener(v -> mostrarSolicitudes());
         binding.refresh.setOnRefreshListener(this::recargar);
+        requireActivity().getSupportFragmentManager().setFragmentResultListener("contenido_creado",
+                getViewLifecycleOwner(), (clave, datos) -> recargar());
         binding.refresh.setRefreshing(true);
         cargarLocal();
     }
