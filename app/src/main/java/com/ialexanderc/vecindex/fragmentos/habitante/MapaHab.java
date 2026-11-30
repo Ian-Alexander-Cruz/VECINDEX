@@ -74,6 +74,7 @@ public class MapaHab extends Fragment {
     private final List<Peticion> peticiones = new ArrayList<>();
     private Peticion seleccionada;
     private boolean ocupado;
+    private boolean sesionCerrada;
     private final List<List<Point>> unidad = new ArrayList<>();
     private boolean unidadLista;
     private String sinMapa;
@@ -508,7 +509,9 @@ public class MapaHab extends Fragment {
     }
 
     private void revisarSesion(int codigo){
+        if(sesionCerrada) return;
         if(codigo == 401){
+            sesionCerrada = true;
             Sesion.cerrar(requireContext());
             irAActivityIzquierda(requireActivity(), Acceso.class, true);
         } else if(codigo == 403){

@@ -61,7 +61,8 @@ public class InicioSesion extends Fragment {
             @Override
             public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
                 if (!isAdded()) return;
-                if (response.isSuccessful() && response.body() != null) {
+                if (response.isSuccessful() && response.body() != null
+                        && response.body().has("token") && response.body().has("usuario")) {
                     JsonObject dato = response.body().getAsJsonObject("usuario");
                     String token = response.body().get("token").getAsString();
                     abrirInicio(token, dato);

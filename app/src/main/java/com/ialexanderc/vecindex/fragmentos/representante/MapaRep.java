@@ -72,6 +72,7 @@ public class MapaRep extends Fragment {
     private int idComunidad;
     private final List<Peticion> peticiones = new ArrayList<>();
     private Peticion seleccionada;
+    private boolean sesionCerrada;
 
     @Nullable
     @Override
@@ -371,7 +372,9 @@ public class MapaRep extends Fragment {
     }
 
     private void revisarSesion(int codigo){
+        if(sesionCerrada) return;
         if(codigo == 401 || codigo == 403){
+            sesionCerrada = true;
             Sesion.cerrar(requireContext());
             irAActivityIzquierda(requireActivity(), Acceso.class, true);
         }

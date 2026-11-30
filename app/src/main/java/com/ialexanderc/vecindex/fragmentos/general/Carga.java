@@ -148,7 +148,7 @@ public class Carga extends Fragment {
                     m.get("id_integrante").getAsInt(),
                     m.get("id_estado").getAsInt(),
                     m.get("id_comunidad").getAsInt(),
-                    m.get("silenciado").getAsBoolean(),
+                    m.has("silenciado") && !m.get("silenciado").isJsonNull() && m.get("silenciado").getAsBoolean(),
                     texto(m, "fecha_solicitud"),
                     texto(m, "estado"),
                     texto(m, "comunidad")));
