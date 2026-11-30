@@ -32,8 +32,6 @@
     <string name="notif_peticiones_descripcion">Avisos cuando cambie el estatus de tus peticiones</string>
     <string name="eventos">Eventos</string>
     <string name="notif_eventos_descripcion">Recordatorios de los eventos de tu comunidad</string>
-    <string name="notif_chat_titulo">Mensajes del chat</string>
-    <string name="notif_chat_descripcion">Avisos de mensajes nuevos</string>
     <string name="notif_anuncios_titulo">Anuncios y encuestas</string>
     <string name="notif_anuncios_descripcion">Novedades que publica tu representante</string>
     <string name="idioma">IDIOMA</string>
@@ -78,7 +76,7 @@
     <string name="eliminar">Eliminar</string>
     <string name="cerrar">Cerrar</string>
     <string name="ayuda_titulo">¿Necesitas ayuda?</string>
-    <string name="ayuda_intro">VECINDEX conecta a los habitantes de una unidad habitacional con su representante. Desde aquí pueden reportar problemas de infraestructura, apoyar las peticiones de sus vecinos, votar en encuestas, enterarse de los eventos y platicar en el chat de la comunidad.</string>
+    <string name="ayuda_intro">VECINDEX conecta a los habitantes de una unidad habitacional con su representante. Desde aquí pueden reportar problemas de infraestructura, apoyar las peticiones de sus vecinos, votar en encuestas y enterarse de los eventos.</string>
     <string name="ayuda_crear_cuenta">Crear tu cuenta</string>
     <string name="ayuda_crear_cuenta_texto">En la pantalla de inicio toca Crea una cuenta de Usuario Común. Te pediremos tu nombre, tu correo y una contraseña que debes repetir. Si un campo no cumple las reglas, verás un aviso en rojo debajo de él.\n\n• Nombre: solo letras y espacios, máximo 30 caracteres.\n• Correo: debe ser un correo válido.\n• Contraseña: debe tener una mayúscula, un carácter especial y un número.</string>
     <string name="iniciar_sesion">Iniciar sesión</string>
@@ -97,9 +95,7 @@
     <string name="ayuda_mapa_texto">En la pestaña Mapa ves dónde están las peticiones de tu comunidad. El color indica su estatus: Pendiente, En revisión o Resuelta. Toca un punto para ver su tipo, estatus y apoyos, y usa Centrar para volver a tu unidad.</string>
     <string name="encuestas">Encuestas</string>
     <string name="ayuda_encuestas_texto">El representante publica encuestas para decidir qué atender primero. Aparecen en Inicio con el porcentaje de cada opción y su fecha de cierre.</string>
-    <string name="ayuda_eventos_texto">En la pestaña Eventos ves la lista de actividades de tu comunidad. Toca uno para ver su tipo, fecha y descripción. Los eventos marcados como CON CHAT tienen el botón Ir al chat del evento para organizarse.</string>
-    <string name="chat">Chat</string>
-    <string name="ayuda_chat_texto">En la pestaña Chat encuentras el chat general de tu comunidad y los chats de los eventos que lo tengan. Toca uno, escribe tu mensaje y toca el botón de enviar.</string>
+    <string name="ayuda_eventos_texto">En la pestaña Eventos ves la lista de actividades de tu comunidad. Toca uno para ver su tipo, fecha y descripción.</string>
     <string name="menu_lateral">Menú lateral</string>
     <string name="ayuda_menu_lateral_texto">Toca el icono de menú, arriba a la izquierda, para abrir tu perfil, la Configuración y Cerrar sesión. En Configuración puedes elegir entre modo claro, modo oscuro o el predeterminado del sistema.</string>
     <string name="para_representantes">PARA REPRESENTANTES</string>
@@ -114,11 +110,11 @@
     <string name="subir_contenido">Subir contenido</string>
     <string name="ayuda_subir_texto">La pestaña Subir tiene dos opciones: Crear evento y Agregar información.</string>
     <string name="crear_un_evento">Crear un evento</string>
-    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 150 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Activa Chat del evento si quieres que los habitantes tengan un chat exclusivo para organizarse.\n5. Toca Crear evento.</string>
+    <string name="ayuda_crear_evento_texto">1. Escribe el título del evento (máximo 150 caracteres).\n2. Elige el tipo de evento de la lista.\n3. Escribe la descripción y selecciona la fecha y la hora.\n4. Toca Crear evento.</string>
     <string name="compartir_logros">Compartir lo que haces por la comunidad</string>
     <string name="ayuda_compartir_texto">Con Agregar información publicas un título (máximo 150 caracteres), una descripción (máximo 500 caracteres) y una imagen para que todos los habitantes vean lo que has hecho por tu comunidad. Toca Publicar información al terminar.</string>
-    <string name="mapa_chat_eventos">Mapa, chat y eventos</string>
-    <string name="ayuda_mapa_chat_eventos_texto">Tienes las mismas pestañas de Mapa, Chat y Eventos que los habitantes para dar seguimiento a las peticiones y platicar con tu comunidad.</string>
+    <string name="mapa_eventos">Mapa y eventos</string>
+    <string name="ayuda_mapa_eventos_texto">Tienes las mismas pestañas de Mapa y Eventos que los habitantes para dar seguimiento a las peticiones de tu comunidad.</string>
     <string name="administradores">ADMINISTRADORES (SOLO WEB)</string>
     <string name="ayuda_administradores_texto">Los administradores trabajan desde la versión web. Validan a los representantes, aprueban la creación de comunidades y de mapas, y pueden suspender, reactivar o eliminar comunidades cuando es necesario.</string>
     <string name="preguntas_frecuentes">PREGUNTAS FRECUENTES</string>
@@ -150,8 +146,6 @@
     <string name="descripcion_evento_hint">¿De qué trata el evento?</string>
     <string name="fecha_evento_mayus">FECHA DEL EVENTO</string>
     <string name="fecha_hora_hint">Toca para elegir la fecha y hora</string>
-    <string name="chat_evento">Chat del evento</string>
-    <string name="chat_evento_ayuda">Chat exclusivo para organizarse</string>
     <string name="crear_peticion">Crear petición</string>
     <string name="titulo_peticion">Título de la petición</string>
     <string name="descripcion_problema">Descripción del problema</string>
@@ -166,7 +160,6 @@
     <string name="adjuntar_fotos">Adjuntar fotografías de la evidencia</string>
     <string name="ejemplo">Ejemplo</string>
     <string name="placeholder_descripcion">Descripcion</string>
-    <string name="ir_chat_evento">Ir al chat del evento</string>
     <string name="hola_vecino">"Hola, vecino "</string>
     <string name="inicio_lo_nuevo">Esto es lo nuevo en tu comunidad</string>
     <string name="todo">Todo</string>
@@ -220,7 +213,6 @@
     <string name="parque_central">Parque central</string>
     <string name="entrada_norte">Entrada norte</string>
     <string name="tipo_evento">Tipo de evento</string>
-    <string name="con_chat">CON CHAT</string>
     <string name="titulo_evento">Título del evento</string>
     <string name="fecha_evento">Fecha del evento</string>
     <string name="descripcion">Descripción</string>

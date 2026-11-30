@@ -33,8 +33,6 @@
     <string name="notif_peticiones_descripcion">Alerts when the status of your requests changes</string>
     <string name="eventos">Events</string>
     <string name="notif_eventos_descripcion">Reminders for your community events</string>
-    <string name="notif_chat_titulo">Chat messages</string>
-    <string name="notif_chat_descripcion">Alerts for new messages</string>
     <string name="notif_anuncios_titulo">Announcements and polls</string>
     <string name="notif_anuncios_descripcion">Updates posted by your representative</string>
     <string name="idioma">LANGUAGE</string>
@@ -79,7 +77,7 @@
     <string name="eliminar">Delete</string>
     <string name="cerrar">Close</string>
     <string name="ayuda_titulo">Need help?</string>
-    <string name="ayuda_intro">VECINDEX connects the residents of a housing unit with their representative. From here they can report infrastructure problems, support their neighbors requests, vote in polls, find out about events and talk in the community chat.</string>
+    <string name="ayuda_intro">VECINDEX connects the residents of a housing unit with their representative. From here they can report infrastructure problems, support their neighbors requests, vote in polls and find out about events.</string>
     <string name="ayuda_crear_cuenta">Create your account</string>
     <string name="ayuda_crear_cuenta_texto">On the start screen tap Create a Common User account. We will ask for your name, your email and a password you must repeat. If a field does not meet the rules, you will see a red warning below it.\n\n• Name: letters and spaces only, 30 characters maximum.\n• Email: it must be a valid email.\n• Password: it must have an uppercase letter, a special character and a number.</string>
     <string name="iniciar_sesion">Sign in</string>
@@ -98,9 +96,7 @@
     <string name="ayuda_mapa_texto">In the Map tab you see where your community requests are. The color shows their status: Pending, Under review or Resolved. Tap a point to see its type, status and supports, and use Center to go back to your unit.</string>
     <string name="encuestas">Polls</string>
     <string name="ayuda_encuestas_texto">The representative publishes polls to decide what to address first. They appear in Home with the percentage of each option and their closing date.</string>
-    <string name="ayuda_eventos_texto">In the Events tab you see the list of activities in your community. Tap one to see its type, date and description. Events marked as WITH CHAT have the Go to the event chat button to get organized.</string>
-    <string name="chat">Chat</string>
-    <string name="ayuda_chat_texto">In the Chat tab you find the general chat of your community and the chats of the events that have one. Tap one, write your message and tap the send button.</string>
+    <string name="ayuda_eventos_texto">In the Events tab you see the list of activities in your community. Tap one to see its type, date and description.</string>
     <string name="menu_lateral">Side menu</string>
     <string name="ayuda_menu_lateral_texto">Tap the menu icon at the top left to open your profile, Settings and Sign out. In Settings you can choose between light mode, dark mode or the system default.</string>
     <string name="para_representantes">FOR REPRESENTATIVES</string>
@@ -115,11 +111,11 @@
     <string name="subir_contenido">Upload content</string>
     <string name="ayuda_subir_texto">The Upload tab has two options: Create event and Add information.</string>
     <string name="crear_un_evento">Create an event</string>
-    <string name="ayuda_crear_evento_texto">1. Write the event title (150 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date and time.\n4. Turn on Event chat if you want residents to have an exclusive chat to get organized.\n5. Tap Create event.</string>
+    <string name="ayuda_crear_evento_texto">1. Write the event title (150 characters maximum).\n2. Choose the event type from the list.\n3. Write the description and select the date and time.\n4. Tap Create event.</string>
     <string name="compartir_logros">Share what you do for the community</string>
     <string name="ayuda_compartir_texto">With Add information you publish a title (150 characters maximum), a description (500 characters maximum) and an image so all residents can see what you have done for your community. Tap Publish information when you finish.</string>
-    <string name="mapa_chat_eventos">Map, chat and events</string>
-    <string name="ayuda_mapa_chat_eventos_texto">You have the same Map, Chat and Events tabs as residents to follow up on requests and talk with your community.</string>
+    <string name="mapa_eventos">Map and events</string>
+    <string name="ayuda_mapa_eventos_texto">You have the same Map and Events tabs as residents to follow up on your community requests.</string>
     <string name="administradores">ADMINISTRATORS (WEB ONLY)</string>
     <string name="ayuda_administradores_texto">Administrators work from the web version. They validate representatives, approve the creation of communities and maps, and can suspend, reactivate or delete communities when necessary.</string>
     <string name="preguntas_frecuentes">FREQUENTLY ASKED QUESTIONS</string>
@@ -151,8 +147,6 @@
     <string name="descripcion_evento_hint">What is the event about?</string>
     <string name="fecha_evento_mayus">EVENT DATE</string>
     <string name="fecha_hora_hint">Tap to choose the date and time</string>
-    <string name="chat_evento">Event chat</string>
-    <string name="chat_evento_ayuda">Exclusive chat to get organized</string>
     <string name="crear_peticion">Create request</string>
     <string name="titulo_peticion">Request title</string>
     <string name="descripcion_problema">Problem description</string>
@@ -167,7 +161,6 @@
     <string name="adjuntar_fotos">Attach evidence photos</string>
     <string name="ejemplo">Example</string>
     <string name="placeholder_descripcion">Description</string>
-    <string name="ir_chat_evento">Go to the event chat</string>
     <string name="hola_vecino">"Hi, neighbor "</string>
     <string name="inicio_lo_nuevo">This is what is new in your community</string>
     <string name="todo">All</string>
@@ -221,7 +214,6 @@
     <string name="parque_central">Central Park</string>
     <string name="entrada_norte">North Entrance</string>
     <string name="tipo_evento">Event type</string>
-    <string name="con_chat">WITH CHAT</string>
     <string name="titulo_evento">Event title</string>
     <string name="fecha_evento">Event date</string>
     <string name="descripcion">Description</string>

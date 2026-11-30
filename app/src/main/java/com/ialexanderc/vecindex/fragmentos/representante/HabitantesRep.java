@@ -2,6 +2,7 @@ package com.ialexanderc.vecindex.fragmentos.representante;
 
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -53,7 +54,21 @@ public class HabitantesRep extends Fragment {
         binding.recycler.setAdapter(adapter);
         binding.refresh.setOnRefreshListener(this::cargar);
         binding.refresh.setRefreshing(true);
-        cargar();
+        cargarLocal();
+    }
+
+    private void cargarLocal(){
+        Context contexto = requireContext().getApplicationContext();
+        new Thread(() -> {
+            List<Integrante> locales = Integrante.obtenerLocales(contexto);
+            Activity actividad = getActivity();
+            if(actividad == null) return;
+            actividad.runOnUiThread(() -> {
+                if(!isAdded() || binding == null) return;
+                adapter.actualizar(locales);
+                cargar();
+            });
+        }).start();
     }
 
     private void cargar(){
@@ -64,8 +79,10 @@ public class HabitantesRep extends Fragment {
                 if(!isAdded() || binding == null) return;
                 binding.refresh.setRefreshing(false);
                 if(response.isSuccessful() && response.body() != null){
-                    adapter.actualizar(response.body());
-                    binding.txtSinHabitantes.setVisibility(response.body().isEmpty() ? View.VISIBLE : View.GONE);
+                    List<Integrante> integrantes = response.body();
+                    adapter.actualizar(integrantes);
+                    binding.txtSinHabitantes.setVisibility(integrantes.isEmpty() ? View.VISIBLE : View.GONE);
+                    new Thread(() -> Integrante.reemplazarLocales(contexto, integrantes)).start();
                     return;
                 }
                 error(contexto, response);
@@ -101,6 +118,7 @@ public class HabitantesRep extends Fragment {
                 if(!isAdded() || binding == null) return;
                 if(response.isSuccessful()){
                     Toast.makeText(contexto, R.string.habitante_eliminado, Toast.LENGTH_SHORT).show();
+                    new Thread(() -> integrante.borrarLocal(contexto)).start();
                     cargar();
                     return;
                 }

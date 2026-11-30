@@ -7,6 +7,7 @@ import com.ialexanderc.vecindex.modelo.bd.ComunidadDAO;
 import com.ialexanderc.vecindex.modelo.bd.EncuestaDAO;
 import com.ialexanderc.vecindex.modelo.bd.EventoDAO;
 import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
+import com.ialexanderc.vecindex.modelo.bd.IntegranteComunidadDAO;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
 import com.ialexanderc.vecindex.modelo.bd.PublicacionDAO;
@@ -68,6 +69,10 @@ public class Sesion {
             RepresentanteDAO representanteDAO = new RepresentanteDAO(app);
             representanteDAO.borrar();
             representanteDAO.cerrar();
+
+            IntegranteComunidadDAO integranteComunidadDAO = new IntegranteComunidadDAO(app);
+            integranteComunidadDAO.borrar();
+            integranteComunidadDAO.cerrar();
         }).start();
     }
 }

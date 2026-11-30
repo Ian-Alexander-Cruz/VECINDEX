@@ -28,18 +28,6 @@
                 android:layout_weight="1"
                 android:letterSpacing="0.1"
                 android:text="@string/tipo_evento" />
-
-            <TextView
-                android:id="@+id/txt_evt_chat"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_pill"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="2dp"
-                android:text="@string/con_chat"
-                android:textColor="@color/terciario"
-                android:textSize="10sp"
-                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView

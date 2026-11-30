@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String NOMBRE_BD = "Vecindex.db";
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
     /*
     habitante
      */
@@ -35,6 +35,11 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String COLUMN_FECHA_SOLICITUD = "fecha_solicitud";
     public static final String COLUMN_ESTADO = "estado";
     public static final String COLUMN_COMUNIDAD = "comunidad";
+    /*
+    integrante comunidad
+     */
+    public static final String TABLE_INTEGRANTES_COMUNIDAD = "integrantes_comunidad";
+    public static final String COLUMN_FECHA_INGRESO = "fecha_ingreso";
     /*
     comunidad
      */
@@ -190,6 +195,19 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
                     COLUMN_FECHA_CREACION + " TEXT, " +
                     COLUMN_TIPO_EVENTO + " TEXT);";
 
+    private static final String SQL_CREATE_INTEGRANTES_COMUNIDAD =
+            "CREATE TABLE " + TABLE_INTEGRANTES_COMUNIDAD + " (" +
+                    COLUMN_ID_INTEGRANTE + " INTEGER PRIMARY KEY, " +
+                    COLUMN_ID_COMUNIDAD + " INTEGER NOT NULL, " +
+                    COLUMN_ID_HABITANTE + " INTEGER NOT NULL, " +
+                    COLUMN_ID_ESTADO + " INTEGER NOT NULL, " +
+                    COLUMN_SILENCIADO + " INTEGER NOT NULL, " +
+                    COLUMN_FECHA_SOLICITUD + " TEXT, " +
+                    COLUMN_FECHA_INGRESO + " TEXT, " +
+                    COLUMN_ESTADO + " TEXT, " +
+                    COLUMN_NOMBRE + " TEXT, " +
+                    COLUMN_CORREO + " TEXT);";
+
     public VecindexDbHelper(Context context){
         super(context, NOMBRE_BD, null, VERSION);
     }
@@ -205,6 +223,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL(SQL_CREATE_PETICIONES);
         db.execSQL(SQL_CREATE_EVENTOS);
         db.execSQL(SQL_CREATE_REPRESENTANTES);
+        db.execSQL(SQL_CREATE_INTEGRANTES_COMUNIDAD);
     }
 
     @Override
@@ -218,6 +237,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PETICIONES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_EVENTOS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_REPRESENTANTES);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_INTEGRANTES_COMUNIDAD);
         onCreate(db);
     }
 }

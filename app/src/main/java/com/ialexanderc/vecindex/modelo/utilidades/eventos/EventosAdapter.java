@@ -60,8 +60,6 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
                 binding.txtEvtDesc.setVisibility(View.VISIBLE);
             }
 
-            binding.txtEvtChat.setVisibility(View.GONE);
-
             binding.txtEvtTipo.setText(evento.getTipoEvento() == null ? "" : evento.getTipoEvento());
 
             binding.getRoot().setOnClickListener(a -> accion.accept(evento));
