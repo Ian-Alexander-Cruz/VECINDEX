@@ -34,6 +34,7 @@ import com.ialexanderc.vecindex.modelo.general.Evidencia;
 import com.ialexanderc.vecindex.modelo.general.Peticion;
 import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
+import com.ialexanderc.vecindex.modelo.utilidades.VecindexApp;
 import com.ialexanderc.vecindex.modelo.utilidades.inicioHab.ItemsInicioHab;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
@@ -73,19 +74,29 @@ public class MapaRep extends Fragment {
     private final List<Peticion> peticiones = new ArrayList<>();
     private Peticion seleccionada;
     private boolean sesionCerrada;
+    private boolean incompatible;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentMapaHabBinding.inflate(inflater, container, false);
-        binding.mapView.onCreate(savedInstanceState);
-        return binding.getRoot();
+        if(VecindexApp.mapaCompatible(requireContext())){
+            try {
+                binding = FragmentMapaHabBinding.inflate(inflater, container, false);
+                binding.mapView.onCreate(savedInstanceState);
+                return binding.getRoot();
+            } catch (RuntimeException | UnsatisfiedLinkError e) {
+                binding = null;
+            }
+        }
+        incompatible = true;
+        return new View(requireContext());
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         vm = new ViewModelProvider(requireActivity()).get(RepresentanteViewModel.class);
+        if(binding == null) return;
         binding.panel.btnCerrar.setOnClickListener(v -> ocultarDetalle());
         binding.panel.btnAccion.setVisibility(View.GONE);
         binding.mapView.getMapAsync(m -> {
@@ -394,6 +405,11 @@ public class MapaRep extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        if(incompatible){
+            Toast.makeText(requireContext(), R.string.mapa_incompatible, Toast.LENGTH_LONG).show();
+            requireView().post(() -> vm.setConComunidad(false));
+            return;
+        }
         if(binding != null) binding.mapView.onResume();
     }
 
@@ -423,7 +439,7 @@ public class MapaRep extends Fragment {
 
     @Override
     public void onDestroyView() {
-        binding.mapView.onDestroy();
+        if(binding != null) binding.mapView.onDestroy();
         mapa = null;
         estilo = null;
         binding = null;

@@ -345,6 +345,7 @@
     <string name="eliminar_peticion_confirmar">¿Seguro que quieres eliminar \"%1$s\"? Esta acción no se puede deshacer.</string>
     <string name="peticion_eliminada">Tu petición se eliminó correctamente</string>
     <string name="error_mapa_unidad">No se pudo cargar el mapa de la unidad</string>
+    <string name="mapa_incompatible">Tu dispositivo no es compatible con el mapa</string>
     <string name="evidencia">Evidencia</string>
     <string name="modo_crear_peticion">Toca el mapa donde está el problema · Toca aquí para cancelar</string>
     <string name="punto_fuera_unidad">Elige un punto dentro de la unidad</string>

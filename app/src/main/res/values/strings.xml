@@ -350,6 +350,7 @@
     <string name="eliminar_peticion_confirmar">Delete \"%1$s\"? This action cannot be undone.</string>
     <string name="peticion_eliminada">Your request was deleted</string>
     <string name="error_mapa_unidad">Could not load the unit map</string>
+    <string name="mapa_incompatible">Your device is not compatible with the map</string>
     <string name="evidencia">Evidence</string>
     <string name="modo_crear_peticion">Tap the map where the problem is · Tap here to cancel</string>
     <string name="punto_fuera_unidad">Choose a point inside the unit</string>
