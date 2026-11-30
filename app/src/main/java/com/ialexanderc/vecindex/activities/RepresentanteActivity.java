@@ -3,17 +3,19 @@ package com.ialexanderc.vecindex.activities;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityDerecha;
 import static com.ialexanderc.vecindex.modelo.utilidades.XMLUtilities.irAActivityIzquierda;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.google.android.material.navigation.NavigationView;
 import com.ialexanderc.vecindex.R;
+import com.ialexanderc.vecindex.databinding.ActivityRepresentanteBinding;
+import com.ialexanderc.vecindex.databinding.FragmentNavHeaderLateralBinding;
 import com.ialexanderc.vecindex.fragmentos.general.Ayuda;
 import com.ialexanderc.vecindex.fragmentos.general.Chat;
 import com.ialexanderc.vecindex.fragmentos.general.Eventos;
@@ -22,7 +24,9 @@ import com.ialexanderc.vecindex.fragmentos.representante.InicioRep;
 import com.ialexanderc.vecindex.fragmentos.representante.InicioRepNC;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferioRepresentanteSinComunidad;
 import com.ialexanderc.vecindex.fragmentos.representante.NavegacionInferiorRepresentanteConComunidades;
+import com.ialexanderc.vecindex.modelo.representante.Representante;
 import com.ialexanderc.vecindex.modelo.utilidades.PaginasAdapter;
+import com.ialexanderc.vecindex.modelo.utilidades.Sesion;
 import com.ialexanderc.vecindex.modelo.utilidades.Transiciones;
 import com.ialexanderc.vecindex.viewmodels.RepresentanteViewModel;
 
@@ -30,18 +34,23 @@ import java.util.Arrays;
 
 public class RepresentanteActivity extends AppCompatActivity {
 
+    private ActivityRepresentanteBinding binding;
+    private RepresentanteViewModel vm;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_representante);
+        binding = ActivityRepresentanteBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        RepresentanteViewModel vm = new ViewModelProvider(this).get(RepresentanteViewModel.class);
-        ViewPager2 pager = findViewById(R.id.pagerR);
+        vm = new ViewModelProvider(this).get(RepresentanteViewModel.class);
+        if (vm.getRepresentante().getValue() == null) {
+            vm.setRepresentante(getIntent().getParcelableExtra("REPRESENTANTE"));
+        }
 
-        pager.setUserInputEnabled(true);
-        pager.setPageTransformer(Transiciones.ESCALA);
-
-        pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+        binding.pagerR.setUserInputEnabled(true);
+        binding.pagerR.setPageTransformer(Transiciones.ESCALA);
+        binding.pagerR.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int posicion) {
                 vm.setPagina(posicion);
@@ -49,8 +58,8 @@ public class RepresentanteActivity extends AppCompatActivity {
         });
 
         vm.getPagina().observe(this, posicion -> {
-            if (posicion != null && pager.getCurrentItem() != posicion) {
-                pager.setCurrentItem(posicion, true);
+            if (posicion != null && binding.pagerR.getCurrentItem() != posicion) {
+                binding.pagerR.setCurrentItem(posicion, true);
             }
         });
 
@@ -62,7 +71,7 @@ public class RepresentanteActivity extends AppCompatActivity {
             if (!con.equals(comunidadAplicada[0])) {
                 comunidadAplicada[0] = con;
 
-                pager.setAdapter(new PaginasAdapter(
+                binding.pagerR.setAdapter(new PaginasAdapter(
                         this,
                         con
                                 ? Arrays.asList(
@@ -70,54 +79,70 @@ public class RepresentanteActivity extends AppCompatActivity {
                                         Chat::new,
                                         Mapa::new,
                                         Eventos::new
-
-                        )
+                                )
                                 : Arrays.asList(
                                         InicioRepNC::new,
                                         Ayuda::new
-                        )
+                                )
                 ));
 
                 vm.setPagina(0);
-                pager.setCurrentItem(0, false);
+                binding.pagerR.setCurrentItem(0, false);
 
                 Class<? extends Fragment> claseBarra = con
                         ? NavegacionInferiorRepresentanteConComunidades.class
                         : NavegacionInferioRepresentanteSinComunidad.class;
 
-                Fragment actual = getSupportFragmentManager()
-                        .findFragmentById(R.id.navegacion_inferior);
+                Fragment actual = getSupportFragmentManager().findFragmentById(R.id.navegacion_inferior);
 
                 if (actual == null || actual.getClass() != claseBarra) {
                     getSupportFragmentManager()
                             .beginTransaction()
                             .setReorderingAllowed(true)
-                            .replace(
-                                    R.id.navegacion_inferior,
-                                    claseBarra,
-                                    null
-                            )
+                            .replace(R.id.navegacion_inferior, claseBarra, null)
                             .commit();
                 }
             }
         });
 
-        // Menú Lateral
-        DrawerLayout drawer = findViewById(R.id.drawerRep);
-        NavigationView navigationView = findViewById(R.id.navegacion_view);
+        FragmentNavHeaderLateralBinding cabecera = FragmentNavHeaderLateralBinding.bind(binding.navegacionView.getHeaderView(0));
 
-        navigationView.setNavigationItemSelectedListener(item -> {
-            drawer.closeDrawer(GravityCompat.START);
+        vm.getRepresentante().observe(this, r -> {
+            if (r == null) return;
+            cabecera.txtNombre.setText(r.getNombre());
+            cabecera.txtCorreo.setText(r.getCorreo());
+        });
+
+        binding.navegacionView.setNavigationItemSelectedListener(item -> {
+            binding.drawerRep.closeDrawer(GravityCompat.START);
             int id = item.getItemId();
 
             if (id == R.id.nav_cerrar_sesion) {
                 irAActivityIzquierda(this, Acceso.class, true);
-                return true;
+                Sesion.cerrar(this);
             } else if (id == R.id.nav_configuracion) {
                 irAActivityDerecha(this, ConfiguracionActivity.class, false);
-                return true;
+            } else if (id == R.id.nav_perfil) {
+                Representante representante = vm.getRepresentante().getValue();
+                if (representante == null) return false;
+                Intent intent = new Intent(this, PerfilActivity.class);
+                intent.putExtra("USUARIO", representante);
+                startActivity(intent);
+                overridePendingTransition(R.anim.deslizar_derecha_entrada, R.anim.deslizar_izquierda_salida);
             }
             return false;
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Context contexto = getApplicationContext();
+        new Thread(() -> {
+            Representante local = Representante.obtenerLocal(contexto);
+            runOnUiThread(() -> {
+                if (local != null && !isFinishing() && !isDestroyed()) vm.setRepresentante(local);
+            });
+        }).start();
     }
 }

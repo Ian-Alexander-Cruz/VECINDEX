@@ -42,7 +42,6 @@ public class ComunidadDAO {
         Cursor cursor = db.query(VecindexDbHelper.TABLE_COMUNIDADES, columnas,
                 VecindexDbHelper.COLUMN_ID_COMUNIDAD + " = ?", new String[]{String.valueOf(idComunidad)},
                 null, null, null);
-
         if(cursor != null) {
             if(cursor.moveToFirst()){
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(VecindexDbHelper.COLUMN_ID_COMUNIDAD));

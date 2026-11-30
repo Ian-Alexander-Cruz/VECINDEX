@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.JsonObject;
 import com.ialexanderc.vecindex.fragmentos.api.ApiVecindex;
+import com.ialexanderc.vecindex.modelo.bd.RepresentanteDAO;
 import com.ialexanderc.vecindex.modelo.habitante.Usuario;
 
 import retrofit2.Callback;
@@ -40,7 +41,16 @@ public class Representante extends Usuario implements Parcelable {
 
     @Override
     public void actualizarLocal(Context context) {
+        RepresentanteDAO representanteDAO = new RepresentanteDAO(context);
+        representanteDAO.guardar(this);
+        representanteDAO.cerrar();
+    }
 
+    public static Representante obtenerLocal(Context context){
+        RepresentanteDAO representanteDAO = new RepresentanteDAO(context);
+        Representante representante = representanteDAO.obtener();
+        representanteDAO.cerrar();
+        return representante;
     }
 
     @Override

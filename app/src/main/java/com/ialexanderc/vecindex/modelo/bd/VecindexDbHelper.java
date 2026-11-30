@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String NOMBRE_BD = "Vecindex.db";
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
     /*
     habitante
      */
@@ -17,6 +17,12 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
     public static final String COLUMN_CORREO = "correo";
     public static final String COLUMN_FECHA_REGISTRO = "fecha_registro";
     public static final String COLUMN_ID_ESTADO = "id_estado";
+    /*
+     representante
+      */
+    public static final String TABLE_REPRESENTANTES = "representante";
+    public static final String COLUMN_ID_REPRESENTANTE = "id_representante";
+    public static final String COLUMN_VIGENCIA = "vigencia";
     /*
     integrante
      */
@@ -90,6 +96,16 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
                     COLUMN_NOMBRE + " TEXT NOT NULL, " +
                     COLUMN_CORREO + " TEXT NOT NULL, " +
                     COLUMN_FECHA_REGISTRO + " TEXT, " +
+                    COLUMN_ID_ESTADO + " INTEGER NOT NULL);";
+
+    private static final String SQL_CREATE_REPRESENTANTES =
+            "CREATE TABLE " + TABLE_REPRESENTANTES + " (" +
+                    COLUMN_ID_REPRESENTANTE + " INTEGER PRIMARY KEY, " +
+                    COLUMN_ID_USUARIO + " INTEGER NOT NULL, " +
+                    COLUMN_NOMBRE + " TEXT NOT NULL, " +
+                    COLUMN_CORREO + " TEXT NOT NULL, " +
+                    COLUMN_FECHA_REGISTRO + " TEXT, " +
+                    COLUMN_VIGENCIA + " TEXT, " +
                     COLUMN_ID_ESTADO + " INTEGER NOT NULL);";
 
     private static final String SQL_CREATE_INTEGRANTES =
@@ -183,6 +199,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL(SQL_CREATE_OPCIONES);
         db.execSQL(SQL_CREATE_PETICIONES);
         db.execSQL(SQL_CREATE_EVENTOS);
+        db.execSQL(SQL_CREATE_REPRESENTANTES);
     }
 
     @Override
@@ -195,6 +212,7 @@ public class VecindexDbHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_OPCIONES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PETICIONES);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_EVENTOS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_REPRESENTANTES);
         onCreate(db);
     }
 }

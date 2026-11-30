@@ -10,6 +10,7 @@ import com.ialexanderc.vecindex.modelo.bd.HabitanteDAO;
 import com.ialexanderc.vecindex.modelo.bd.IntegranteDAO;
 import com.ialexanderc.vecindex.modelo.bd.PeticionDAO;
 import com.ialexanderc.vecindex.modelo.bd.PublicacionDAO;
+import com.ialexanderc.vecindex.modelo.bd.RepresentanteDAO;
 
 public class Sesion {
     private static final String ARCHIVO = "sesion";
@@ -63,6 +64,10 @@ public class Sesion {
             EventoDAO eventoDAO = new EventoDAO(app);
             eventoDAO.borrar();
             eventoDAO.cerrar();
+
+            RepresentanteDAO representanteDAO = new RepresentanteDAO(app);
+            representanteDAO.borrar();
+            representanteDAO.cerrar();
         }).start();
     }
 }

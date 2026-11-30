@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -79,12 +80,7 @@ public class Carga extends Fragment {
             public void onFailure(Call<JsonObject> call, Throwable t) {
                 if (!isAdded()) return;
                 Toast.makeText(requireContext(), R.string.aviso_sin_conexion_lectura, Toast.LENGTH_LONG).show();
-                if("habitante".equals(rol)){
-                    abrirHabitanteLocal();
-                }else {
-                    startActivity(new Intent(requireContext(),RepresentanteActivity.class));
-                    requireActivity().finish();
-                }
+                abrirLocal();
             }
         };
     }
@@ -95,44 +91,49 @@ public class Carga extends Fragment {
         String correo = dato.get("correo").getAsString();
         String fechaRegistro = texto(dato, "fecha_registro");
         int idEstado = dato.get("id_estado").getAsInt();
+        Context contexto = requireContext().getApplicationContext();
         if ("habitante".equals(rol)) {
             Habitante habitante = new Habitante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_habitante").getAsInt(), idEstado);
             List<Membresia> membresias = new ArrayList<>();
             agregarIntegrantes(dato.getAsJsonArray("membresias"), membresias);
             agregarIntegrantes(dato.getAsJsonArray("solicitudes"), membresias);
-            Context contexto = requireContext().getApplicationContext();
             new Thread(() -> {
                 habitante.guardarLocal(contexto, membresias);
                 Activity actividad = getActivity();
                 if (actividad == null) return;
                 actividad.runOnUiThread(() -> {
-                    if (isAdded()) abrirHabitante(habitante);
+                    if (isAdded()) abrir(habitante);
                 });
             }).start();
         } else {
-            Representante representante = new Representante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_representante").getAsInt(), null, null, idEstado);
-            Intent intent = new Intent(requireContext(), RepresentanteActivity.class);
-            intent.putExtra("REPRESENTANTE", representante);
-            startActivity(intent);
-            requireActivity().finish();
+            Representante representante = new Representante(idUsuario, rol, nombre, correo, null, fechaRegistro, dato.get("id_representante").getAsInt(), null, texto(dato, "vigencia"), idEstado);
+            new Thread(() -> {
+                representante.actualizarLocal(contexto);
+                Activity actividad = getActivity();
+                if (actividad == null) return;
+                actividad.runOnUiThread(() -> {
+                    if (isAdded()) abrir(representante);
+                });
+            }).start();
         }
     }
 
-    private void abrirHabitanteLocal() {
+    private void abrirLocal() {
         Context contexto = requireContext().getApplicationContext();
         new Thread(() -> {
-            Habitante habitante = Habitante.obtenerLocal(contexto);
+            Parcelable usuario = "habitante".equals(rol) ? Habitante.obtenerLocal(contexto) : Representante.obtenerLocal(contexto);
             Activity actividad = getActivity();
             if (actividad == null) return;
             actividad.runOnUiThread(() -> {
-                if (isAdded()) abrirHabitante(habitante);
+                if (isAdded()) abrir(usuario);
             });
         }).start();
     }
 
-    private void abrirHabitante(Habitante habitante) {
-        Intent intent = new Intent(requireContext(), HabitanteActivity.class);
-        if (habitante != null) intent.putExtra("HABITANTE", habitante);
+    private void abrir(Parcelable usuario) {
+        boolean esHabitante = "habitante".equals(rol);
+        Intent intent = new Intent(requireContext(), esHabitante ? HabitanteActivity.class : RepresentanteActivity.class);
+        if (usuario != null) intent.putExtra(esHabitante ? "HABITANTE" : "REPRESENTANTE", usuario);
         startActivity(intent);
         requireActivity().finish();
     }
