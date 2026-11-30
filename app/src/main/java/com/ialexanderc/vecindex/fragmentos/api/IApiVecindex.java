@@ -107,4 +107,13 @@ public interface IApiVecindex {
 
     @GET("/api/evento/comunidad/{id}")
     Call<List<Evento>> eventosComunidad(@Header("Authorization") String token, @Path("id") int idComunidad);
+
+    @GET("/api/publicacion/mias")
+    Call<List<Publicacion>> misPublicaciones(@Header("Authorization") String token);
+
+    @GET("/api/encuesta/mias")
+    Call<List<Encuesta>> misEncuestas(@Header("Authorization") String token);
+
+    @GET("/api/peticion/mias")
+    Call<List<Peticion>> misPeticiones(@Header("Authorization") String token);
 }

@@ -36,6 +36,10 @@ public class Publicacion implements ItemsInicioHab {
         ApiVecindex.getApi().publicacionesComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
 
+    public static void listarMias(String token, Callback<List<Publicacion>> callback){
+        ApiVecindex.getApi().misPublicaciones("Bearer " + token).enqueue(callback);
+    }
+
     public Bitmap descargarImagen(){
         if(bitmap == null) bitmap = ApiVecindex.descargarImagen(imagen, 2);
         return bitmap;

@@ -70,6 +70,10 @@ public class Peticion implements ItemsInicioHab {
         ApiVecindex.getApi().peticionesComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
 
+    public static void listarMias(String token, Callback<List<Peticion>> callback){
+        ApiVecindex.getApi().misPeticiones("Bearer " + token).enqueue(callback);
+    }
+
     public static List<Peticion> obtenerLocales(Context context, int idComunidad){
         PeticionDAO peticionDAO = new PeticionDAO(context);
         List<Peticion> peticiones = peticionDAO.obtener(idComunidad);

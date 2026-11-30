@@ -43,6 +43,10 @@ public class Encuesta implements ItemsInicioHab {
         ApiVecindex.getApi().encuestasComunidad("Bearer " + token, idComunidad).enqueue(callback);
     }
 
+    public static void listarMias(String token, Callback<List<Encuesta>> callback){
+        ApiVecindex.getApi().misEncuestas("Bearer " + token).enqueue(callback);
+    }
+
     public static List<Encuesta> obtenerLocales(Context context, int idComunidad){
         EncuestaDAO encuestaDAO = new EncuestaDAO(context);
         List<Encuesta> encuestas = encuestaDAO.obtener(idComunidad);

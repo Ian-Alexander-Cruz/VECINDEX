@@ -149,16 +149,17 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
                     fila.txtOpcPorcentaje.setText(contexto.getString(R.string.porcentaje, porcentaje));
                     fila.progOpc.setProgress(porcentaje);
                     fila.getRoot().setAlpha(miVoto == null || esMiVoto ? 1f : 0.5f);
-                    fila.getRoot().setOnClickListener(v -> votar.accept(encuesta, opcion));
+                    if(votar != null) fila.getRoot().setOnClickListener(v -> votar.accept(encuesta, opcion));
                 }
             }
-            String aviso = contexto.getString(miVoto == null ? R.string.encuesta_toca_votar : R.string.encuesta_toca_quitar);
+            String aviso = votar == null ? null : contexto.getString(miVoto == null ? R.string.encuesta_toca_votar : R.string.encuesta_toca_quitar);
             if(!encuesta.isAbierta()){
                 binding.txtEncCierre.setText(R.string.encuesta_cerrada);
             } else if(encuesta.getFecha_cierre() != null){
-                binding.txtEncCierre.setText(contexto.getString(R.string.encuesta_cierra, ItemsInicioHab.fechaCorta(encuesta.getFecha_cierre())) + " · " + aviso);
+                String cierre = contexto.getString(R.string.encuesta_cierra, ItemsInicioHab.fechaCorta(encuesta.getFecha_cierre()));
+                binding.txtEncCierre.setText(aviso != null ? cierre + " · " + aviso : cierre);
             } else {
-                binding.txtEncCierre.setText(aviso);
+                binding.txtEncCierre.setText(aviso != null ? aviso : "");
             }
         }
     }
@@ -178,7 +179,7 @@ public class InicioAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             binding.txtPetTitulo.setText(peticion.getTitulo());
             binding.getRoot().setOnClickListener(v -> abrir.accept(peticion));
             binding.btnApoyar.setOnClickListener(v -> apoyar.accept(peticion));
-            if(peticion.isEs_mia()){
+            if(apoyar == null || peticion.isEs_mia()){
                 binding.btnApoyar.setEnabled(false);
                 binding.btnApoyar.setText(contexto.getResources().getQuantityString(
                         R.plurals.peticion_apoyos, peticion.getTotal_apoyos(), peticion.getTotal_apoyos()));
