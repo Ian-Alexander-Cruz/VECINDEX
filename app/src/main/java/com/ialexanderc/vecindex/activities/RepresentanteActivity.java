@@ -54,6 +54,7 @@ public class RepresentanteActivity extends AppCompatActivity {
         binding.pagerR.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int posicion) {
+                binding.pagerR.setUserInputEnabled(!(Boolean.TRUE.equals(vm.getConComunidad().getValue()) && posicion == 2));
                 vm.setPagina(posicion);
             }
         });
